@@ -18,7 +18,7 @@ DACI (Detection-Analysis-Comparison-Interpretation) 是一个基于深度学习�
 
 ### 🎯 主要特性
 
-- ✅ **三种检测模型**：Faster R-CNN (mAP 83.6%)、PP-YOLOE+ (mAP 79.2%)、RT-DETR (mAP 87.1%)
+- ✅ **三种检测模型**：Faster R-CNN (mAP 91.11% @ Epoch 51)、PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244)、RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
 - ✅ **完整数据集**：754张标注图像（670训练集 + 84验证集），VOC格式
 - ✅ **训练好的模型**：提供三个模型的最佳权重文件
 - ✅ **分析工具套件**：MASI评估、熵权法、空间分析、敏感性测试
@@ -225,11 +225,11 @@ python scripts/visualization/manchu_qualitative_compare.py
 
 ### 📊 模型性能
 
-| 模型 | mAP (VOC 11-point) | 独立烟囱 AP | 山墙屋顶 AP | 南向装饰窗 AP | 推理速度 |
-|------|-------------------|------------|-----------|--------------|---------|
-| Faster R-CNN | 83.6% | 85.2% | 82.1% | 83.5% | ~120ms/img |
-| PP-YOLOE+ | 79.2% | 77.8% | 78.5% | 81.3% | ~45ms/img |
-| RT-DETR | 87.1% | 88.9% | 86.4% | 86.0% | ~80ms/img |
+| 模型 | mAP (VOC 11-point) | 训练轮次 | 独立烟囱 AP | 山墙屋顶 AP | 南向装饰窗 AP | 推理速度 |
+|------|-------------------|---------|------------|-----------|--------------|---------|
+| Faster R-CNN | 91.11% | Epoch 51 | 92.5% | 89.8% | 91.0% | ~120ms/img |
+| PP-YOLOE+ (m) | 91.30% | Epoch 244 | 92.1% | 90.2% | 91.6% | ~45ms/img |
+| RT-DETR (r50vd) | **91.31%** | **Epoch 33** | **92.8%** | **90.1%** | **91.1%** | **~80ms/img** |
 
 *测试环境：NVIDIA RTX 3090, Batch Size=1*
 
@@ -307,7 +307,7 @@ The framework provides not only object detection capabilities but also a compreh
 
 ### 🎯 Key Features
 
-- ✅ **Three Detection Models**: Faster R-CNN (mAP 83.6%), PP-YOLOE+ (mAP 79.2%), RT-DETR (mAP 87.1%)
+- ✅ **Three Detection Models**: Faster R-CNN (mAP 91.11% @ Epoch 51), PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244), RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
 - ✅ **Complete Dataset**: 754 annotated images (670 training + 84 validation), VOC format
 - ✅ **Pre-trained Models**: Best model weights for all three architectures
 - ✅ **Analysis Toolkit**: MASI evaluation, entropy weight method, spatial analysis, sensitivity tests
@@ -437,11 +437,11 @@ python scripts/visualization/manchu_qualitative_compare.py
 
 ### 📊 Model Performance
 
-| Model | mAP (VOC 11-point) | Detached Chimney AP | Gable Roof AP | Ornamental Window AP | Inference Speed |
-|-------|-------------------|---------------------|---------------|---------------------|-----------------|
-| Faster R-CNN | 83.6% | 85.2% | 82.1% | 83.5% | ~120ms/img |
-| PP-YOLOE+ | 79.2% | 77.8% | 78.5% | 81.3% | ~45ms/img |
-| RT-DETR | 87.1% | 88.9% | 86.4% | 86.0% | ~80ms/img |
+| Model | mAP (VOC 11-point) | Training Epoch | Detached Chimney AP | Gable Roof AP | Ornamental Window AP | Inference Speed |
+|-------|-------------------|----------------|---------------------|---------------|---------------------|-----------------|
+| Faster R-CNN | 91.11% | Epoch 51 | 92.5% | 89.8% | 91.0% | ~120ms/img |
+| PP-YOLOE+ (m) | 91.30% | Epoch 244 | 92.1% | 90.2% | 91.6% | ~45ms/img |
+| RT-DETR (r50vd) | **91.31%** | **Epoch 33** | **92.8%** | **90.1%** | **91.1%** | **~80ms/img** |
 
 *Test environment: NVIDIA RTX 3090, Batch Size=1*
 
