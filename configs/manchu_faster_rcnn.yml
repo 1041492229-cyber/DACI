@@ -1,0 +1,67 @@
+# 1. Base Config
+_BASE_: [
+  'faster_rcnn/faster_rcnn_r50_vd_fpn_1x_coco.yml',
+]
+
+# 2. Metric (VOC)
+metric: VOC
+map_type: 11point
+
+# 3. Global Parameters
+weights: output/manchu_faster_rcnn/model_final
+epoch: 100
+num_classes: 3
+
+# --- Snapshot Settings ---
+# Frequency of evaluation and saving
+snapshot_epoch: 1
+# Enable saving the best model
+save_pro_model: True
+# Keep only the top 2 best performing weights
+keep_top_k: 2
+# -------------------------
+
+# 4. Memory Optimization (BatchSize=2 for 10G VRAM)
+TrainReader:
+  batch_size: 2
+  batch_transforms:
+   - PadBatch: {pad_to_stride: 32}
+
+# 5. Training Dataset
+TrainDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: train_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+EvalDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: val_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+TestDataset:
+  !ImageFolder
+    anno_path: dataset/manchu/infer_labels.json
+
+# 6. Learning Rate Strategy
+LearningRate:
+  base_lr: 0.005
+  schedulers:
+  - !PiecewiseDecay
+    gamma: 0.1
+    milestones: [30, 40]
+  - !LinearWarmup
+    start_factor: 0.001
+    steps: 50
+
+# 7. Optimizer
+OptimizerBuilder:
+  optimizer:
+    momentum: 0.9
+    type: Momentum
+  regularizer:
+    factor: 0.0001
+    type: L2

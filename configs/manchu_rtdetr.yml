@@ -1,0 +1,63 @@
+# Manchu Architecture Detection -- RT-DETR (ResNet50-vd) baseline
+# Same backbone as FRCN (ResNet50-vd) to isolate the detector-head/architecture
+# effect. VOC dataset and metric matched to manchu_faster_rcnn.yml.
+
+_BASE_: [
+  'rtdetr/_base_/rtdetr_r50vd.yml',
+  'rtdetr/_base_/rtdetr_reader.yml',
+  'rtdetr/_base_/optimizer_6x.yml',
+  'runtime.yml',
+]
+
+weights: output/RT-DETR/model_final
+save_dir: output/RT-DETR
+find_unused_parameters: True
+log_iter: 50
+
+# VOC evaluation regime, matched to FRCN
+metric: VOC
+map_type: 11point
+num_classes: 3
+
+epoch: 100
+snapshot_epoch: 1
+save_pro_model: True
+keep_top_k: 2
+
+# Manchu VOC dataset (identical split)
+TrainDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: train_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+EvalDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: val_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+TestDataset:
+  !ImageFolder
+    anno_path: dataset/manchu/infer_labels.json
+
+# Same VRAM budget (10 GB) -- RT-DETR default bs=4 is too large for 10G
+TrainReader:
+  batch_size: 2
+
+EvalReader:
+  batch_size: 2
+
+# LR scaled down 2x to compensate for halved batch size
+LearningRate:
+  base_lr: 0.0001
+  schedulers:
+  - !PiecewiseDecay
+    gamma: 1.0
+    milestones: [100]
+    use_warmup: true
+  - !LinearWarmup
+    start_factor: 0.001
+    steps: 2000

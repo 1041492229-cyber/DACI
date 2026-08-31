@@ -1,0 +1,101 @@
+# Manchu Architecture Detection -- PP-YOLOE+ medium, Plan B (300 epochs + Mosaic)
+# Goal: close the mAP gap with FRCN (83.6%) and RT-DETR (87.1%) on a 371-image
+# training set by extending the schedule and enabling strong data augmentation.
+
+_BASE_: [
+  'ppyoloe/_base_/ppyoloe_plus_crn.yml',
+  'ppyoloe/_base_/ppyoloe_plus_reader.yml',
+  'ppyoloe/_base_/optimizer_80e.yml',
+  'runtime.yml',
+]
+
+# Backbone scale: medium (matches FRCN-r50 capacity range)
+depth_mult: 0.67
+width_mult: 0.75
+
+pretrain_weights: https://bj.bcebos.com/v1/paddledet/models/pretrained/ppyoloe_crn_m_obj365_pretrained.pdparams
+weights: output/PP-YOLOE/model_final
+save_dir: output/PP-YOLOE
+
+metric: VOC
+map_type: 11point
+num_classes: 3
+
+epoch: 300
+snapshot_epoch: 5         # save every 5 epochs to limit checkpoint disk
+save_pro_model: True
+keep_top_k: 2
+log_iter: 50
+
+TrainDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: train_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+EvalDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: val_list.txt
+    label_list: labels.txt
+    data_fields: ['image', 'gt_bbox', 'gt_class', 'difficult']
+
+TestDataset:
+  !ImageFolder
+    anno_path: dataset/manchu/infer_labels.json
+
+# Strong augmentation enabled for the first 285 epochs.
+# Mosaic 0.5 stitches 4 random images together -- proven to lift small-dataset mAP.
+TrainReader:
+  sample_transforms:
+    - Decode: {}
+    - Mosaic:
+        prob: 0.5
+        input_dim: [640, 640]
+        degrees: [-10, 10]
+        scale: [0.5, 1.5]
+        shear: [-2, 2]
+        translate: [-0.1, 0.1]
+        enable_mixup: True
+        mixup_prob: 0.5
+        mixup_scale: [0.5, 1.5]
+    - RandomDistort: {}
+    - RandomExpand: {fill_value: [123.675, 116.28, 103.53]}
+    - RandomCrop: {}
+    - RandomFlip: {}
+  batch_transforms:
+    - BatchRandomResize: {target_size: [320, 352, 384, 416, 448, 480, 512, 544, 576, 608, 640, 672, 704, 736, 768], random_size: True, random_interp: True, keep_ratio: False}
+    - NormalizeImage: {mean: [0., 0., 0.], std: [1., 1., 1.], norm_type: none}
+    - Permute: {}
+    - PadGT: {}
+  batch_size: 2
+  shuffle: true
+  drop_last: true
+  use_shared_memory: true
+  collate_batch: true
+  # last 15 epochs disable Mosaic for stable fine-tuning (PaddleDetection convention)
+  mosaic_epoch: 285
+
+EvalReader:
+  batch_size: 2
+
+# Cosine schedule extended to 300 epochs, warmup extended to 5 epochs
+LearningRate:
+  base_lr: 0.001
+  schedulers:
+  - !CosineDecay
+    max_epochs: 300
+  - !LinearWarmup
+    start_factor: 0.
+    epochs: 5
+
+# PP-YOLOE head: VOC-style NMS thresholds
+PPYOLOEHead:
+  static_assigner_epoch: -1
+  nms:
+    name: MultiClassNMS
+    nms_top_k: 1000
+    keep_top_k: 300
+    score_threshold: 0.01
+    nms_threshold: 0.6
