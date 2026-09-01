@@ -47,8 +47,6 @@ python scripts/analysis/manchu_masi_three_detectors.py
 python scripts/analysis/manchu_sensitivity.py
 
 # 生成论文图表
-python scripts/visualization/manchu_daci_framework.py
-python scripts/visualization/manchu_fig1_framework.py
 python scripts/visualization/manchu_qualitative_compare.py
 ```
 
