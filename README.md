@@ -76,7 +76,7 @@ DACI/
 │   │   └── manchu_analysis.py             # 综合分析
 │   ├── visualization/               # 可视化脚本
 │   │   ├── manchu_daci_framework.py       # DACI框架图
-│   │   ├── manchu_fig1_framework.py       # 论文图1生成
+│   │   ├── manchu_framework_diagram.py    # 完整框架图
 │   │   ├── manchu_framework_diagram.py    # 框架示意图
 │   │   ├── manchu_qualitative_compare.py  # 定性比较图
 │   │   ├── manchu_hetu_comparison.py      # 赫图阿拉对比
