@@ -111,7 +111,7 @@ DACI/
 
 ```bash
 # 克隆仓库
-git clone https://github.com/YOUR_USERNAME/DACI.git
+git clone https://github.com/1041492229-cyber/DACI.git
 cd DACI
 
 # 创建虚拟环境（推荐）
@@ -323,7 +323,7 @@ The framework provides not only object detection capabilities but also a compreh
 
 ```bash
 # Clone repository
-git clone https://github.com/YOUR_USERNAME/DACI.git
+git clone https://github.com/1041492229-cyber/DACI.git
 cd DACI
 
 # Create virtual environment (recommended)

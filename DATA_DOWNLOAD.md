@@ -133,8 +133,7 @@ DACI/
 │   └── rtdetr/best_model/
 ├── scripts/                     # 分析脚本
 ├── tools/                       # PaddleDetection工具
-├── paper/                       # 论文文件
-├── analysis_output/             # 分析结果（可选下载）
+├── analysis_output/             # 分析结果（运行scripts后自动生成）
 ├── README.md
 ├── requirements.txt
 └── setup.py
@@ -171,16 +170,6 @@ models/
 └── rtdetr/
     └── best_model/
         └── model.pdparams      # 164MB
-```
-
-### analysis_output.zip (13GB，可选)
-```bash
-analysis_output/
-├── benchmark/
-├── FRCN/
-├── PP-YOLOE_MASI/
-├── RT-DETR_MASI/
-└── [14个村落目录]/
 ```
 
 ---

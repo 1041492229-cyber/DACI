@@ -12,6 +12,8 @@ pycocotools
 setuptools
 Pillow
 packaging
+matplotlib>=3.3.0
+pandas>=1.1.0
 
 # for MOT evaluation and inference
 lapx
