@@ -33,16 +33,29 @@
 - 🔗 Google Drive: [待添加]
 - 🔗 GitHub Release: [待添加]
 
-### 📊 分析结果 (13GB，可选)
+---
 
-**包含内容**:
-- 所有实验的输出结果
-- MASI分析图表
-- 各村落的检测可视化
-- 训练日志和基准测试结果
+## 📊 复现实验结果
 
-**下载链接**:
-- 🔗 百度网盘: [待添加]
+所有论文中的分析结果（MASI分析图表、村落检测可视化、统计图表等）都可以通过运行 `scripts/` 目录中的代码完全复现：
+
+```bash
+# MASI三模型综合分析
+python scripts/analysis/manchu_masi_three_detectors.py
+
+# 空间分析
+python scripts/analysis/manchu_spatial.py
+
+# 敏感性分析
+python scripts/analysis/manchu_sensitivity.py
+
+# 生成论文图表
+python scripts/visualization/manchu_daci_framework.py
+python scripts/visualization/manchu_fig1_framework.py
+python scripts/visualization/manchu_qualitative_compare.py
+```
+
+运行后，所有结果将生成在 `analysis_output/` 目录中。
 
 ---
 
@@ -226,16 +239,29 @@ Complete dataset and pre-trained models can be downloaded from the following lin
 - 🔗 Google Drive: [TBA]
 - 🔗 GitHub Release: [TBA]
 
-### 📊 Analysis Results (13GB, Optional)
+---
 
-**Contents**:
-- All experimental outputs
-- MASI analysis charts
-- Detection visualizations for each village
-- Training logs and benchmark results
+## 📊 Reproducing Experimental Results
 
-**Download Links**:
-- 🔗 Baidu Netdisk: [TBA]
+All analysis results in the paper (MASI analysis charts, village detection visualizations, statistical plots, etc.) can be fully reproduced by running the code in the `scripts/` directory:
+
+```bash
+# MASI three-detector comprehensive analysis
+python scripts/analysis/manchu_masi_three_detectors.py
+
+# Spatial analysis
+python scripts/analysis/manchu_spatial.py
+
+# Sensitivity analysis
+python scripts/analysis/manchu_sensitivity.py
+
+# Generate paper figures
+python scripts/visualization/manchu_daci_framework.py
+python scripts/visualization/manchu_fig1_framework.py
+python scripts/visualization/manchu_qualitative_compare.py
+```
+
+After running, all results will be generated in the `analysis_output/` directory.
 
 ---
 
