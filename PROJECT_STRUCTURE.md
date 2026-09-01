@@ -59,10 +59,7 @@ models/
 - `manchu_analysis.py` - 综合统计分析
 
 ##### 4.5 `scripts/visualization/` - 可视化脚本
-- `manchu_daci_framework.py` - **生成DACI框架示意图**
-- `manchu_fig1_framework.py` - 生成论文图1
 - `manchu_qualitative_compare.py` - **三模型定性对比图**
-- `manchu_framework_diagram.py` - 框架流程图
 - `manchu_hetu_comparison.py` - 赫图阿拉多模型对比
 - `manchu_hetuala_visual_check.py` - 赫图阿拉视觉检查
 - `manchu_statistics.py` - 统计图表生成
@@ -128,7 +125,6 @@ python scripts/analysis/manchu_spatial.py
 python scripts/analysis/manchu_sensitivity.py
 
 # 4. 生成论文图表
-python scripts/visualization/manchu_daci_framework.py
 python scripts/visualization/manchu_qualitative_compare.py
 ```
 
@@ -151,7 +147,6 @@ python tools/eval.py -c configs/manchu_faster_rcnn.yml \
 2. `manchu_entropy_weight.py` → 计算熵权
 3. `manchu_masi_three_detectors.py` → 综合分析，生成MASI排名
 4. `manchu_sensitivity.py` → 敏感性测试
-5. `manchu_spatial.py` → 空间相关性分析
 
 #### 模型对比流程
 1. `manchu_benchmark.py` → 三模型性能对比
@@ -231,7 +226,6 @@ models/
 - `manchu_per_village_visual.py` - Village-level detection visualization
 - `manchu_rtdetr_masi.py` - RT-DETR single-model MASI analysis
 - `manchu_sensitivity.py` - Sensitivity analysis (6 weighting schemes)
-- `manchu_spatial.py` - Spatial analysis (Moran's I)
 - `manchu_analysis.py` - Comprehensive statistical analysis
 
 ##### 4.5 `scripts/visualization/` - Visualization Scripts
