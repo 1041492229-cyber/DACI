@@ -85,15 +85,10 @@ DACI/
 │   └── utils/                       # 工具脚本
 │       └── split_dataset.py         # 数据集划分
 │
-├── analysis_output/                 # 分析结果输出
+├── analysis_output/                 # 分析结果输出（运行scripts后生成）
 │   ├── benchmark/                   # 基准测试日志
+│   ├── figures/                     # 论文图表（通过scripts/visualization生成）
 │   └── [各村落可视化结果]/
-│
-├── paper/                           # 论文相关
-│   ├── main.tex                     # 论文LaTeX源文件
-│   ├── main.pdf                     # 论文PDF
-│   ├── references.bib               # 参考文献
-│   └── figures/                     # 论文图表（34个）
 │
 └── tools/                           # PaddleDetection工具
     ├── train.py                     # 训练工具
