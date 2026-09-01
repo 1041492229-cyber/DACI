@@ -72,7 +72,6 @@ DACI/
 │   │   ├── manchu_per_village_visual.py    # 村落级可视化
 │   │   ├── manchu_rtdetr_masi.py          # RT-DETR MASI分析
 │   │   ├── manchu_sensitivity.py          # 敏感性分析
-│   │   ├── manchu_spatial.py              # 空间分析（扩展功能，非论文内容）
 │   │   └── manchu_analysis.py             # 综合分析
 │   ├── visualization/               # 可视化脚本
 │   │   ├── manchu_qualitative_compare.py  # 定性比较图
@@ -210,8 +209,6 @@ python scripts/analysis/manchu_masi_three_detectors.py
 python scripts/analysis/manchu_sensitivity.py
 
 # 生成论文图表
-python scripts/visualization/manchu_daci_framework.py
-python scripts/visualization/manchu_fig1_framework.py
 python scripts/visualization/manchu_qualitative_compare.py
 ```
 
@@ -284,8 +281,6 @@ python scripts/analysis/manchu_entropy_weight.py            # 熵权法分析
 python scripts/analysis/manchu_sensitivity.py               # 敏感性分析
 
 # 步骤6：生成论文图表
-python scripts/visualization/manchu_fig1_framework.py       # Fig.1 DACI框架图
-python scripts/visualization/manchu_daci_framework.py       # 框架流程图
 python scripts/visualization/manchu_qualitative_compare.py  # 定性比较图
 python scripts/visualization/manchu_hetu_comparison.py      # 赫图阿拉异常分析
 python scripts/evaluation/manchu_training_curves.py         # 训练曲线
@@ -538,8 +533,6 @@ python scripts/analysis/manchu_masi_three_detectors.py
 python scripts/analysis/manchu_sensitivity.py
 
 # Generate paper figures
-python scripts/visualization/manchu_daci_framework.py
-python scripts/visualization/manchu_fig1_framework.py
 python scripts/visualization/manchu_qualitative_compare.py
 ```
 
