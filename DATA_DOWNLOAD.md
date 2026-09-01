@@ -29,7 +29,7 @@
 3. **RT-DETR (r50vd)** (164MB) - mAP 91.31% @ Epoch 33
 
 **下载链接**:
-- 🔗 百度网盘: [待添加]
+- 🔗 百度网盘: [models.zip](https://pan.baidu.com/s/1D6gJhHjKKE-_466K89XmPQ?pwd=ptxx) (提取码: ptxx)
 - 🔗 Google Drive: [待添加]
 - 🔗 GitHub Release: [待添加]
 
@@ -222,7 +222,7 @@ Complete dataset and pre-trained models can be downloaded from the following lin
 3. **RT-DETR (r50vd)** (164MB) - mAP 91.31% @ Epoch 33
 
 **Download Links**:
-- 🔗 Baidu Netdisk: [TBA]
+- 🔗 Baidu Netdisk: [models.zip](https://pan.baidu.com/s/1D6gJhHjKKE-_466K89XmPQ?pwd=ptxx) (Password: ptxx)
 - 🔗 Google Drive: [TBA]
 - 🔗 GitHub Release: [TBA]
 
