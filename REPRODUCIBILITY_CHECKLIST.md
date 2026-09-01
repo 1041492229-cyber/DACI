@@ -252,8 +252,6 @@ python scripts/evaluation/manchu_training_curves.py
 - ✅ 7个常见问题的排查方案已提供
 - ✅ 完整的复现流程已测试
 
-### 未在论文中使用但已包含的扩展功能
-- ⚠️ `scripts/analysis/manchu_spatial.py` - 空间分析（Moran's I），标注为扩展功能
 
 ---
 
