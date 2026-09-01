@@ -55,7 +55,6 @@ models/
 - `manchu_per_village_visual.py` - 村落级检测可视化
 - `manchu_rtdetr_masi.py` - RT-DETR单模型MASI分析
 - `manchu_sensitivity.py` - 敏感性分析（6种权重方案）
-- `manchu_spatial.py` - 空间分析（Moran's I）
 - `manchu_analysis.py` - 综合统计分析
 
 ##### 4.5 `scripts/visualization/` - 可视化脚本
@@ -226,13 +225,9 @@ models/
 - `manchu_per_village_visual.py` - Village-level detection visualization
 - `manchu_rtdetr_masi.py` - RT-DETR single-model MASI analysis
 - `manchu_sensitivity.py` - Sensitivity analysis (6 weighting schemes)
-- `manchu_analysis.py` - Comprehensive statistical analysis
 
 ##### 4.5 `scripts/visualization/` - Visualization Scripts
-- `manchu_daci_framework.py` - **Generate DACI framework diagram**
-- `manchu_fig1_framework.py` - Generate paper Figure 1
 - `manchu_qualitative_compare.py` - **Three-model qualitative comparison**
-- `manchu_framework_diagram.py` - Framework flowchart
 - `manchu_hetu_comparison.py` - Hetuala multi-model comparison
 - `manchu_hetuala_visual_check.py` - Hetuala visual check
 - `manchu_statistics.py` - Statistical chart generation
