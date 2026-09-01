@@ -14,14 +14,14 @@ DACI (Detection-Analysis-Comparison-Interpretation) 是一个基于深度学习�
 - **山墙屋顶** (gable roof)  
 - **南向装饰窗** (ornamental south-facing window)
 
-该框架不仅提供目标检测功能，还包含完整的多指标综合评估体系（MASI）、空间分析、敏感性测试等分析工具，用于深入理解满族建筑的空间分布规律和文化特征。
+该框架不仅提供目标检测功能，还包含完整的多指标综合评估体系（MASI）、敏感性测试等分析工具，用于深入理解满族建筑的空间分布规律和文化特征。
 
 ### 🎯 主要特性
 
 - ✅ **三种检测模型**：Faster R-CNN (mAP 91.11% @ Epoch 51)、PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244)、RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
 - ✅ **完整数据集**：754张标注图像（670训练集 + 84验证集），VOC格式
 - ✅ **训练好的模型**：提供三个模型的最佳权重文件
-- ✅ **分析工具套件**：MASI评估、熵权法、空间分析、敏感性测试
+- ✅ **分析工具套件**：MASI评估、熵权法、敏感性测试
 - ✅ **可视化脚本**：训练曲线、对比图表、雷达图、空间分布图
 - ✅ **论文复现**：包含论文所有实验代码和生成图表的脚本
 
@@ -72,7 +72,7 @@ DACI/
 │   │   ├── manchu_per_village_visual.py    # 村落级可视化
 │   │   ├── manchu_rtdetr_masi.py          # RT-DETR MASI分析
 │   │   ├── manchu_sensitivity.py          # 敏感性分析
-│   │   ├── manchu_spatial.py              # 空间分析
+│   │   ├── manchu_spatial.py              # 空间分析（扩展功能，非论文内容）
 │   │   └── manchu_analysis.py             # 综合分析
 │   ├── visualization/               # 可视化脚本
 │   │   ├── manchu_daci_framework.py       # DACI框架图
@@ -209,9 +209,6 @@ bash scripts/training/train_rtdetr.sh
 # MASI三模型综合分析
 python scripts/analysis/manchu_masi_three_detectors.py
 
-# 空间分析（Moran's I、空间自相关）
-python scripts/analysis/manchu_spatial.py
-
 # 敏感性分析
 python scripts/analysis/manchu_sensitivity.py
 
@@ -251,7 +248,6 @@ MASI (Multi-Attribute Synthetic Index) 是本项目开发的多属性综合评�
 **关键特性**：
 - **熵权法**：自动确定各类别权重，避免主观偏差
 - **多方案敏感性测试**：6种权重方案验证结果稳定性
-- **空间分析**：Moran's I指数分析空间聚集模式
 - **三模型对比**：交叉验证检测结果的可靠性
 
 **运行MASI完整分析**：
@@ -289,7 +285,6 @@ python tools/eval.py -c configs/manchu_rtdetr.yml -o weights=models/rtdetr/best_
 python scripts/analysis/manchu_masi_three_detectors.py      # 生成MASI排名
 python scripts/analysis/manchu_entropy_weight.py            # 熵权法分析
 python scripts/analysis/manchu_sensitivity.py               # 敏感性分析
-python scripts/analysis/manchu_spatial.py                   # 空间分析（Moran's I）
 
 # 步骤6：生成论文图表
 python scripts/visualization/manchu_fig1_framework.py       # Fig.1 DACI框架图
@@ -422,14 +417,14 @@ DACI (Detection-Analysis-Comparison-Interpretation) is a deep learning-based fra
 - **Gable roof**
 - **Ornamental south-facing window**
 
-The framework provides not only object detection capabilities but also a comprehensive Multi-Attribute Synthetic Index (MASI) evaluation system, spatial analysis, sensitivity tests, and other analytical tools for in-depth understanding of spatial distribution patterns and cultural characteristics of Manchu architecture.
+The framework provides not only object detection capabilities but also a comprehensive Multi-Attribute Synthetic Index (MASI) evaluation system, sensitivity tests, and other analytical tools for in-depth understanding of spatial distribution patterns and cultural characteristics of Manchu architecture.
 
 ### 🎯 Key Features
 
 - ✅ **Three Detection Models**: Faster R-CNN (mAP 91.11% @ Epoch 51), PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244), RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
 - ✅ **Complete Dataset**: 754 annotated images (670 training + 84 validation), VOC format
 - ✅ **Pre-trained Models**: Best model weights for all three architectures
-- ✅ **Analysis Toolkit**: MASI evaluation, entropy weight method, spatial analysis, sensitivity tests
+- ✅ **Analysis Toolkit**: MASI evaluation, entropy weight method, sensitivity tests
 - ✅ **Visualization Scripts**: Training curves, comparison charts, radar plots, spatial distribution maps
 - ✅ **Paper Reproduction**: All experimental code and figure generation scripts from the paper
 
@@ -542,9 +537,6 @@ bash scripts/training/train_rtdetr.sh
 # MASI three-model comprehensive analysis
 python scripts/analysis/manchu_masi_three_detectors.py
 
-# Spatial analysis (Moran's I, spatial autocorrelation)
-python scripts/analysis/manchu_spatial.py
-
 # Sensitivity analysis
 python scripts/analysis/manchu_sensitivity.py
 
@@ -580,7 +572,6 @@ MASI (Multi-Attribute Synthetic Index) is a comprehensive evaluation metric deve
 **Key Features**:
 - **Entropy Weight Method**: Automatically determines category weights to avoid subjective bias
 - **Multi-scheme Sensitivity Tests**: 6 weighting schemes to verify result stability
-- **Spatial Analysis**: Moran's I index for spatial clustering patterns
 - **Three-model Comparison**: Cross-validation of detection reliability
 
 **Run Complete MASI Analysis**:
