@@ -105,7 +105,14 @@ DACI/
 - Python 3.8+
 - PaddlePaddle 2.4+
 - CUDA 11.2+ (GPU训练)
-- 10GB+ GPU显存 (推荐)
+- cuDNN 8.2+
+- 10GB+ GPU显存 (训练推荐，推理最低4GB)
+- 操作系统：Linux (推荐) / Windows 10+ / macOS
+
+**硬件配置建议**：
+- 仅推理：4GB+ GPU显存
+- 模型训练：10GB+ GPU显存（RTX 3080/3090, V100, A100等）
+- CPU模式：支持但速度较慢（仅用于测试）
 
 **步骤**：
 
@@ -127,25 +134,21 @@ python -m pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/s
 # 安装项目依赖
 pip install -r requirements.txt
 
-# 安装PaddleDetection（如需从头训练或修改模型）
-# 注意：如果只使用预训练模型进行推理和分析，可跳过此步骤
+# 安装PaddleDetection
 python setup.py install
 ```
 
-**安装额外的PaddleDetection依赖**（如需训练或深度定制）：
+**验证安装**：
 
 ```bash
-# 克隆PaddleDetection完整仓库
-cd ..
-git clone https://github.com/PaddlePaddle/PaddleDetection.git
-cd PaddleDetection
-python setup.py install
+# 验证PaddlePaddle
+python -c "import paddle; print(paddle.__version__)"
 
-# 将必要的配置文件复制到DACI项目
-cp -r configs/ppyoloe ../DACI/configs/
-cp -r configs/rtdetr ../DACI/configs/
-cp -r configs/faster_rcnn ../DACI/configs/
-cp -r ppdet ../DACI/
+# 验证CUDA（GPU版本）
+python -c "import paddle; print('CUDA available:', paddle.device.is_compiled_with_cuda())"
+
+# 验证ppdet安装
+python -c "import ppdet; print('PaddleDetection installed successfully')"
 ```
 
 #### 2. 使用预训练模型推理
@@ -255,6 +258,127 @@ MASI (Multi-Attribute Synthetic Index) 是本项目开发的多属性综合评�
 
 ```bash
 python scripts/analysis/manchu_masi_three_detectors.py
+```
+
+### 🔄 **完整复现流程（从零到生成论文图表）**
+
+以下是从头开始复现论文所有实验的完整步骤：
+
+```bash
+# 步骤1：环境准备
+conda create -n daci python=3.8
+conda activate daci
+pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
+pip install -r requirements.txt
+python setup.py install
+
+# 步骤2：下载数据和模型（参考DATA_DOWNLOAD.md中的百度网盘链接）
+# dataset.zip (3.5GB)
+# models.zip (412MB)
+
+# 步骤3：解压文件
+unzip dataset.zip  # 解压到 dataset/manchu/
+unzip models.zip   # 解压到 models/
+
+# 步骤4：验证模型性能（复现Table 1: 模型性能对比）
+python tools/eval.py -c configs/manchu_faster_rcnn.yml -o weights=models/faster_rcnn/best_model/model.pdparams
+python tools/eval.py -c configs/manchu_ppyoloe.yml -o weights=models/ppyoloe/best_model/model.pdparams
+python tools/eval.py -c configs/manchu_rtdetr.yml -o weights=models/rtdetr/best_model/model.pdparams
+
+# 步骤5：运行MASI综合分析（复现论文核心实验）
+python scripts/analysis/manchu_masi_three_detectors.py      # 生成MASI排名
+python scripts/analysis/manchu_entropy_weight.py            # 熵权法分析
+python scripts/analysis/manchu_sensitivity.py               # 敏感性分析
+python scripts/analysis/manchu_spatial.py                   # 空间分析（Moran's I）
+
+# 步骤6：生成论文图表
+python scripts/visualization/manchu_fig1_framework.py       # Fig.1 DACI框架图
+python scripts/visualization/manchu_daci_framework.py       # 框架流程图
+python scripts/visualization/manchu_qualitative_compare.py  # 定性比较图
+python scripts/visualization/manchu_hetu_comparison.py      # 赫图阿拉异常分析
+python scripts/evaluation/manchu_training_curves.py         # 训练曲线
+
+# 步骤7：查看结果
+# 所有输出保存在 analysis_output/ 目录中
+ls analysis_output/figures/  # 查看生成的图表
+```
+
+**预期时间**：
+- 环境安装：10-15分钟
+- 数据下载：取决于网速
+- 模型评估：每个模型约5-10分钟（GPU）
+- 分析和可视化：总计约15-20分钟
+
+### ❓ **常见问题排查**
+
+#### **1. CUDA内存不足**
+```bash
+# 错误信息：Out of memory error
+# 解决方案：降低batch size
+# 编辑配置文件中的 TrainReader.batch_size 和 EvalReader.batch_size
+# 例如：从 2 改为 1
+```
+
+#### **2. 推理脚本路径配置**
+```python
+# scripts/inference/my_infer.py 中的默认路径
+config_path = 'configs/manchu_faster_rcnn.yml'
+weight_path = 'models/faster_rcnn/best_model/model.pdparams'
+infer_dir = 'dataset/manchu/JPEGImages/'
+
+# 如需修改，直接编辑脚本中的这些变量
+```
+
+#### **3. 模型文件路径问题**
+```bash
+# 确保模型目录结构正确
+models/
+├── faster_rcnn/best_model/model.pdparams  # 159MB
+├── ppyoloe/best_model/model.pdparams      # 90MB
+└── rtdetr/best_model/model.pdparams       # 164MB
+
+# 如果eval报错，检查权重文件是否存在
+ls -lh models/*/best_model/model.pdparams
+```
+
+#### **4. PaddlePaddle版本兼容性**
+```bash
+# 如遇到API不兼容问题，确认版本
+python -c "import paddle; print(paddle.__version__)"
+# 应该输出：2.4.2
+
+# 如果版本不对，重新安装
+pip uninstall paddlepaddle-gpu -y
+pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
+```
+
+#### **5. 依赖库缺失**
+```bash
+# 错误：ModuleNotFoundError: No module named 'matplotlib'
+pip install matplotlib>=3.3.0
+
+# 错误：ModuleNotFoundError: No module named 'pandas'
+pip install pandas>=1.1.0
+
+# 或重新安装所有依赖
+pip install -r requirements.txt
+```
+
+#### **6. Windows路径问题**
+```bash
+# Windows用户如遇到路径分隔符问题，使用绝对路径
+python tools/eval.py -c D:/DACI/configs/manchu_faster_rcnn.yml \
+  -o weights=D:/DACI/models/faster_rcnn/best_model/model.pdparams
+```
+
+#### **7. 数据集路径配置**
+```yaml
+# 配置文件中的数据集路径（configs/*.yml）
+# 如果数据集位置不同，需要修改配置文件中的路径
+EvalDataset:
+  !VOCDataSet
+    dataset_dir: dataset/manchu
+    anno_path: val_list.txt
 ```
 
 ### 📖 引用
