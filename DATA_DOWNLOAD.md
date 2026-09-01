@@ -17,7 +17,7 @@
 - 类别标签文件 (labels.txt, infer_labels.json)
 
 **下载链接**:
-- 🔗 百度网盘: [待添加]
+- 🔗 百度网盘: [dataset.zip](https://pan.baidu.com/s/1jz9WLAvoZHW-iCcOpKoLzQ?pwd=cc7i) (提取码: cc7i)
 - 🔗 Google Drive: [待添加]
 - 🔗 Zenodo: [待添加] (推荐 - 有永久DOI)
 
@@ -223,7 +223,7 @@ Complete dataset and pre-trained models can be downloaded from the following lin
 - Category label files (labels.txt, infer_labels.json)
 
 **Download Links**:
-- 🔗 Baidu Netdisk: [TBA]
+- 🔗 Baidu Netdisk: [dataset.zip](https://pan.baidu.com/s/1jz9WLAvoZHW-iCcOpKoLzQ?pwd=cc7i) (Password: cc7i)
 - 🔗 Google Drive: [TBA]
 - 🔗 Zenodo: [TBA] (Recommended - permanent DOI)
 
