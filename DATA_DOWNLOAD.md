@@ -24,9 +24,9 @@
 ### 🤖 预训练模型 (412MB)
 
 **包含模型**:
-1. **Faster R-CNN** (159MB) - mAP 83.6%
-2. **PP-YOLOE+** (90MB) - mAP 79.2%
-3. **RT-DETR** (164MB) - mAP 87.1%
+1. **Faster R-CNN** (159MB) - mAP 91.11% @ Epoch 51
+2. **PP-YOLOE+ (m)** (90MB) - mAP 91.30% @ Epoch 244
+3. **RT-DETR (r50vd)** (164MB) - mAP 91.31% @ Epoch 33
 
 **下载链接**:
 - 🔗 百度网盘: [待添加]
@@ -217,9 +217,9 @@ Complete dataset and pre-trained models can be downloaded from the following lin
 ### 🤖 Pre-trained Models (412MB)
 
 **Models Included**:
-1. **Faster R-CNN** (159MB) - mAP 83.6%
-2. **PP-YOLOE+** (90MB) - mAP 79.2%
-3. **RT-DETR** (164MB) - mAP 87.1%
+1. **Faster R-CNN** (159MB) - mAP 91.11% @ Epoch 51
+2. **PP-YOLOE+ (m)** (90MB) - mAP 91.30% @ Epoch 244
+3. **RT-DETR (r50vd)** (164MB) - mAP 91.31% @ Epoch 33
 
 **Download Links**:
 - 🔗 Baidu Netdisk: [TBA]
