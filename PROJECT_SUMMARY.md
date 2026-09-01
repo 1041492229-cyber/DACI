@@ -16,7 +16,7 @@
 |---------|------|
 | **总文件数** | 7,258个文件 |
 | **项目总大小** | 约29GB（含.git） |
-| **代码脚本** | 21个Python脚本 |
+| **代码脚本** | 20个Python脚本 |
 | **配置文件** | 3个YAML配置 |
 | **数据集图像** | 754张（670训练+84验证） |
 | **预训练模型** | 3个（Faster R-CNN, PP-YOLOE+, RT-DETR） |
@@ -55,7 +55,7 @@ DACI/
 │   ├── ppyoloe/best_model/      (90MB)
 │   └── rtdetr/best_model/       (164MB)
 │
-├── scripts/                     (21个脚本，按功能分类)
+├── scripts/                     (20个脚本，按功能分类)
 │   ├── training/                (3个训练脚本)
 │   ├── inference/               (3个推理脚本)
 │   ├── evaluation/              (3个评估脚本)
