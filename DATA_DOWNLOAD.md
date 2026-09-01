@@ -43,9 +43,6 @@
 # MASI三模型综合分析
 python scripts/analysis/manchu_masi_three_detectors.py
 
-# 空间分析
-python scripts/analysis/manchu_spatial.py
-
 # 敏感性分析
 python scripts/analysis/manchu_sensitivity.py
 
