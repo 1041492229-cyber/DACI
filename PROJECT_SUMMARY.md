@@ -59,8 +59,8 @@ DACI/
 │   ├── training/                (3个训练脚本)
 │   ├── inference/               (3个推理脚本)
 │   ├── evaluation/              (3个评估脚本)
-│   ├── analysis/                (7个分析脚本)
-│   ├── visualization/           (7个可视化脚本)
+│   ├── analysis/                (6个分析脚本)
+│   ├── visualization/           (4个可视化脚本)
 │   └── utils/                   (1个工具脚本)
 │
 ├── analysis_output/             (13GB)
@@ -109,14 +109,10 @@ DACI/
 - ✅ `scripts/analysis/manchu_per_village_visual.py` - 村落级可视化
 - ✅ `scripts/analysis/manchu_rtdetr_masi.py` - RT-DETR MASI
 - ✅ `scripts/analysis/manchu_sensitivity.py` - 敏感性分析
-- ✅ `scripts/analysis/manchu_spatial.py` - 空间分析
 - ✅ `scripts/analysis/manchu_analysis.py` - 综合统计
 
 ### 可视化脚本
-- ✅ `scripts/visualization/manchu_daci_framework.py` - **DACI框架图**
-- ✅ `scripts/visualization/manchu_fig1_framework.py` - 论文图1
 - ✅ `scripts/visualization/manchu_qualitative_compare.py` - **三模型对比图**
-- ✅ `scripts/visualization/manchu_framework_diagram.py` - 框架流程图
 - ✅ `scripts/visualization/manchu_hetu_comparison.py` - 赫图阿拉对比
 - ✅ `scripts/visualization/manchu_hetuala_visual_check.py` - 赫图阿拉检查
 - ✅ `scripts/visualization/manchu_statistics.py` - 统计图表
