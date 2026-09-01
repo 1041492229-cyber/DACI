@@ -49,6 +49,7 @@ logs/
 *.cache
 
 # LaTeX
+latex/
 *.aux
 *.fdb_latexmk
 *.fls
