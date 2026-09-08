@@ -22,7 +22,7 @@ map_type: 11point
 num_classes: 3
 
 epoch: 300
-snapshot_epoch: 5         # save every 5 epochs to limit checkpoint disk
+snapshot_epoch: 1         # evaluate every epoch, including reported best epoch 244
 save_pro_model: True
 keep_top_k: 2
 log_iter: 50

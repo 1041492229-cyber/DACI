@@ -1,0 +1,17 @@
+{
+  "frcn": {
+    "filename": "ResNet50_vd_pretrained.pdparams",
+    "sha256": "0d10a714c8be046941d52f3f2eeb98f520146ae5726f310e9c056889544a9a5b",
+    "bytes": 142767307
+  },
+  "ppyoloe": {
+    "filename": "ppyoloe_crn_m_obj365_pretrained.pdparams",
+    "sha256": "b47c0eb3ea63d4040169c280c34af24e9f8d772aba9da51dda98d168967fffa0",
+    "bytes": 107113586
+  },
+  "rtdetr": {
+    "filename": "ResNet50_vd_ssld_v2_pretrained.pdparams",
+    "sha256": "19d3dcf546e60356398578f1dcb3f28cdb7d4b19d983b6921b8f0fda9f2d0416",
+    "bytes": 142548258
+  }
+}

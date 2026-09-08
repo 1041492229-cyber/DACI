@@ -1,0 +1,39 @@
+==============================================================================
+  RT-DETR — MASI analysis (EWM as S1)
+==============================================================================
+
+-- EWM weights --
+   Roof      : 0.1615
+   Chimney   : 0.6710
+   Window    : 0.1675
+
+-- S1 (EWM) ranking --
+Rank  Village            Region                MASI
+----------------------------------------------------------
+   1  Liujia             Central Liaoning     86.75
+   2  DaqiDongZhangzi    W. Liaoning          78.20
+   3  Laocheng           NE Liaoning          50.34
+   4  Shengli            NE Liaoning          32.31
+   5  Xitai              W. Liaoning          31.71
+   6  Xishaoguo          W. Liaoning          29.32
+   7  Yaozhan            NE Liaoning          25.99
+   8  Wangjia            SE Liaoning          24.66
+   9  Dingziyu           Central Liaoning     22.00
+  10  Dalishu            SE Liaoning          21.02
+  11  Hetu Ala           NE Liaoning          20.09
+  12  Hekou              SE Liaoning          15.01
+  13  Zhengbaiqi         SE Liaoning          14.57
+
+-- Weight sensitivity (6 schemes, Kendall tau upper triangle) --
+   tau_min  = 0.590
+   tau_mean = 0.766
+   tau_max  = 0.974
+
+-- Hetu Ala village z-score (vs 13-village mean+sd) --
+   MASI = 20.09,  mean = 34.77,  sd = 23.13
+   Z    = -0.63
+
+-- Hetu Ala Heritage Boundary Spillover (chimney rate) --
+   Ruins   chimney rate: 37/39 = 94.9%
+   Village chimney rate: 18/112 = 16.1%
+   Spillover ratio: 5.90x

@@ -143,6 +143,10 @@ def dict_merge(dct, merge_dct):
         if (k in dct and isinstance(dct[k], dict) and
                 isinstance(merge_dct[k], collectionsAbc.Mapping)):
             dict_merge(dct[k], merge_dct[k])
+        elif (k in dct and hasattr(dct[k], '__dict__') and
+              isinstance(v, collectionsAbc.Mapping) and 'name' not in v):
+            # Dotted CLI overrides must retain instances constructed by YAML tags.
+            dict_merge(dct[k].__dict__, v)
         else:
             dct[k] = merge_dct[k]
     return dct

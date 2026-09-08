@@ -1,8 +1,9 @@
-#!/bin/bash
-# Train Faster R-CNN model for Manchu Architecture Detection
-# 训练Faster R-CNN模型用于满族建筑检测
+#!/usr/bin/env bash
+set -euo pipefail
 
-python tools/train.py -c configs/manchu_faster_rcnn.yml
+# Resolve the repository so this wrapper works from any current directory.
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+cd "$REPO_ROOT"
 
-# Resume training from checkpoint (取消注释以从检查点恢复训练)
-# python tools/train.py -c configs/manchu_faster_rcnn.yml -r output/manchu_faster_rcnn/
+exec python reproduce.py train --model frcn --device gpu "$@"

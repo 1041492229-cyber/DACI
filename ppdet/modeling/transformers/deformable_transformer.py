@@ -66,11 +66,12 @@ class MSDeformableAttention(nn.Layer):
         self.output_proj = nn.Linear(embed_dim, embed_dim)
         try:
             # use cuda op
-            print('use cuda ms_deformable_attn op!')
             from deformable_detr_ops import ms_deformable_attn
-        except:
+            print('use cuda ms_deformable_attn op!')
+        except ImportError:
             # use paddle func
             from .utils import deformable_attention_core_func as ms_deformable_attn
+            print('use portable Paddle deformable attention implementation')
         self.ms_deformable_attn_core = ms_deformable_attn
 
         self._reset_parameters()

@@ -37,9 +37,10 @@ env/
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# Training outputs (除了best_model)
+# Training and reproducibility outputs
 output/
-!output/best_model/
+artifacts/
+runs/
 logs/
 *.log
 
@@ -47,6 +48,7 @@ logs/
 *.tmp
 *.bak
 *.cache
+tests/tmp*/
 
 # LaTeX
 latex/
@@ -63,9 +65,15 @@ latex/
 inference_model/
 deploy/python/output/
 
-# Large files
-*.pdparams.bak
+# Downloaded paper assets and checkpoints
+dataset/manchu/
+models/
+*.zip
+*.pdparams
 *.pdopt
+*.pdema
+*.pdstates
+*.pdparams.bak
 
 # System files
 Thumbs.db

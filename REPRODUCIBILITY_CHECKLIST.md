@@ -1,290 +1,176 @@
-# 论文实验复现性检查清单 / Reproducibility Checklist
+# 论文实验复现检查清单
 
-**项目**: DACI - Detection-Analysis-Comparison-Interpretation Framework  
-**检查日期**: 2024年  
-**检查范围**: 论文所有实验的完整复现性
+本清单面向 `main.pdf` 的数值实验。它区分两件事：
 
----
+1. **发布 checkpoint 参考核验**：使用固定数据、固定清单和发布权重，检查结果是否落在论文参考值上；
+2. **从头训练的方法再现**：使用固定配置和 `--seed 42` 重新训练，检查流程与量级是否合理，但不承诺逐位复现已发布 checkpoint 的峰值。
 
-## ✅ 1. 核心数据文件
+不要把这两种验证混为一谈。
 
-| 项目 | 状态 | 位置 | 说明 |
-|------|------|------|------|
-| 训练集图像 | ✅ | dataset.zip (3.5GB) | 670张图像 |
-| 验证集图像 | ✅ | dataset.zip (3.5GB) | 84张图像 |
-| VOC标注文件 | ✅ | dataset.zip (3.5GB) | 754个XML文件 |
-| 类别标签 | ✅ | dataset/manchu/labels.txt | 3类建筑元素 |
-| 数据集划分 | ✅ | train_list.txt, val_list.txt | 8:1:1划分 |
+当前稿件与仓库可执行配方有少量已登记的参数和口径对齐项。下表映射的是仓库真实运行的输入与产物；尤其 L1 的 S5/S6 和 Table 13，请参阅 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)。
 
-**下载地址**: 百度网盘 (DATA_DOWNLOAD.md)
+## A. 资产检查
 
----
+在运行检测或 DACI 前，以下资产必须存在并通过 CLI 检查：
 
-## ✅ 2. 预训练模型
+| 项目 | 必需内容 | 核验方式 |
+| --- | --- | --- |
+| v837 检测基准 | 837 JPEG、VOC XML、`train_list.txt`、`val_list.txt`、`test_list.txt`。 | `python reproduce.py check` |
+| 固定划分 | 670 train / 84 val / 83 test，seed 42。 | `metadata/dataset_manifest.json` 与 `split_report.txt`。 |
+| 类别统计 | 3,598 objects: chimney 1,010; roof 668; window 1,920。 | `metadata/dataset_manifest.json` 与 `python reproduce.py check --full-hashes`。 |
+| 空间推理输入 | 13 village collections (1,058 images) + Hetu Ala ruins (39 images)。 | `python reproduce.py check` |
+| 发布权重 | 三个规范 `model.pdparams` 路径。 | `metadata/assets.json` 与 `python reproduce.py check --full-hashes`。 |
+| 运行时 | Python、Paddle、可选 GPU 可导入。 | `python reproduce.py check --runtime --device gpu`；CPU 使用 `--device cpu`。 |
 
-| 模型 | 状态 | 文件大小 | mAP | 收敛轮次 | 文件路径 |
-|------|------|---------|-----|---------|---------|
-| Faster R-CNN | ✅ | 159MB | 91.11% | Epoch 51 | models/faster_rcnn/best_model/model.pdparams |
-| PP-YOLOE+ (m) | ✅ | 90MB | 91.30% | Epoch 244 | models/ppyoloe/best_model/model.pdparams |
-| RT-DETR (r50vd) | ✅ | 164MB | 91.31% | Epoch 33 | models/rtdetr/best_model/model.pdparams |
+准备命令：
 
-**下载地址**: 百度网盘 (DATA_DOWNLOAD.md)
-
----
-
-## ✅ 3. 配置文件
-
-| 配置文件 | 状态 | 用途 |
-|---------|------|------|
-| configs/manchu_faster_rcnn.yml | ✅ | Faster R-CNN训练/评估 |
-| configs/manchu_ppyoloe.yml | ✅ | PP-YOLOE+训练/评估 |
-| configs/manchu_rtdetr.yml | ✅ | RT-DETR训练/评估 |
-
----
-
-## ✅ 4. 训练脚本
-
-| 脚本 | 状态 | 对应论文内容 |
-|------|------|-------------|
-| scripts/training/train_faster_rcnn.sh | ✅ | Table 5: 训练参数 |
-| scripts/training/train_ppyoloe.sh | ✅ | Table 5: 训练参数 |
-| scripts/training/train_rtdetr.sh | ✅ | Table 5: 训练参数 |
-
----
-
-## ✅ 5. 评估脚本
-
-| 脚本 | 状态 | 对应论文内容 |
-|------|------|-------------|
-| tools/eval.py | ✅ | Table 5: mAP性能 |
-| scripts/evaluation/manchu_per_class_eval.py | ✅ | Table 6: 分类别性能 |
-| scripts/evaluation/manchu_benchmark.py | ✅ | Table 7: 置信度阈值消融 |
-| scripts/evaluation/manchu_training_curves.py | ✅ | 训练曲线可视化 |
-
----
-
-## ✅ 6. 分析脚本
-
-| 脚本 | 状态 | 对应论文内容 |
-|------|------|-------------|
-| scripts/analysis/manchu_masi_three_detectors.py | ✅ | Table 9: MASI排名 |
-| scripts/analysis/manchu_entropy_weight.py | ✅ | Section 3.3: 熵权法 |
-| scripts/analysis/manchu_sensitivity.py | ✅ | Table 8: 敏感性分析 |
-| scripts/analysis/manchu_per_village_visual.py | ✅ | 村落级检测可视化 |
-| scripts/analysis/manchu_rtdetr_masi.py | ✅ | RT-DETR单模型MASI |
-
----
-
-## ✅ 7. 可视化脚本（论文图表生成）
-
-| 脚本 | 状态 | 生成图表 | 论文位置 |
-|------|------|---------|---------|
-| manchu_fig1_framework.py | ✅ | Fig.1 DACI框架图 | Figure 1 |
-| manchu_qualitative_compare.py | ✅ | 定性比较图 | 论文正文 |
-| manchu_hetu_comparison.py | ✅ | 赫图阿拉异常分析 | Table 13-14 |
-| manchu_daci_framework.py | ✅ | DACI流程图 | 方法论部分 |
-| manchu_statistics.py | ✅ | 统计图表 | 多处图表 |
-| manchu_training_curves.py | ✅ | 训练曲线 | 训练过程 |
-
-**注意**: 论文中还包含以下图表，通过分析脚本自动生成：
-- Fig.2 MASI排名 (manchu_masi_three_detectors.py)
-- Fig.3 置信度分布 (manchu_benchmark.py)
-- Fig.4 雷达图 (manchu_masi_three_detectors.py)
-- Fig.5 特征分布 (manchu_statistics.py)
-- Fig.6 统计检验 (manchu_sensitivity.py)
-- Fig.7 赫图阿拉异常 (manchu_hetu_comparison.py)
-
----
-
-## ✅ 8. 推理脚本
-
-| 脚本 | 状态 | 用途 |
-|------|------|------|
-| scripts/inference/my_infer.py | ✅ | 通用推理接口 |
-| scripts/inference/manchu_rtdetr_inference.py | ✅ | RT-DETR专用推理 |
-| tools/infer.py | ✅ | PaddleDetection CLI推理 |
-
----
-
-## ✅ 9. 核心依赖库
-
-| 库 | 版本要求 | 状态 | 说明 |
-|----|---------|------|------|
-| Python | 3.8+ | ✅ | 基础环境 |
-| PaddlePaddle | 2.4.2 | ✅ | 深度学习框架 |
-| CUDA | 11.2+ | ✅ | GPU加速 |
-| numpy | <2.0 | ✅ | 数值计算 |
-| matplotlib | >=3.3.0 | ✅ | 可视化 |
-| pandas | >=1.1.0 | ✅ | 数据分析 |
-| opencv-python | <=4.6.0 | ✅ | 图像处理 |
-| scipy | - | ✅ | 科学计算 |
-| pycocotools | - | ✅ | 检测评估 |
-
-**完整依赖**: requirements.txt
-
----
-
-## ✅ 10. PaddleDetection核心代码
-
-| 目录/文件 | 状态 | 大小 | 说明 |
-|----------|------|------|------|
-| ppdet/ | ✅ | 24MB | PaddleDetection核心代码（951个文件） |
-| setup.py | ✅ | 4KB | 安装脚本 |
-| tools/train.py | ✅ | - | 训练工具 |
-| tools/eval.py | ✅ | - | 评估工具 |
-| tools/infer.py | ✅ | - | 推理工具 |
-
----
-
-## ✅ 11. 文档完整性
-
-| 文档 | 状态 | 内容 |
-|------|------|------|
-| README.md | ✅ | 完整安装和使用指南（中英文） |
-| DATA_DOWNLOAD.md | ✅ | 数据和模型下载说明 |
-| CLAUDE.md | ✅ | 项目技术说明 |
-| PROJECT_STRUCTURE.md | ✅ | 项目结构详细说明 |
-| requirements.txt | ✅ | 完整依赖列表 |
-
----
-
-## ✅ 12. 论文表格复现映射
-
-| 论文表格 | 对应脚本/命令 | 输出位置 |
-|---------|-------------|---------|
-| Table 5: 训练参数和mAP | `tools/eval.py` | 命令行输出 |
-| Table 6: 分类别性能 | `scripts/evaluation/manchu_per_class_eval.py` | 命令行/CSV |
-| Table 7: 置信度阈值消融 | `scripts/evaluation/manchu_benchmark.py` | 命令行/CSV |
-| Table 8: 敏感性分析 (Kendall τ) | `scripts/analysis/manchu_sensitivity.py` | analysis_output/ |
-| Table 9: MASI排名 | `scripts/analysis/manchu_masi_three_detectors.py` | analysis_output/ |
-| Table 10-12: 统计检验 | `scripts/analysis/manchu_sensitivity.py` | analysis_output/ |
-| Table 13-14: 赫图阿拉异常 | `scripts/visualization/manchu_hetu_comparison.py` | analysis_output/ |
-
----
-
-## ✅ 13. 完整复现流程
-
-### 13.1 环境安装（~15分钟）
-```bash
-conda create -n daci python=3.8
-conda activate daci
-pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
-pip install -r requirements.txt
-python setup.py install
+```powershell
+python reproduce.py prepare --dataset-zip <dataset.zip> --models-zip <models.zip>
+python reproduce.py check --full-hashes --runtime --device gpu
 ```
 
-### 13.2 数据准备（取决于下载速度）
-```bash
-# 从百度网盘下载 dataset.zip (3.5GB) 和 models.zip (412MB)
-unzip dataset.zip
-unzip models.zip
+`verify` 不是资产检查；它必须等到下文的评估、测试、推理和分析产物齐全后再调用。
+
+## B. 论文表格与命令映射
+
+| 论文内容 | 固定输入 | 命令 | 关键产物 / 参考值 |
+| --- | --- | --- | --- |
+| Table 2，类别分布 | v837 标注数据 | `python reproduce.py check --full-hashes` | 837 图像、3,598 objects、三类对象数。 |
+| Table 3，训练设置 | 已提交 YAML | `python reproduce.py check` | 三模型的配置文件与递归基础配置。 |
+| Table 4，L1 六种权重方案 | 检测器 bbox + 每模型 F1 | `python reproduce.py analyse --model all` | EWM、Equal、F1-proportional、F1-inverse、S5 `0.15/0.60/0.25`、S6 `0.25/0.35/0.40`（Roof/Chimney/Window；见对齐说明）。 |
+| Table 5，验证 mAP | 84-image validation split + 发布权重 | `python reproduce.py eval --model all --split val --device gpu` | 91.11 / 91.30 / 91.31%。 |
+| Table 6，测试 P/R/F1 | 83-image test split + 发布权重 | `python reproduce.py test --model all --device gpu` | 置信度 0.5、IoU 0.5 的每类及 micro F1。 |
+| Table 7，阈值消融 | 同一固定测试集 | 同上 | 0.5 / 0.6 / 0.7 的 `threshold_ablation.json`。 |
+| Table 8，L1 | 13-village bbox JSON + own F1 | `python reproduce.py analyse --model all` | 最低 Kendall tau。 |
+| Table 9，L2 | 同上 | 同上 | 三模型 EWM 权重与最大差。 |
+| Table 10，L3 | 同上 | 同上 | EWM 排名的 Spearman rho / Kendall tau。 |
+| Table 11，Top-3 | 同上 | 同上 | EWM 下的三检测器 Top-3 集合。 |
+| Table 12，认证 | Table 8--10 产物 | 同上 | L1/L2/L3 阈值判断。 |
+| Table 13，Hetu Ala 烟囱密度 | 13 villages + ruins bbox JSON | 同上 | 历史检测数/图像的遗址/现代村比值；出现率另行输出。 |
+| Table 14，Hetu Ala MASI | 同上 | 同上 | MASI、z-score 与 13-village rank。 |
+
+## C. 发布 checkpoint 的参考数值
+
+### C.1 检测性能
+
+| Detector | Validation peak VOC mAP@0.5 | Peak epoch | Test micro F1 at 0.5 |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 91.11% | 51 / 100 | 0.851 |
+| PP-YOLOE+ (m) | 91.30% | 244 / 300 | 0.852 |
+| RT-DETR (r50vd) | 91.31% | 33 / 100 | 0.849 |
+
+Table 7 的总体 F1 阈值参考：
+
+| Confidence | Faster R-CNN | PP-YOLOE+ | RT-DETR | Spread |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 0.851 | 0.852 | 0.849 | 0.003 |
+| 0.6 | 0.853 | 0.825 | 0.838 | 0.028 |
+| 0.7 | 0.852 | 0.752 | 0.814 | 0.100 |
+
+### C.2 DACI L1/L2/L3
+
+| 检查 | 论文参考值 | 接受阈值 |
+| --- | ---: | ---: |
+| L1: 全检测器中的最小 Kendall tau | 0.590 | >= 0.50 |
+| L2: 最大 EWM 权重差 | 0.036 | <= 0.10 |
+| L3: 最小 Spearman rho | 0.764 | >= 0.70 |
+
+Table 9 的 EWM 权重：
+
+| Feature | Faster R-CNN | PP-YOLOE+ | RT-DETR |
+| --- | ---: | ---: | ---: |
+| Roof | 0.1455 | 0.1638 | 0.1615 |
+| Chimney | 0.7073 | 0.6767 | 0.6710 |
+| Window | 0.1472 | 0.1595 | 0.1675 |
+
+Table 10 的 EWM 排名相关性：
+
+| Detector pair | Spearman rho | Kendall tau |
+| --- | ---: | ---: |
+| Faster R-CNN vs PP-YOLOE+ | 0.967 | 0.872 |
+| Faster R-CNN vs RT-DETR | 0.830 | 0.744 |
+| PP-YOLOE+ vs RT-DETR | 0.764 | 0.615 |
+
+Table 11 在 EWM 下的共同 Top-3 集合为 Liujia、DaqiDongZhangzi、Laocheng。额外核对全部 3 模型 × 6 方案的 18 个组合后，Top-3 集合仍全部相同；该结果支持稿件中的集合一致性表述，无需对此作勘误。集合一致不表示三个村落的内部顺序始终相同。
+
+### C.3 Hetu Ala 检查
+
+| Detector | Ruins / adjacent modern-village chimney-density ratio | Hetu Ala MASI | Rank / 13 |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 10.34x | 14.89 | 10 |
+| PP-YOLOE+ | 9.14x | 20.30 | 9 |
+| RT-DETR | 5.90x | 20.09 | 11 |
+
+## D. 产物完整性检查
+
+完成发布 checkpoint 的完整流程后，默认输出根 `runs/paper/` 应包含：
+
+```text
+evaluation/{frcn,ppyoloe,rtdetr}/val/metrics.json
+test/{frcn,ppyoloe,rtdetr}/per_class_f1.json
+test/{frcn,ppyoloe,rtdetr}/threshold_ablation.json
+bboxes/<detector>__<collection>.json         # 共 42 份
+analysis/                                    # counts, weights, ranks, L1/L2/L3, Hetu Ala
 ```
 
-### 13.3 验证模型性能（~30分钟，GPU）
-```bash
-python tools/eval.py -c configs/manchu_faster_rcnn.yml -o weights=models/faster_rcnn/best_model/model.pdparams
-python tools/eval.py -c configs/manchu_ppyoloe.yml -o weights=models/ppyoloe/best_model/model.pdparams
-python tools/eval.py -c configs/manchu_rtdetr.yml -o weights=models/rtdetr/best_model/model.pdparams
+如果 `analyse` 因 bbox JSON 数量或 F1 文件不完整而停止，这是预期的保护行为。请先完成 `test` 与 `infer`，或显式提供完整归档路径：
+
+```powershell
+python reproduce.py analyse `
+  --bbox-dir D:\archive\bboxes `
+  --f1-dir D:\archive\test `
+  --output runs\archived_analysis
 ```
 
-**预期输出**: mAP 91.11%, 91.30%, 91.31%
+完成上述产物后，发布 checkpoint 运行使用：
 
-### 13.4 运行MASI分析（~15分钟）
-```bash
-python scripts/analysis/manchu_masi_three_detectors.py
-python scripts/analysis/manchu_entropy_weight.py
-python scripts/analysis/manchu_sensitivity.py
+```powershell
+python reproduce.py verify --mode published --output runs\paper
 ```
 
-### 13.5 生成论文图表（~10分钟）
-```bash
-python scripts/visualization/manchu_fig1_framework.py
-python scripts/visualization/manchu_daci_framework.py
-python scripts/visualization/manchu_qualitative_compare.py
-python scripts/visualization/manchu_hetu_comparison.py
-python scripts/evaluation/manchu_training_curves.py
+重新训练运行使用：
+
+```powershell
+python reproduce.py verify --mode retrained --output <retrain-run>
 ```
 
-**输出位置**: `analysis_output/figures/`
+`published` 模式比较固定参考记录；`retrained` 模式检查产物完整性和论文接受阈值，不要求新训练结果与历史 peak 数值完全相等。
 
----
+## E. 从头训练检查
 
-## ✅ 14. 常见问题排查
+```powershell
+python reproduce.py train --model all --seed 42 --device gpu --dry-run
+python reproduce.py train --model all --seed 42 --device gpu --output runs\retrain
+```
 
-### 14.1 CUDA内存不足
-**症状**: `Out of memory error`  
-**解决**: 编辑配置文件，降低 `batch_size` 从 2 改为 1
+`--smoke` 仅运行 1 epoch、4 张训练图像和 4 张验证图像，用于检查配置和管线，不产生论文性能声明。需要恢复单个模型时，使用该模型的 checkpoint prefix，并明确指定它所属的输出根：
 
-### 14.2 模型文件路径错误
-**症状**: `FileNotFoundError: model.pdparams`  
-**解决**: 检查目录结构，确保 `models/*/best_model/model.pdparams` 存在
+```powershell
+python reproduce.py train --model frcn --output runs\retrain --resume runs\retrain\checkpoints\frcn\checkpoint_prefix --device gpu
+```
 
-### 14.3 依赖库缺失
-**症状**: `ModuleNotFoundError`  
-**解决**: `pip install -r requirements.txt`
+将上例的 `checkpoint_prefix` 替换为真实前缀（例如 `model_final`）。保留整个 `runs\retrain\checkpoints\<model>\` 目录：前缀对应的 `.pdparams` 和 `.pdopt`，PP-YOLOE+/RT-DETR 还需 `.pdema`，以及 `best_model.pdparams`、`best_model.pdstates`。同时保留原始 `runs\retrain\training\<model>\run.json`；缺少这些状态时 CLI 会拒绝恢复。
 
-### 14.4 PaddlePaddle版本不兼容
-**症状**: API错误  
-**解决**: 卸载后重装指定版本 `pip install paddlepaddle-gpu==2.4.2`
+`--epochs` 是结束时的总轮数，不是额外轮数；恢复时小于或等于 checkpoint 已完成轮数会报错。比如已完成 20 epochs，`--epochs 30` 才表示再运行 10 epochs。显式改变总轮数须在运行记录中注明。`--smoke` 不可与 `--epochs` 或 `--resume` 混用。
 
----
+训练阶段至少应记录：
 
-## ✅ 15. 硬件要求
+- `--seed 42`、CLI 参数、使用的 `configs/` 文件和运行时版本；
+- 每个模型的验证结果与统一 checkpoint 位置；
+- 后续评估、测试、空间推理和分析使用的 `--models`、`--output` 路径。
 
-| 项目 | 最低配置 | 推荐配置 |
-|------|---------|---------|
-| GPU | 4GB显存（仅推理） | 10GB+（训练） |
-| CPU | 4核 | 8核+ |
-| 内存 | 8GB | 16GB+ |
-| 硬盘 | 20GB | 50GB+ |
-| 操作系统 | Windows 10+ / Linux | Ubuntu 20.04 / Windows 11 |
+新训练结果应报告为“按公开配置和固定划分的再运行”。只有发布权重、固定数据清单及通过元数据核验的运行可以直接作为论文参考数值的检查。
 
----
+## F. 已完成验证与版本检查
 
-## ✅ 16. 复现认证
+- 独立 Windows CPU venv 按 Paddle CPU、通用依赖的顺序完成安装，`pip check` 无错误，49 项 unittest 通过。
+- 三模型 GPU 全量验证分别覆盖 84 张验证图像、83 张测试图像、1,097 张空间图像；保存的预测经 CPU 重算后，全部 708 项数值比较通过。
+- 三模型分别通过 1 epoch、4 张训练/4 张验证的短训练，再恢复增加 2 epochs，并通过最佳权重重载后的两图推理；没有完成本轮 100/300/100 epochs 全量重训。
+- CPU 已通过运行时/导入检查与三个模型各两图推理；CPU 全量检测和 CPU 训练未列为已执行实验。
+- 论文正式发表前仓库保持 Private；`main` 为正式分支，保留历史 `master`，目标 tag 为 `v1.0.0`。软件引用使用 [CITATION.cff](CITATION.cff)，并记录实际 tag/commit。
 
-### 已验证项目
-- ✅ 所有依赖库已在requirements.txt中明确指定
-- ✅ 所有源代码（包括ppdet/）已包含在仓库中
-- ✅ 数据集和模型已上传到百度网盘
-- ✅ 所有论文表格和图表都有对应的生成脚本
-- ✅ 完整的安装和运行文档已编写（中英文）
-- ✅ 7个常见问题的排查方案已提供
-- ✅ 完整的复现流程已测试
+详细运行记录和局限见 [docs/VALIDATION.md](docs/VALIDATION.md)。
 
+## G. 非数值资产范围
 
----
-
-## ✅ 17. 最终检查结果
-
-| 检查项 | 状态 | 说明 |
-|-------|------|------|
-| 数据完整性 | ✅ | 754张图像+标注，百度网盘可下载 |
-| 模型完整性 | ✅ | 3个训练好的模型，百度网盘可下载 |
-| 代码完整性 | ✅ | 21个脚本+ppdet核心代码 |
-| 配置完整性 | ✅ | 3个模型配置文件 |
-| 依赖完整性 | ✅ | requirements.txt包含所有依赖 |
-| 文档完整性 | ✅ | 中英文双语，详细的安装和使用说明 |
-| 复现流程 | ✅ | 从零到生成论文图表的完整步骤 |
-| 故障排查 | ✅ | 7个常见问题的解决方案 |
-
----
-
-## 📝 总结
-
-**本项目已具备完整的论文实验复现能力。** 任何研究者都可以通过以下步骤完全复现论文中的所有实验结果：
-
-1. 克隆GitHub仓库
-2. 下载数据和模型（百度网盘）
-3. 安装依赖环境
-4. 运行评估脚本验证模型性能
-5. 运行分析脚本复现MASI排名
-6. 运行可视化脚本生成论文图表
-
-**预计总时间**: ~2-3小时（含下载时间）
-
----
-
-**检查人员**: Claude  
-**最后更新**: 2024年  
-**GitHub仓库**: https://github.com/1041492229-cyber/DACI (私密)
+本清单不把论文框架图、排版源文件或其他出版资产误列为已上传的实验输入。论文数值实验的范围由本页、[docs/REPRODUCE.md](docs/REPRODUCE.md)、[docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md) 和 `metadata/` 定义。

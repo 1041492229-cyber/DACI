@@ -1,0 +1,19 @@
+﻿scheme,pair,spearman_rho,spearman_p,kendall_tau,kendall_p
+S1 EWM (objective),Faster R-CNN vs PP-YOLOE+,0.967,0.0,0.872,0.0
+S1 EWM (objective),Faster R-CNN vs RT-DETR,0.83,0.0005,0.744,0.0001
+S1 EWM (objective),PP-YOLOE+ vs RT-DETR,0.764,0.0024,0.615,0.0027
+"S2 Equal (1/3,1/3,1/3)",Faster R-CNN vs PP-YOLOE+,0.973,0.0,0.897,0.0
+"S2 Equal (1/3,1/3,1/3)",Faster R-CNN vs RT-DETR,0.967,0.0,0.923,0.0
+"S2 Equal (1/3,1/3,1/3)",PP-YOLOE+ vs RT-DETR,0.934,0.0,0.821,0.0
+S3 F1-Proportional (own),Faster R-CNN vs PP-YOLOE+,0.984,0.0,0.923,0.0
+S3 F1-Proportional (own),Faster R-CNN vs RT-DETR,0.984,0.0,0.949,0.0
+S3 F1-Proportional (own),PP-YOLOE+ vs RT-DETR,0.967,0.0,0.872,0.0
+S4 F1-Inverse (own),Faster R-CNN vs PP-YOLOE+,0.989,0.0,0.949,0.0
+S4 F1-Inverse (own),Faster R-CNN vs RT-DETR,0.94,0.0,0.821,0.0
+S4 F1-Inverse (own),PP-YOLOE+ vs RT-DETR,0.934,0.0,0.821,0.0
+S5 Chimney-Dominant (0.60),Faster R-CNN vs PP-YOLOE+,0.956,0.0,0.846,0.0
+S5 Chimney-Dominant (0.60),Faster R-CNN vs RT-DETR,0.868,0.0001,0.769,0.0001
+S5 Chimney-Dominant (0.60),PP-YOLOE+ vs RT-DETR,0.83,0.0005,0.718,0.0003
+S6 Chimney-Reduced (0.35),Faster R-CNN vs PP-YOLOE+,0.978,0.0,0.923,0.0
+S6 Chimney-Reduced (0.35),Faster R-CNN vs RT-DETR,0.962,0.0,0.897,0.0
+S6 Chimney-Reduced (0.35),PP-YOLOE+ vs RT-DETR,0.929,0.0,0.821,0.0

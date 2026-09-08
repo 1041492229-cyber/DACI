@@ -1,0 +1,4 @@
+﻿detector,ruins_chimney,ruins_n_imgs,ruins_rate_pct,village_chimney,village_n_imgs,village_rate_pct,spillover_ratio
+Faster R-CNN,36,39,92.31,10,112,8.93,10.34
+PP-YOLOE+,35,39,89.74,11,112,9.82,9.14
+RT-DETR,37,39,94.87,18,112,16.07,5.9

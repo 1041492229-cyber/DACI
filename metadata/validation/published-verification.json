@@ -1,0 +1,5674 @@
+{
+  "passed": true,
+  "mode": "published",
+  "missing": [],
+  "errors": [],
+  "comparisons": [
+    {
+      "item": "frcn/val/n_images",
+      "actual": 84,
+      "expected": 84,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": false
+    },
+    {
+      "item": "frcn/val/mAP_percent",
+      "actual": 91.11,
+      "expected": 91.11,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/P",
+      "actual": 0.8818181818181818,
+      "expected": 0.8818181818181818,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/R",
+      "actual": 0.9509803921568627,
+      "expected": 0.9509803921568627,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/F1",
+      "actual": 0.9150943396226415,
+      "expected": 0.9150943396226415,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/TP",
+      "actual": 97,
+      "expected": 97,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/FP",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Chimney/FN",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/P",
+      "actual": 0.8701298701298701,
+      "expected": 0.8701298701298701,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/R",
+      "actual": 1.0,
+      "expected": 1.0,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/F1",
+      "actual": 0.9305555555555556,
+      "expected": 0.9305555555555556,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/TP",
+      "actual": 67,
+      "expected": 67,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/FP",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Roof/FN",
+      "actual": 0,
+      "expected": 0,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/P",
+      "actual": 0.7772277227722773,
+      "expected": 0.7772277227722773,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/R",
+      "actual": 0.8010204081632653,
+      "expected": 0.8010204081632653,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/F1",
+      "actual": 0.7889447236180904,
+      "expected": 0.7889447236180904,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/TP",
+      "actual": 157,
+      "expected": 157,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/FP",
+      "actual": 45,
+      "expected": 45,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Window/FN",
+      "actual": 39,
+      "expected": 39,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/P",
+      "actual": 0.8251928020565553,
+      "expected": 0.8251928020565553,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/R",
+      "actual": 0.8794520547945206,
+      "expected": 0.8794520547945206,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/F1",
+      "actual": 0.8514588859416446,
+      "expected": 0.8514588859416446,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/TP",
+      "actual": 321,
+      "expected": 321,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/FP",
+      "actual": 68,
+      "expected": 68,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/test/Overall (micro)/FN",
+      "actual": 44,
+      "expected": 44,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/ablation/0.5",
+      "actual": 0.8514588859416446,
+      "expected": 0.851,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/ablation/0.6",
+      "actual": 0.8529411764705883,
+      "expected": 0.853,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/ablation/0.7",
+      "actual": 0.8521505376344086,
+      "expected": 0.852,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/val/n_images",
+      "actual": 84,
+      "expected": 84,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": false
+    },
+    {
+      "item": "ppyoloe/val/mAP_percent",
+      "actual": 91.3,
+      "expected": 91.3,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/P",
+      "actual": 0.9090909090909091,
+      "expected": 0.9090909090909091,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/R",
+      "actual": 0.8823529411764706,
+      "expected": 0.8823529411764706,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/F1",
+      "actual": 0.8955223880597014,
+      "expected": 0.8955223880597014,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/TP",
+      "actual": 90,
+      "expected": 90,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/FP",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Chimney/FN",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/P",
+      "actual": 0.9154929577464789,
+      "expected": 0.9154929577464789,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/R",
+      "actual": 0.9701492537313433,
+      "expected": 0.9701492537313433,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/F1",
+      "actual": 0.9420289855072463,
+      "expected": 0.9420289855072463,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/TP",
+      "actual": 65,
+      "expected": 65,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/FP",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Roof/FN",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/P",
+      "actual": 0.7969543147208121,
+      "expected": 0.7969543147208121,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/R",
+      "actual": 0.8010204081632653,
+      "expected": 0.8010204081632653,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/F1",
+      "actual": 0.7989821882951653,
+      "expected": 0.7989821882951653,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/TP",
+      "actual": 157,
+      "expected": 157,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/FP",
+      "actual": 40,
+      "expected": 40,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Window/FN",
+      "actual": 39,
+      "expected": 39,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/P",
+      "actual": 0.8501362397820164,
+      "expected": 0.8501362397820164,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/R",
+      "actual": 0.8547945205479452,
+      "expected": 0.8547945205479452,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/F1",
+      "actual": 0.8524590163934426,
+      "expected": 0.8524590163934426,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/TP",
+      "actual": 312,
+      "expected": 312,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/FP",
+      "actual": 55,
+      "expected": 55,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/test/Overall (micro)/FN",
+      "actual": 53,
+      "expected": 53,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/ablation/0.5",
+      "actual": 0.8524590163934426,
+      "expected": 0.852,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/ablation/0.6",
+      "actual": 0.8254437869822484,
+      "expected": 0.825,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/ablation/0.7",
+      "actual": 0.752442996742671,
+      "expected": 0.752,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/val/n_images",
+      "actual": 84,
+      "expected": 84,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": false
+    },
+    {
+      "item": "rtdetr/val/mAP_percent",
+      "actual": 91.31,
+      "expected": 91.31,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/P",
+      "actual": 0.8611111111111112,
+      "expected": 0.8611111111111112,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/R",
+      "actual": 0.9117647058823529,
+      "expected": 0.9117647058823529,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/F1",
+      "actual": 0.8857142857142858,
+      "expected": 0.8857142857142858,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/TP",
+      "actual": 93,
+      "expected": 93,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/FP",
+      "actual": 15,
+      "expected": 15,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Chimney/FN",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/P",
+      "actual": 0.9014084507042254,
+      "expected": 0.9014084507042254,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/R",
+      "actual": 0.9552238805970149,
+      "expected": 0.9552238805970149,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/F1",
+      "actual": 0.927536231884058,
+      "expected": 0.927536231884058,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/TP",
+      "actual": 64,
+      "expected": 64,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/FP",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Roof/FN",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/P",
+      "actual": 0.7735849056603774,
+      "expected": 0.7735849056603774,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/R",
+      "actual": 0.8367346938775511,
+      "expected": 0.8367346938775511,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/F1",
+      "actual": 0.803921568627451,
+      "expected": 0.803921568627451,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/TP",
+      "actual": 164,
+      "expected": 164,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/FP",
+      "actual": 48,
+      "expected": 48,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Window/FN",
+      "actual": 32,
+      "expected": 32,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/P",
+      "actual": 0.8209718670076727,
+      "expected": 0.8209718670076727,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/R",
+      "actual": 0.8794520547945206,
+      "expected": 0.8794520547945206,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/F1",
+      "actual": 0.8492063492063492,
+      "expected": 0.8492063492063492,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/TP",
+      "actual": 321,
+      "expected": 321,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/FP",
+      "actual": 70,
+      "expected": 70,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/test/Overall (micro)/FN",
+      "actual": 44,
+      "expected": 44,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/ablation/0.5",
+      "actual": 0.8492063492063492,
+      "expected": 0.849,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/ablation/0.6",
+      "actual": 0.8379888268156426,
+      "expected": 0.838,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/ablation/0.7",
+      "actual": 0.8138138138138138,
+      "expected": 0.814,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "L1/minimum_tau",
+      "actual": 0.5897435897435896,
+      "expected": 0.5897435897435898,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "L2/maximum_weight_spread",
+      "actual": 0.03630391878676209,
+      "expected": 0.0363,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "L3/minimum_rho",
+      "actual": 0.7637362637362637,
+      "expected": 0.7637362637362638,
+      "tolerance": 0.00051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/Roof/count",
+      "actual": 71,
+      "expected": 71,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/Chimney/count",
+      "actual": 21,
+      "expected": 21,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/Window/count",
+      "actual": 146,
+      "expected": 146,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/Roof/count",
+      "actual": 113,
+      "expected": 113,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/Chimney/count",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/Window/count",
+      "actual": 226,
+      "expected": 226,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/Roof/count",
+      "actual": 126,
+      "expected": 126,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/Chimney/count",
+      "actual": 39,
+      "expected": 39,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/Window/count",
+      "actual": 333,
+      "expected": 333,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/Roof/count",
+      "actual": 110,
+      "expected": 110,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/Chimney/count",
+      "actual": 38,
+      "expected": 38,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/Window/count",
+      "actual": 270,
+      "expected": 270,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/Roof/count",
+      "actual": 48,
+      "expected": 48,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/Chimney/count",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/Window/count",
+      "actual": 96,
+      "expected": 96,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/Roof/count",
+      "actual": 130,
+      "expected": 130,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/Chimney/count",
+      "actual": 17,
+      "expected": 17,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/Window/count",
+      "actual": 314,
+      "expected": 314,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/Roof/count",
+      "actual": 49,
+      "expected": 49,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/Chimney/count",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/Window/count",
+      "actual": 88,
+      "expected": 88,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/Roof/count",
+      "actual": 32,
+      "expected": 32,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/Chimney/count",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/Window/count",
+      "actual": 40,
+      "expected": 40,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/Roof/count",
+      "actual": 86,
+      "expected": 86,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/Chimney/count",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/Window/count",
+      "actual": 253,
+      "expected": 253,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/Roof/count",
+      "actual": 46,
+      "expected": 46,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/Chimney/count",
+      "actual": 66,
+      "expected": 66,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/Window/count",
+      "actual": 116,
+      "expected": 116,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/Roof/count",
+      "actual": 65,
+      "expected": 65,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/Chimney/count",
+      "actual": 60,
+      "expected": 60,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/Window/count",
+      "actual": 161,
+      "expected": 161,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/Roof/count",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/Chimney/count",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/Window/count",
+      "actual": 86,
+      "expected": 86,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/Roof/count",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/Chimney/count",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/Window/count",
+      "actual": 294,
+      "expected": 294,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table14/s1_masi",
+      "actual": 14.894224422239215,
+      "expected": 14.89,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table14/s1_mean_masi",
+      "actual": 29.400798581712372,
+      "expected": 29.4,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table14/s1_sample_std",
+      "actual": 24.775616500662434,
+      "expected": 24.78,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table14/s1_z_score",
+      "actual": -0.5855181912056675,
+      "expected": -0.59,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table14/s1_rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/EWM/Roof",
+      "actual": 0.14548616566906825,
+      "expected": 0.14548616566906825,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/EWM/Chimney",
+      "actual": 0.7073474130875176,
+      "expected": 0.7073474130875176,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/EWM/Window",
+      "actual": 0.14716642124341411,
+      "expected": 0.14716642124341411,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S1_EWM/MASI",
+      "actual": 40.77648972541229,
+      "expected": 40.78,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S1_EWM/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S2_EQUAL/MASI",
+      "actual": 59.607543233327796,
+      "expected": 59.61,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S2_EQUAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S3_F1_PROPORTIONAL/MASI",
+      "actual": 60.17485847710999,
+      "expected": 60.17,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S3_F1_PROPORTIONAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S4_F1_INVERSE/MASI",
+      "actual": 59.04315701781797,
+      "expected": 59.04,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S4_F1_INVERSE/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 43.845096581157414,
+      "expected": 43.85,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 55.22341771482744,
+      "expected": 55.22,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Laocheng/S6_CHIMNEY_REDUCED/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S1_EWM/MASI",
+      "actual": 14.894224422239215,
+      "expected": 14.89,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S1_EWM/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S2_EQUAL/MASI",
+      "actual": 31.315796753780116,
+      "expected": 31.32,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S2_EQUAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S3_F1_PROPORTIONAL/MASI",
+      "actual": 31.871472613738515,
+      "expected": 31.87,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S3_F1_PROPORTIONAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S4_F1_INVERSE/MASI",
+      "actual": 30.759945480076194,
+      "expected": 30.76,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S4_F1_INVERSE/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 17.45829034236717,
+      "expected": 17.46,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 27.322823407295388,
+      "expected": 27.32,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hetu Ala/S6_CHIMNEY_REDUCED/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S1_EWM/MASI",
+      "actual": 28.14124765551009,
+      "expected": 28.14,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S1_EWM/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S2_EQUAL/MASI",
+      "actual": 41.92071958873643,
+      "expected": 41.92,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S2_EQUAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S3_F1_PROPORTIONAL/MASI",
+      "actual": 42.07216074594616,
+      "expected": 42.07,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S3_F1_PROPORTIONAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S4_F1_INVERSE/MASI",
+      "actual": 41.78323103254928,
+      "expected": 41.78,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S4_F1_INVERSE/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 30.870808373576125,
+      "expected": 30.87,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 39.44730794963776,
+      "expected": 39.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Shengli/S6_CHIMNEY_REDUCED/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S1_EWM/MASI",
+      "actual": 20.87810028244846,
+      "expected": 20.88,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S1_EWM/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S2_EQUAL/MASI",
+      "actual": 28.89329581365276,
+      "expected": 28.89,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S2_EQUAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S3_F1_PROPORTIONAL/MASI",
+      "actual": 29.40346134708024,
+      "expected": 29.4,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S3_F1_PROPORTIONAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S4_F1_INVERSE/MASI",
+      "actual": 28.37234339530792,
+      "expected": 28.37,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S4_F1_INVERSE/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 21.690886415162954,
+      "expected": 21.69,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 26.278660200978933,
+      "expected": 26.28,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Yaozhan/S6_CHIMNEY_REDUCED/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S1_EWM/MASI",
+      "actual": 19.16695376500717,
+      "expected": 19.17,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S1_EWM/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S2_EQUAL/MASI",
+      "actual": 41.987939700215726,
+      "expected": 41.99,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S2_EQUAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 42.396911157078556,
+      "expected": 42.4,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S3_F1_PROPORTIONAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S4_F1_INVERSE/MASI",
+      "actual": 41.59499267501527,
+      "expected": 41.59,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S4_F1_INVERSE/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 23.39715317905779,
+      "expected": 23.4,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 37.45093964452496,
+      "expected": 37.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dalishu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S1_EWM/MASI",
+      "actual": 11.761438230680216,
+      "expected": 11.76,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S1_EWM/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S2_EQUAL/MASI",
+      "actual": 23.365960933884132,
+      "expected": 23.37,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S2_EQUAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S3_F1_PROPORTIONAL/MASI",
+      "actual": 23.764258548098557,
+      "expected": 23.76,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S3_F1_PROPORTIONAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S4_F1_INVERSE/MASI",
+      "actual": 22.967287584121827,
+      "expected": 22.97,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S4_F1_INVERSE/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 13.563047738139508,
+      "expected": 13.56,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 20.528610537547877,
+      "expected": 20.53,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Hekou/S6_CHIMNEY_REDUCED/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S1_EWM/MASI",
+      "actual": 21.94100724939464,
+      "expected": 21.94,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S1_EWM/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S2_EQUAL/MASI",
+      "actual": 47.44629288791394,
+      "expected": 47.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S2_EQUAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 48.053916875434076,
+      "expected": 48.05,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S3_F1_PROPORTIONAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S4_F1_INVERSE/MASI",
+      "actual": 46.849835874747406,
+      "expected": 46.85,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S4_F1_INVERSE/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 26.392373503379062,
+      "expected": 26.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 41.95620381929527,
+      "expected": 41.96,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Wangjia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S1_EWM/MASI",
+      "actual": 9.194611451509319,
+      "expected": 9.19,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S1_EWM/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S2_EQUAL/MASI",
+      "actual": 21.066404972194963,
+      "expected": 21.07,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S2_EQUAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 22.32236417997669,
+      "expected": 22.32,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S3_F1_PROPORTIONAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S4_F1_INVERSE/MASI",
+      "actual": 19.772061586758607,
+      "expected": 19.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S4_F1_INVERSE/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 9.479882237487733,
+      "expected": 9.48,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 15.799803729146223,
+      "expected": 15.8,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Zhengbaiqi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S1_EWM/MASI",
+      "actual": 20.563595510993764,
+      "expected": 20.56,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S1_EWM/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S2_EQUAL/MASI",
+      "actual": 46.28343156053229,
+      "expected": 46.28,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S2_EQUAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 45.70626402489091,
+      "expected": 45.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S3_F1_PROPORTIONAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S4_F1_INVERSE/MASI",
+      "actual": 46.92515015158868,
+      "expected": 46.93,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S4_F1_INVERSE/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 27.23708010597986,
+      "expected": 27.24,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 44.06224899215041,
+      "expected": 44.06,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Dingziyu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S1_EWM/MASI",
+      "actual": 86.96351302324685,
+      "expected": 86.96,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S1_EWM/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S2_EQUAL/MASI",
+      "actual": 70.35672088974412,
+      "expected": 70.36,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S2_EQUAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 71.7380119225583,
+      "expected": 71.74,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S3_F1_PROPORTIONAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S4_F1_INVERSE/MASI",
+      "actual": 68.88857893333609,
+      "expected": 68.89,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S4_F1_INVERSE/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 80.80272922752118,
+      "expected": 80.8,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 68.9808479080126,
+      "expected": 68.98,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Liujia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S1_EWM/MASI",
+      "actual": 76.83453286927485,
+      "expected": 76.83,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S1_EWM/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S2_EQUAL/MASI",
+      "actual": 74.50922884705513,
+      "expected": 74.51,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S2_EQUAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 75.39092379670261,
+      "expected": 75.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S3_F1_PROPORTIONAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S4_F1_INVERSE/MASI",
+      "actual": 73.58454788541172,
+      "expected": 73.58,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S4_F1_INVERSE/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 74.70819434725517,
+      "expected": 74.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 72.39900439447105,
+      "expected": 72.4,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S1_EWM/MASI",
+      "actual": 10.713665297300505,
+      "expected": 10.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S1_EWM/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S2_EQUAL/MASI",
+      "actual": 14.6886478593285,
+      "expected": 14.69,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S2_EQUAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S3_F1_PROPORTIONAL/MASI",
+      "actual": 13.635962154948611,
+      "expected": 13.64,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S3_F1_PROPORTIONAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S4_F1_INVERSE/MASI",
+      "actual": 15.794459833171192,
+      "expected": 15.79,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S4_F1_INVERSE/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 13.514015429912401,
+      "expected": 13.51,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 17.029650502156734,
+      "expected": 17.03,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xishaoguo/S6_CHIMNEY_REDUCED/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S1_EWM/MASI",
+      "actual": 20.381002079243427,
+      "expected": 20.38,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S1_EWM/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S2_EQUAL/MASI",
+      "actual": 36.00262984878369,
+      "expected": 36.0,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S2_EQUAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S3_F1_PROPORTIONAL/MASI",
+      "actual": 32.72702606421938,
+      "expected": 32.73,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S3_F1_PROPORTIONAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S4_F1_INVERSE/MASI",
+      "actual": 39.44843945712073,
+      "expected": 39.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S4_F1_INVERSE/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 29.80473372781065,
+      "expected": 29.8,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 42.80276134122288,
+      "expected": 42.8,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Xitai/S6_CHIMNEY_REDUCED/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/Roof/count",
+      "actual": 65,
+      "expected": 65,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/Chimney/count",
+      "actual": 15,
+      "expected": 15,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/Window/count",
+      "actual": 146,
+      "expected": 146,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/Roof/count",
+      "actual": 106,
+      "expected": 106,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/Chimney/count",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/Window/count",
+      "actual": 160,
+      "expected": 160,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/Roof/count",
+      "actual": 123,
+      "expected": 123,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/Chimney/count",
+      "actual": 30,
+      "expected": 30,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/Window/count",
+      "actual": 269,
+      "expected": 269,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/Roof/count",
+      "actual": 107,
+      "expected": 107,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/Chimney/count",
+      "actual": 32,
+      "expected": 32,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/Window/count",
+      "actual": 251,
+      "expected": 251,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/Roof/count",
+      "actual": 42,
+      "expected": 42,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/Chimney/count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/Window/count",
+      "actual": 59,
+      "expected": 59,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/Roof/count",
+      "actual": 115,
+      "expected": 115,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/Chimney/count",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/Window/count",
+      "actual": 305,
+      "expected": 305,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/Roof/count",
+      "actual": 41,
+      "expected": 41,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/Chimney/count",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/Window/count",
+      "actual": 93,
+      "expected": 93,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/Roof/count",
+      "actual": 31,
+      "expected": 31,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/Chimney/count",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/Window/count",
+      "actual": 21,
+      "expected": 21,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/Roof/count",
+      "actual": 79,
+      "expected": 79,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/Chimney/count",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/Window/count",
+      "actual": 258,
+      "expected": 258,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/Roof/count",
+      "actual": 44,
+      "expected": 44,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/Chimney/count",
+      "actual": 48,
+      "expected": 48,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/Window/count",
+      "actual": 107,
+      "expected": 107,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/Roof/count",
+      "actual": 56,
+      "expected": 56,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/Chimney/count",
+      "actual": 52,
+      "expected": 52,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/Window/count",
+      "actual": 174,
+      "expected": 174,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/Roof/count",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/Chimney/count",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/Window/count",
+      "actual": 69,
+      "expected": 69,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/Roof/count",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/Chimney/count",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/Window/count",
+      "actual": 255,
+      "expected": 255,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table14/s1_masi",
+      "actual": 20.304790908029695,
+      "expected": 20.3,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table14/s1_mean_masi",
+      "actual": 33.93188084690336,
+      "expected": 33.93,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table14/s1_sample_std",
+      "actual": 26.342226701817665,
+      "expected": 26.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table14/s1_z_score",
+      "actual": -0.5173097207432874,
+      "expected": -0.52,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table14/s1_rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/EWM/Roof",
+      "actual": 0.16381993026848923,
+      "expected": 0.16381993026848923,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/EWM/Chimney",
+      "actual": 0.6766687374351785,
+      "expected": 0.6766687374351785,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/EWM/Window",
+      "actual": 0.15951133229633227,
+      "expected": 0.15951133229633227,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S1_EWM/MASI",
+      "actual": 46.342356837841024,
+      "expected": 46.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S1_EWM/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S2_EQUAL/MASI",
+      "actual": 65.93949491389498,
+      "expected": 65.94,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S2_EQUAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S3_F1_PROPORTIONAL/MASI",
+      "actual": 66.38954090396085,
+      "expected": 66.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S3_F1_PROPORTIONAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S4_F1_INVERSE/MASI",
+      "actual": 65.55399800745998,
+      "expected": 65.55,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S4_F1_INVERSE/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 49.171242073744395,
+      "expected": 49.17,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 62.73930519834208,
+      "expected": 62.74,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Laocheng/S6_CHIMNEY_REDUCED/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S1_EWM/MASI",
+      "actual": 20.304790908029695,
+      "expected": 20.3,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S1_EWM/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S2_EQUAL/MASI",
+      "actual": 33.07135068748505,
+      "expected": 33.07,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S2_EQUAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S3_F1_PROPORTIONAL/MASI",
+      "actual": 34.018072299606224,
+      "expected": 34.02,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S3_F1_PROPORTIONAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S4_F1_INVERSE/MASI",
+      "actual": 32.15293964152107,
+      "expected": 32.15,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S4_F1_INVERSE/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 20.900979525936076,
+      "expected": 20.9,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 29.174583040679174,
+      "expected": 29.17,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hetu Ala/S6_CHIMNEY_REDUCED/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S1_EWM/MASI",
+      "actual": 32.62959541721963,
+      "expected": 32.63,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S1_EWM/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S2_EQUAL/MASI",
+      "actual": 44.83226145016859,
+      "expected": 44.83,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S2_EQUAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S3_F1_PROPORTIONAL/MASI",
+      "actual": 45.290939378653476,
+      "expected": 45.29,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S3_F1_PROPORTIONAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S4_F1_INVERSE/MASI",
+      "actual": 44.410025067108435,
+      "expected": 44.41,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S4_F1_INVERSE/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 34.050672718340365,
+      "expected": 34.05,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 42.34482313927781,
+      "expected": 42.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Shengli/S6_CHIMNEY_REDUCED/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S1_EWM/MASI",
+      "actual": 27.3930654683555,
+      "expected": 27.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S1_EWM/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S2_EQUAL/MASI",
+      "actual": 35.12043557622589,
+      "expected": 35.12,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S2_EQUAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S3_F1_PROPORTIONAL/MASI",
+      "actual": 35.45472747809163,
+      "expected": 35.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S3_F1_PROPORTIONAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S4_F1_INVERSE/MASI",
+      "actual": 34.80829883888307,
+      "expected": 34.81,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S4_F1_INVERSE/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 28.209350847424297,
+      "expected": 28.21,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 33.4237275914703,
+      "expected": 33.42,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Yaozhan/S6_CHIMNEY_REDUCED/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S1_EWM/MASI",
+      "actual": 18.487942355748118,
+      "expected": 18.49,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S1_EWM/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S2_EQUAL/MASI",
+      "actual": 36.41996812470897,
+      "expected": 36.42,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S2_EQUAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 37.53055737840002,
+      "expected": 37.53,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S3_F1_PROPORTIONAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S4_F1_INVERSE/MASI",
+      "actual": 35.35375226545505,
+      "expected": 35.35,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S4_F1_INVERSE/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 19.743470072873166,
+      "expected": 19.74,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 31.554244235526475,
+      "expected": 31.55,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dalishu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S1_EWM/MASI",
+      "actual": 12.51275919382946,
+      "expected": 12.51,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S1_EWM/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S2_EQUAL/MASI",
+      "actual": 25.753987381771047,
+      "expected": 25.75,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S2_EQUAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S3_F1_PROPORTIONAL/MASI",
+      "actual": 25.78860890480874,
+      "expected": 25.79,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S3_F1_PROPORTIONAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S4_F1_INVERSE/MASI",
+      "actual": 25.76864497665494,
+      "expected": 25.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S4_F1_INVERSE/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 14.938180854140557,
+      "expected": 14.94,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 24.338820334843664,
+      "expected": 24.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Hekou/S6_CHIMNEY_REDUCED/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S1_EWM/MASI",
+      "actual": 27.673968526934807,
+      "expected": 27.67,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S1_EWM/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S2_EQUAL/MASI",
+      "actual": 52.21583155306442,
+      "expected": 52.22,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S2_EQUAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 52.49453075096097,
+      "expected": 52.49,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S3_F1_PROPORTIONAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S4_F1_INVERSE/MASI",
+      "actual": 52.023958132578606,
+      "expected": 52.02,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S4_F1_INVERSE/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 31.760112408164176,
+      "expected": 31.76,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 48.998093266861694,
+      "expected": 49.0,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Wangjia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S1_EWM/MASI",
+      "actual": 11.773161926139998,
+      "expected": 11.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S1_EWM/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S2_EQUAL/MASI",
+      "actual": 22.196862694744045,
+      "expected": 22.2,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S2_EQUAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 23.76297733129683,
+      "expected": 23.76,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S3_F1_PROPORTIONAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S4_F1_INVERSE/MASI",
+      "actual": 20.637188487015674,
+      "expected": 20.64,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S4_F1_INVERSE/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 10.746966486902926,
+      "expected": 10.75,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 16.816175526450948,
+      "expected": 16.82,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Zhengbaiqi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S1_EWM/MASI",
+      "actual": 28.713518066730558,
+      "expected": 28.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S1_EWM/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S2_EQUAL/MASI",
+      "actual": 53.85531052218189,
+      "expected": 53.86,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S2_EQUAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 53.218838439067476,
+      "expected": 53.22,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S3_F1_PROPORTIONAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S4_F1_INVERSE/MASI",
+      "actual": 54.60011456537364,
+      "expected": 54.6,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S4_F1_INVERSE/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 34.658322664125905,
+      "expected": 34.66,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 53.115208727742505,
+      "expected": 53.12,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Dingziyu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S1_EWM/MASI",
+      "actual": 87.71521652622405,
+      "expected": 87.72,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S1_EWM/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S2_EQUAL/MASI",
+      "actual": 74.58818690702748,
+      "expected": 74.59,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S2_EQUAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 75.33132830426217,
+      "expected": 75.33,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S3_F1_PROPORTIONAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S4_F1_INVERSE/MASI",
+      "actual": 73.77984605586153,
+      "expected": 73.78,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S4_F1_INVERSE/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 83.8276240667545,
+      "expected": 83.83,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 73.8355501181588,
+      "expected": 73.84,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Liujia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S1_EWM/MASI",
+      "actual": 90.47541543102797,
+      "expected": 90.48,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S1_EWM/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S2_EQUAL/MASI",
+      "actual": 85.9609688963656,
+      "expected": 85.96,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S2_EQUAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 85.98807221417033,
+      "expected": 85.99,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S3_F1_PROPORTIONAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S4_F1_INVERSE/MASI",
+      "actual": 85.91624644217652,
+      "expected": 85.92,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S4_F1_INVERSE/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 89.57427629277296,
+      "expected": 89.57,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 86.33558006992052,
+      "expected": 86.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S1_EWM/MASI",
+      "actual": 10.645668984871676,
+      "expected": 10.65,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S1_EWM/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S2_EQUAL/MASI",
+      "actual": 14.978332459801097,
+      "expected": 14.98,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S2_EQUAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S3_F1_PROPORTIONAL/MASI",
+      "actual": 13.863476959302718,
+      "expected": 13.86,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S3_F1_PROPORTIONAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S4_F1_INVERSE/MASI",
+      "actual": 16.13298937944049,
+      "expected": 16.13,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S4_F1_INVERSE/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 13.587596893115123,
+      "expected": 13.59,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 17.63773501629499,
+      "expected": 17.64,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xishaoguo/S6_CHIMNEY_REDUCED/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S1_EWM/MASI",
+      "actual": 26.4469913667912,
+      "expected": 26.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S1_EWM/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S2_EQUAL/MASI",
+      "actual": 38.894976126614544,
+      "expected": 38.89,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S2_EQUAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S3_F1_PROPORTIONAL/MASI",
+      "actual": 35.99877412146217,
+      "expected": 36.0,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S3_F1_PROPORTIONAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S4_F1_INVERSE/MASI",
+      "actual": 41.89907885442208,
+      "expected": 41.9,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S4_F1_INVERSE/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 34.31398733093648,
+      "expected": 34.31,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 45.684842778063114,
+      "expected": 45.68,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Xitai/S6_CHIMNEY_REDUCED/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/Roof/count",
+      "actual": 65,
+      "expected": 65,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/Chimney/count",
+      "actual": 26,
+      "expected": 26,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/Window/count",
+      "actual": 162,
+      "expected": 162,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/Roof/count",
+      "actual": 109,
+      "expected": 109,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/Chimney/count",
+      "actual": 18,
+      "expected": 18,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/Window/count",
+      "actual": 237,
+      "expected": 237,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/Roof/count",
+      "actual": 117,
+      "expected": 117,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/Chimney/count",
+      "actual": 47,
+      "expected": 47,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/Window/count",
+      "actual": 318,
+      "expected": 318,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/Roof/count",
+      "actual": 107,
+      "expected": 107,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/Chimney/count",
+      "actual": 49,
+      "expected": 49,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/Window/count",
+      "actual": 270,
+      "expected": 270,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/Roof/count",
+      "actual": 42,
+      "expected": 42,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/Chimney/count",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/Window/count",
+      "actual": 109,
+      "expected": 109,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/Roof/count",
+      "actual": 134,
+      "expected": 134,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/Chimney/count",
+      "actual": 16,
+      "expected": 16,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/Window/count",
+      "actual": 411,
+      "expected": 411,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/Roof/count",
+      "actual": 43,
+      "expected": 43,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/Chimney/count",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/Window/count",
+      "actual": 92,
+      "expected": 92,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/Roof/count",
+      "actual": 32,
+      "expected": 32,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/Chimney/count",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/Window/count",
+      "actual": 39,
+      "expected": 39,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/Roof/count",
+      "actual": 76,
+      "expected": 76,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/Chimney/count",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/Window/count",
+      "actual": 257,
+      "expected": 257,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/Roof/count",
+      "actual": 48,
+      "expected": 48,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/Chimney/count",
+      "actual": 60,
+      "expected": 60,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/Window/count",
+      "actual": 117,
+      "expected": 117,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/Roof/count",
+      "actual": 62,
+      "expected": 62,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/Chimney/count",
+      "actual": 54,
+      "expected": 54,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/Window/count",
+      "actual": 185,
+      "expected": 185,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/Roof/count",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/Chimney/count",
+      "actual": 15,
+      "expected": 15,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/Window/count",
+      "actual": 120,
+      "expected": 120,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/Roof/count",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/Chimney/count",
+      "actual": 23,
+      "expected": 23,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/Window/count",
+      "actual": 301,
+      "expected": 301,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table14/s1_masi",
+      "actual": 20.09296088679113,
+      "expected": 20.09,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table14/s1_mean_masi",
+      "actual": 34.76862299063715,
+      "expected": 34.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table14/s1_sample_std",
+      "actual": 23.131907797342745,
+      "expected": 23.13,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table14/s1_z_score",
+      "actual": -0.6344337108905419,
+      "expected": -0.63,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table14/s1_rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/EWM/Roof",
+      "actual": 0.16150199600955614,
+      "expected": 0.16150199600955614,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/EWM/Chimney",
+      "actual": 0.6710434943007555,
+      "expected": 0.6710434943007555,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/EWM/Window",
+      "actual": 0.16745450968968834,
+      "expected": 0.16745450968968834,
+      "tolerance": 1e-10,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S1_EWM/MASI",
+      "actual": 50.342107556479355,
+      "expected": 50.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S1_EWM/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S2_EQUAL/MASI",
+      "actual": 65.48656385063359,
+      "expected": 65.49,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S2_EQUAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S3_F1_PROPORTIONAL/MASI",
+      "actual": 66.18960441558433,
+      "expected": 66.19,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S3_F1_PROPORTIONAL/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S4_F1_INVERSE/MASI",
+      "actual": 64.8160699914613,
+      "expected": 64.82,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S4_F1_INVERSE/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 51.65243731660157,
+      "expected": 51.65,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 61.79280313095653,
+      "expected": 61.79,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Laocheng/S6_CHIMNEY_REDUCED/rank",
+      "actual": 3,
+      "expected": 3,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S1_EWM/MASI",
+      "actual": 20.09296088679113,
+      "expected": 20.09,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S1_EWM/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S2_EQUAL/MASI",
+      "actual": 34.38138469971414,
+      "expected": 34.38,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S2_EQUAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S3_F1_PROPORTIONAL/MASI",
+      "actual": 35.187076238406355,
+      "expected": 35.19,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S3_F1_PROPORTIONAL/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S4_F1_INVERSE/MASI",
+      "actual": 33.60392172115036,
+      "expected": 33.6,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S4_F1_INVERSE/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 21.042471278908064,
+      "expected": 21.04,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 30.44595077751957,
+      "expected": 30.45,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hetu Ala/S6_CHIMNEY_REDUCED/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S1_EWM/MASI",
+      "actual": 32.31310286808724,
+      "expected": 32.31,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S1_EWM/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S2_EQUAL/MASI",
+      "actual": 42.12519676713732,
+      "expected": 42.13,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S2_EQUAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S3_F1_PROPORTIONAL/MASI",
+      "actual": 42.64180044152833,
+      "expected": 42.64,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S3_F1_PROPORTIONAL/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S4_F1_INVERSE/MASI",
+      "actual": 41.62861652584714,
+      "expected": 41.63,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S4_F1_INVERSE/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 33.03901127663282,
+      "expected": 33.04,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 39.538703132661524,
+      "expected": 39.54,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Shengli/S6_CHIMNEY_REDUCED/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S1_EWM/MASI",
+      "actual": 25.98890783687322,
+      "expected": 25.99,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S1_EWM/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S2_EQUAL/MASI",
+      "actual": 31.30998547953786,
+      "expected": 31.31,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S2_EQUAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S3_F1_PROPORTIONAL/MASI",
+      "actual": 31.96361714327572,
+      "expected": 31.96,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S3_F1_PROPORTIONAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S4_F1_INVERSE/MASI",
+      "actual": 30.660711659605234,
+      "expected": 30.66,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S4_F1_INVERSE/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 25.63043233283334,
+      "expected": 25.63,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 28.72580865047424,
+      "expected": 28.73,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Yaozhan/S6_CHIMNEY_REDUCED/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S1_EWM/MASI",
+      "actual": 21.01708598136975,
+      "expected": 21.02,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S1_EWM/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S2_EQUAL/MASI",
+      "actual": 42.793186705036604,
+      "expected": 42.79,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S2_EQUAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 43.24846157985719,
+      "expected": 43.25,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S3_F1_PROPORTIONAL/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S4_F1_INVERSE/MASI",
+      "actual": 42.39438172945859,
+      "expected": 42.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S4_F1_INVERSE/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 24.02014484191449,
+      "expected": 24.02,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 39.23970626574948,
+      "expected": 39.24,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dalishu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S1_EWM/MASI",
+      "actual": 15.014713442368945,
+      "expected": 15.01,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S1_EWM/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S2_EQUAL/MASI",
+      "actual": 29.461018224174428,
+      "expected": 29.46,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S2_EQUAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S3_F1_PROPORTIONAL/MASI",
+      "actual": 29.705418488762525,
+      "expected": 29.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S3_F1_PROPORTIONAL/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S4_F1_INVERSE/MASI",
+      "actual": 29.255083307807496,
+      "expected": 29.26,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S4_F1_INVERSE/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 17.12300680228657,
+      "expected": 17.12,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 27.285949294179918,
+      "expected": 27.29,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Hekou/S6_CHIMNEY_REDUCED/rank",
+      "actual": 12,
+      "expected": 12,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S1_EWM/MASI",
+      "actual": 24.65675181459167,
+      "expected": 24.66,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S1_EWM/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S2_EQUAL/MASI",
+      "actual": 47.09733365601757,
+      "expected": 47.1,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S2_EQUAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 47.965186626642165,
+      "expected": 47.97,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S3_F1_PROPORTIONAL/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S4_F1_INVERSE/MASI",
+      "actual": 46.28073414016649,
+      "expected": 46.28,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S4_F1_INVERSE/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 26.94854895466815,
+      "expected": 26.95,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 7,
+      "expected": 7,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 42.17415000487611,
+      "expected": 42.17,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Wangjia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S1_EWM/MASI",
+      "actual": 14.574801047152802,
+      "expected": 14.57,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S1_EWM/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S2_EQUAL/MASI",
+      "actual": 24.381341097158053,
+      "expected": 24.38,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S2_EQUAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 25.835917459159084,
+      "expected": 25.84,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S3_F1_PROPORTIONAL/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S4_F1_INVERSE/MASI",
+      "actual": 22.930445259133382,
+      "expected": 22.93,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S4_F1_INVERSE/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 13.410762785756521,
+      "expected": 13.41,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 18.82804122109863,
+      "expected": 18.83,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Zhengbaiqi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 13,
+      "expected": 13,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S1_EWM/MASI",
+      "actual": 22.00311196695326,
+      "expected": 22.0,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S1_EWM/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S2_EQUAL/MASI",
+      "actual": 44.653081188380426,
+      "expected": 44.65,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S2_EQUAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S3_F1_PROPORTIONAL/MASI",
+      "actual": 44.55228905555515,
+      "expected": 44.55,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S3_F1_PROPORTIONAL/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S4_F1_INVERSE/MASI",
+      "actual": 44.82260633313372,
+      "expected": 44.82,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S4_F1_INVERSE/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 26.28331787505278,
+      "expected": 26.28,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 42.7739579017077,
+      "expected": 42.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Dingziyu/S6_CHIMNEY_REDUCED/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S1_EWM/MASI",
+      "actual": 86.75366867881611,
+      "expected": 86.75,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S1_EWM/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S2_EQUAL/MASI",
+      "actual": 73.38181118746425,
+      "expected": 73.38,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S2_EQUAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S3_F1_PROPORTIONAL/MASI",
+      "actual": 74.47370924172124,
+      "expected": 74.47,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S3_F1_PROPORTIONAL/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S4_F1_INVERSE/MASI",
+      "actual": 72.23136525314736,
+      "expected": 72.23,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S4_F1_INVERSE/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 82.14766724029889,
+      "expected": 82.15,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 71.22513669950816,
+      "expected": 71.23,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Liujia/S6_CHIMNEY_REDUCED/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S1_EWM/MASI",
+      "actual": 78.199587228153,
+      "expected": 78.2,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S1_EWM/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S2_EQUAL/MASI",
+      "actual": 79.11334355196698,
+      "expected": 79.11,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S2_EQUAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S3_F1_PROPORTIONAL/MASI",
+      "actual": 79.599386924764,
+      "expected": 79.6,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S3_F1_PROPORTIONAL/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S4_F1_INVERSE/MASI",
+      "actual": 78.62154212361885,
+      "expected": 78.62,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S4_F1_INVERSE/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 77.38524869665746,
+      "expected": 77.39,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 2,
+      "expected": 2,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 77.48703752819787,
+      "expected": 77.49,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/DaqiDongZhangzi/S6_CHIMNEY_REDUCED/rank",
+      "actual": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S1_EWM/MASI",
+      "actual": 29.32498483497049,
+      "expected": 29.32,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S1_EWM/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S2_EQUAL/MASI",
+      "actual": 31.802821078613718,
+      "expected": 31.8,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S2_EQUAL/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S3_F1_PROPORTIONAL/MASI",
+      "actual": 30.51444969370129,
+      "expected": 30.51,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S3_F1_PROPORTIONAL/rank",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S4_F1_INVERSE/MASI",
+      "actual": 33.120945290490646,
+      "expected": 33.12,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S4_F1_INVERSE/rank",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 32.36562183374566,
+      "expected": 32.37,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 35.63822527893773,
+      "expected": 35.64,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xishaoguo/S6_CHIMNEY_REDUCED/rank",
+      "actual": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S1_EWM/MASI",
+      "actual": 31.710314735675947,
+      "expected": 31.71,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S1_EWM/rank",
+      "actual": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S2_EQUAL/MASI",
+      "actual": 40.7669616519174,
+      "expected": 40.77,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S2_EQUAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S3_F1_PROPORTIONAL/MASI",
+      "actual": 38.264342562411755,
+      "expected": 38.26,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S3_F1_PROPORTIONAL/rank",
+      "actual": 8,
+      "expected": 8,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S4_F1_INVERSE/MASI",
+      "actual": 43.339923249382075,
+      "expected": 43.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S4_F1_INVERSE/rank",
+      "actual": 6,
+      "expected": 6,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S5_CHIMNEY_DOMINANT/MASI",
+      "actual": 38.38053097345133,
+      "expected": 38.38,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S5_CHIMNEY_DOMINANT/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S6_CHIMNEY_REDUCED/MASI",
+      "actual": 47.80530973451328,
+      "expected": 47.81,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Xitai/S6_CHIMNEY_REDUCED/rank",
+      "actual": 4,
+      "expected": 4,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table13/density_ratio",
+      "actual": 10.338461538461539,
+      "expected": 10.34,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table13/ruins_chimneys",
+      "actual": 36,
+      "expected": 36,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "frcn/Table13/village_chimneys",
+      "actual": 10,
+      "expected": 10,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table13/density_ratio",
+      "actual": 9.137529137529137,
+      "expected": 9.14,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table13/ruins_chimneys",
+      "actual": 35,
+      "expected": 35,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "ppyoloe/Table13/village_chimneys",
+      "actual": 11,
+      "expected": 11,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table13/density_ratio",
+      "actual": 5.903133903133902,
+      "expected": 5.9,
+      "tolerance": 0.0051,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table13/ruins_chimneys",
+      "actual": 37,
+      "expected": 37,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    },
+    {
+      "item": "rtdetr/Table13/village_chimneys",
+      "actual": 18,
+      "expected": 18,
+      "tolerance": 0,
+      "matches": true,
+      "paper_reference": true
+    }
+  ],
+  "scope": "published-checkpoint numeric reproduction",
+  "training_claim": "This check does not certify a full retraining run or identical training trajectory."
+}

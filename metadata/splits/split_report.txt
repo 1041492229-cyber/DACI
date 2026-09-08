@@ -1,0 +1,20 @@
+=== Stratified 8:1:1 split report (seed=42) ===
+
+Total paired images: 837
+Splits: train=670 (80.0%),  val=84 (10.0%),  test=83 (9.9%)
+
+=== Object counts per class per split ===
+Class                                    Train        Val       Test      Total
+-------------------------------------------------------------------------------
+detached chimney                           817         91        102       1010
+gable roof                                 533         68         67        668
+ornamental south-facing window            1536        188        196       1920
+-------------------------------------------------------------------------------
+TOTAL                                     2886        347        365       3598
+
+=== Class proportion within each split ===
+Class                                    Train        Val       Test
+----------------------------------------------------------------------
+detached chimney                        28.3%     26.2%     27.9%
+gable roof                              18.5%     19.6%     18.4%
+ornamental south-facing window          53.2%     54.2%     53.7%

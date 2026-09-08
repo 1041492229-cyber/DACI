@@ -1,0 +1,999 @@
+{
+  "version": "paper-v837",
+  "validation_dates": [
+    "2026-09-06",
+    "2026-09-07",
+    "2026-09-08"
+  ],
+  "scope": "Published-checkpoint numerical reproduction; short training and resume integration checks.",
+  "full_retraining_executed": false,
+  "environment": {
+    "os": "Windows 11, build 26200",
+    "python": "3.10.20",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU (12 GB)",
+    "driver": "572.96",
+    "driver_reported_cuda": "12.8",
+    "paddle_gpu": "3.3.0",
+    "paddle_runtime_cuda": "12.9",
+    "clean_cpu_paddle": "3.3.0",
+    "numpy": "1.23.5",
+    "scipy": "1.15.3",
+    "rtdetr_custom_cuda_extension": false
+  },
+  "source_fingerprints": {
+    "policy": "SHA-256 of UTF-8 source with CRLF normalized to LF",
+    "files": {
+      "daci/__init__.py": "4ce9a502d0393cfc76b8f78279132c48fc23f868f688923fef737a1cfc2d646c",
+      "daci/assets.py": "f3f23f20ea98b073dfd6f7ca9d54c3226d4dcbec357b7f096af96a274d0c8bfc",
+      "daci/common.py": "d83cbf7376b26eae74669549a9b5e12f64c615261325fb4f6e4c4a4d3db4a391",
+      "daci/detection.py": "037cdc4a816f0c06b6e0312f2af42ae37cc71aeb0ce77513d815ed1d13d4da5a",
+      "daci/metrics.py": "43713be47d141a3f3d407601cdf91d98c0b0c400330f4b38990fee6a9f6f0871",
+      "daci/pipeline.py": "e74d96186ef3df031b0ce76e5dad44947fd0bf10d58d51c2cdb1c39663eab77c",
+      "daci/statistics.py": "e3c1d07a79ff1d1f421b49ff79dc7f43d54bff953dc86b6b15bd24e0cc94af3d",
+      "daci/verify.py": "9d285fdde688a6d18d55a438c74053ed19349e81ada2a440e663bc25eae2d981",
+      "tests/test_config_merge.py": "2d1caaaa86aaab165f5c1ec536712a1efeab582fffeaca8f5a598f4e7d02d3bf",
+      "tests/test_execution.py": "c191da6ee7854b8542488ae7d8de80de0a2728818c4279261c57eef6b6745dc6",
+      "tests/test_metrics.py": "deb30f2aa12b0e08f005cc0bbe98730b8540e9b0862618d5822f6653116b0e4e",
+      "tests/test_pipeline.py": "cb42760a1358c365c04d3c242cb7b86c688bf8873b3f3dc8e98cf6da1b220eef",
+      "tests/test_resume.py": "1e7bbb5d7f6142cc0033fa77d486406dc17c9d5968ea7f20455d0f5a683ef99a",
+      "tests/test_statistics.py": "a3284cdea33d276b9318f2c05962ec418f42eb34146eeea5df655b44966639a0",
+      "tests/test_verification.py": "06174da4fd72ba7c9e6cd3a7d1850efc0eab78dd9a5726fd52cf46282fdfd501",
+      "reproduce.py": "a044159ab3a4c447b380c01bc28580fe43c34c559eba7de66da7b6d24b625ade",
+      "tools/train.py": "b454d82da13e39b98aa74cdddb85a567e562101fe78ccb5fbe66cb072c2f4f65",
+      "ppdet/core/workspace.py": "59ea478ce5167c45e9bbc6b600592ed5da25ab4597c262f089f91bbdb2403ee2",
+      "ppdet/modeling/transformers/deformable_transformer.py": "dcee7a2839e496a88045eb59616eb430fb29ce7e8d9a413fee7daa17bf96b180"
+    }
+  },
+  "asset_checks": {
+    "dataset": {
+      "passed": true,
+      "dataset": "C:\\Users\\pc\\.codex\\visualizations\\2026\\09\\05\\01a071a3-381d-79b3-9d0f-25468b864a38\\DACI-repro\\artifacts\\prepared\\dataset\\manchu",
+      "split_counts": {
+        "train": 670,
+        "val": 84,
+        "test": 83
+      },
+      "class_counts": {
+        "classes": {
+          "detached chimney": 1010,
+          "gable roof": 668,
+          "ornamental south-facing window": 1920
+        },
+        "splits": {
+          "train": {
+            "detached chimney": 817,
+            "gable roof": 533,
+            "ornamental south-facing window": 1536
+          },
+          "val": {
+            "detached chimney": 91,
+            "gable roof": 68,
+            "ornamental south-facing window": 188
+          },
+          "test": {
+            "detached chimney": 102,
+            "gable roof": 67,
+            "ornamental south-facing window": 196
+          }
+        },
+        "total_objects": 3598
+      },
+      "full_hashes": true,
+      "errors": []
+    },
+    "models": {
+      "passed": true,
+      "models": {
+        "frcn": {
+          "path": "C:\\Users\\pc\\.codex\\visualizations\\2026\\09\\05\\01a071a3-381d-79b3-9d0f-25468b864a38\\DACI-repro\\artifacts\\prepared\\models\\faster_rcnn\\best_model\\model.pdparams",
+          "sha256": "7a47123d038f9c4c049d7db9c83a3046bbb75e08d31a0639208eeb9d735f40f3",
+          "matches_published": true
+        },
+        "ppyoloe": {
+          "path": "C:\\Users\\pc\\.codex\\visualizations\\2026\\09\\05\\01a071a3-381d-79b3-9d0f-25468b864a38\\DACI-repro\\artifacts\\prepared\\models\\ppyoloe\\best_model\\model.pdparams",
+          "sha256": "27bf413de058635d856aecdd9b6b6d417bcd3308e1e25b9132c5c31505e7077a",
+          "matches_published": true
+        },
+        "rtdetr": {
+          "path": "C:\\Users\\pc\\.codex\\visualizations\\2026\\09\\05\\01a071a3-381d-79b3-9d0f-25468b864a38\\DACI-repro\\artifacts\\prepared\\models\\rtdetr\\best_model\\model.pdparams",
+          "sha256": "1d9894b752e3db60300dfcbc2f2d400c0fd4e56cf3234b56021208c1360f16e4",
+          "matches_published": true
+        }
+      },
+      "errors": []
+    },
+    "dataset_files_hashed": 2781
+  },
+  "published_models": {
+    "frcn": {
+      "weights_sha256": "7a47123d038f9c4c049d7db9c83a3046bbb75e08d31a0639208eeb9d735f40f3",
+      "validation_images": 84,
+      "validation_map_percent": 91.11,
+      "test_images": 83,
+      "test_per_class": {
+        "Roof": {
+          "P": 0.8701298701298701,
+          "R": 1.0,
+          "F1": 0.9305555555555556,
+          "TP": 67,
+          "FP": 10,
+          "FN": 0
+        },
+        "Chimney": {
+          "P": 0.8818181818181818,
+          "R": 0.9509803921568627,
+          "F1": 0.9150943396226415,
+          "TP": 97,
+          "FP": 13,
+          "FN": 5
+        },
+        "Window": {
+          "P": 0.7772277227722773,
+          "R": 0.8010204081632653,
+          "F1": 0.7889447236180904,
+          "TP": 157,
+          "FP": 45,
+          "FN": 39
+        },
+        "Overall (micro)": {
+          "P": 0.8251928020565553,
+          "R": 0.8794520547945206,
+          "F1": 0.8514588859416446,
+          "TP": 321,
+          "FP": 68,
+          "FN": 44
+        }
+      },
+      "ablation_micro_f1": {
+        "0.5": 0.8514588859416446,
+        "0.6": 0.8529411764705883,
+        "0.7": 0.8521505376344086
+      },
+      "village_and_ruins_images": 1097,
+      "bbox_collections": 14,
+      "eval_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:17:00.369938+00:00",
+        "local_artifact": "artifacts/full/evaluation/frcn/val",
+        "run_record_sha256": "7ce539776255747bd2ca0dd6b70186bc64d8dfea75a761a9f3e65568692c5b27",
+        "log_sha256": "4cbd8cae11fdddf71952a172f121d8c0543a4a3710e66b68b2ff103e07ab807c"
+      },
+      "test_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-06T12:01:23.736967+00:00",
+        "local_artifact": "artifacts/full/test/frcn",
+        "run_record_sha256": "81be2c3949a02c499c8384f6dd651c7be21300c4a708631e49824fceb95f77cd",
+        "log_sha256": "6c64752847e205d0114a4bd6c6c4dad38481a4f90fdf08b8bd36aeff4a726a63"
+      },
+      "infer_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:19:31.584339+00:00",
+        "local_artifact": "artifacts/full/inference/frcn",
+        "run_record_sha256": "f16211b49233d745f69fb815d6c6095f68804371262f36652b76c0bb0f86d640",
+        "log_sha256": "84ff26ad6ec7a6b9f5a9d4e6d1e1d8821f1ba9a0c868abfd0015360784067b98"
+      }
+    },
+    "ppyoloe": {
+      "weights_sha256": "27bf413de058635d856aecdd9b6b6d417bcd3308e1e25b9132c5c31505e7077a",
+      "validation_images": 84,
+      "validation_map_percent": 91.3,
+      "test_images": 83,
+      "test_per_class": {
+        "Roof": {
+          "P": 0.9154929577464789,
+          "R": 0.9701492537313433,
+          "F1": 0.9420289855072463,
+          "TP": 65,
+          "FP": 6,
+          "FN": 2
+        },
+        "Chimney": {
+          "P": 0.9090909090909091,
+          "R": 0.8823529411764706,
+          "F1": 0.8955223880597014,
+          "TP": 90,
+          "FP": 9,
+          "FN": 12
+        },
+        "Window": {
+          "P": 0.7969543147208121,
+          "R": 0.8010204081632653,
+          "F1": 0.7989821882951653,
+          "TP": 157,
+          "FP": 40,
+          "FN": 39
+        },
+        "Overall (micro)": {
+          "P": 0.8501362397820164,
+          "R": 0.8547945205479452,
+          "F1": 0.8524590163934426,
+          "TP": 312,
+          "FP": 55,
+          "FN": 53
+        }
+      },
+      "ablation_micro_f1": {
+        "0.5": 0.8524590163934426,
+        "0.6": 0.8254437869822484,
+        "0.7": 0.752442996742671
+      },
+      "village_and_ruins_images": 1097,
+      "bbox_collections": 14,
+      "eval_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:17:27.832827+00:00",
+        "local_artifact": "artifacts/full/evaluation/ppyoloe/val",
+        "run_record_sha256": "d15285575d00e0b1c42931ac60bb7924765afda8a76d86a58ad1ab3c1b622751",
+        "log_sha256": "af4b0d20a9738642ae2354c959f1705dfaf8cd82b38ab482f76612b02521e5d5"
+      },
+      "test_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-06T12:02:38.906102+00:00",
+        "local_artifact": "artifacts/full/test/ppyoloe",
+        "run_record_sha256": "1991061cd27ad5e179a291a04b61fc351a84b03aa61fc4b6ad563a6d449399b2",
+        "log_sha256": "daaaf97c6d32ac9a2781d7cbac36fee4ceffcee34c74de62f668a1266d481e63"
+      },
+      "infer_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:24:44.404877+00:00",
+        "local_artifact": "artifacts/full/inference/ppyoloe",
+        "run_record_sha256": "57bfdc4c07b4ac6883cb027e2f9c5c8a5928017062628f323f8b1d29a957bfff",
+        "log_sha256": "92d3bc0476610d9edf5a8ad776f9d23a0aaf6715db5ae4625cca5c622a8d98c6"
+      }
+    },
+    "rtdetr": {
+      "weights_sha256": "1d9894b752e3db60300dfcbc2f2d400c0fd4e56cf3234b56021208c1360f16e4",
+      "validation_images": 84,
+      "validation_map_percent": 91.31,
+      "test_images": 83,
+      "test_per_class": {
+        "Roof": {
+          "P": 0.9014084507042254,
+          "R": 0.9552238805970149,
+          "F1": 0.927536231884058,
+          "TP": 64,
+          "FP": 7,
+          "FN": 3
+        },
+        "Chimney": {
+          "P": 0.8611111111111112,
+          "R": 0.9117647058823529,
+          "F1": 0.8857142857142858,
+          "TP": 93,
+          "FP": 15,
+          "FN": 9
+        },
+        "Window": {
+          "P": 0.7735849056603774,
+          "R": 0.8367346938775511,
+          "F1": 0.803921568627451,
+          "TP": 164,
+          "FP": 48,
+          "FN": 32
+        },
+        "Overall (micro)": {
+          "P": 0.8209718670076727,
+          "R": 0.8794520547945206,
+          "F1": 0.8492063492063492,
+          "TP": 321,
+          "FP": 70,
+          "FN": 44
+        }
+      },
+      "ablation_micro_f1": {
+        "0.5": 0.8492063492063492,
+        "0.6": 0.8379888268156426,
+        "0.7": 0.8138138138138138
+      },
+      "village_and_ruins_images": 1097,
+      "bbox_collections": 14,
+      "eval_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:17:48.452498+00:00",
+        "local_artifact": "artifacts/full/evaluation/rtdetr/val",
+        "run_record_sha256": "b9a7d807034950fec0fc11ced766ad7a8a05b6e199924040d70e955096411629",
+        "log_sha256": "5f3586c30f52f08f5aece606a484f3a0219fd970cec45caf30aa6aa54a009528"
+      },
+      "test_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-06T12:03:33.215257+00:00",
+        "local_artifact": "artifacts/full/test/rtdetr",
+        "run_record_sha256": "17f806b72cc0df83d8f446938d5b1f6eabed48f0f4161d7991679c846bbc83bb",
+        "log_sha256": "666ec7fb48e022a598a32f62be7cc217074350e84fbb92a8c75cd107ac02b7c7"
+      },
+      "infer_stage": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:29:00.705602+00:00",
+        "local_artifact": "artifacts/full/inference/rtdetr",
+        "run_record_sha256": "2cb3681eb6b8e0acc561b301fdd8c0956599dea438ae19bb62a248cd712f98f4",
+        "log_sha256": "a3d3fb1cc99ebfd3d44c4cfe59564a73b4d0cc8ad15410343bddab1a364324a6"
+      }
+    }
+  },
+  "training_smoke": {
+    "frcn": {
+      "training_images": 4,
+      "validation_images": 4,
+      "initial_epochs": 1,
+      "additional_resume_epochs": 2,
+      "total_epochs_executed": 3,
+      "initial": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:14:25.183550+00:00",
+        "local_artifact": "artifacts/train_smoke/training/frcn",
+        "run_record_sha256": "b944907e437deb974c012c7b68a213a928be57e4246d7d771e34d460d19a01e3",
+        "log_sha256": "07bcf6c6362d173535a7719a63741e1f7f33412ad564c7687384fb971a164ff9"
+      },
+      "first_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:07:24.758353+00:00",
+        "local_artifact": "artifacts/train_smoke/resume_check/frcn",
+        "run_record_sha256": "c217743bf3d8c4cd4f3c7ae733fce6f55bb8dac177aefdeb7e8f9e01f2537543",
+        "log_sha256": "a2ad20afdbb5c69e9f564b1e615f26bd90450251b14314f3ecd76af72eb0b184"
+      },
+      "final_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:21:04.004910+00:00",
+        "local_artifact": "artifacts/train_smoke/training/frcn/resume-20260907T012103854690Z",
+        "run_record_sha256": "fd2ea266e91e27893a713b85352b25e29208a2d7029f8e8a3e337ad1f5e6585e",
+        "log_sha256": "bfad95dde881c494846f7788e68ec807ee5371444d844eb06e6c197dcc944f09"
+      },
+      "final_resume_inputs": {
+        "model_final.pdparams": "71f6d529d7fe99450428191c2a6b41df31775377f4dffa19f3db60a86bddd31e",
+        "model_final.pdopt": "ab2c28ab260afebb807f657444eecf522c6f99df35019518f0300aeb02b54e4b",
+        "best_model.pdparams": "71f6d529d7fe99450428191c2a6b41df31775377f4dffa19f3db60a86bddd31e",
+        "best_model.pdstates": "8abfa22a752865be5d703470ddeca2d6dbfea734a5e53ff9e0fd88152d9a4939"
+      },
+      "final_checkpoint_hashes": {
+        "best_model.pdparams": "4af945c8ec5503008ba234e6625e4003617d2878dc7722c64ea45fe91d979082",
+        "best_model.pdstates": "53b62dc765fc4107503eff010d6a0a3993bcdf55dd42c561606414f4c423d533",
+        "model_final.pdparams": "4af945c8ec5503008ba234e6625e4003617d2878dc7722c64ea45fe91d979082",
+        "model_final.pdopt": "bd0343830163814ac5f8eabeafa548c8244ae5a5e303bf8395e108bf2e5f8a66"
+      },
+      "reload_best_weights": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-08T10:15:05.482383+00:00",
+        "local_artifact": "artifacts/train_smoke/final_reload/frcn",
+        "run_record_sha256": "cadd5c79818b5d4d12eeb7d3aeedc1c44e086c221574606cdd62df0747dcc641",
+        "log_sha256": "12be44a066b6c7a8b9d3b7da12b6083e3e566695d365d37f62eba70fb8d7e027"
+      },
+      "reload_test_images": 2,
+      "scope": "Integration only. Subsample overrides change the training recipe; not paper performance."
+    },
+    "ppyoloe": {
+      "training_images": 4,
+      "validation_images": 4,
+      "initial_epochs": 1,
+      "additional_resume_epochs": 2,
+      "total_epochs_executed": 3,
+      "initial": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:14:45.274453+00:00",
+        "local_artifact": "artifacts/train_smoke/training/ppyoloe",
+        "run_record_sha256": "8ed21ce0d54c3e65846a79c7b76e234f227c349539c207796867512e1611e469",
+        "log_sha256": "f7bf920b1f2c808e695fdfd754195f0c86017d096b6e586242dae4f2511fe94e"
+      },
+      "first_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:08:02.325508+00:00",
+        "local_artifact": "artifacts/train_smoke/resume_check/ppyoloe",
+        "run_record_sha256": "1d751feb4e7be57ca8f8ab235dd4978c09188e62a50255bb882800b836a0d826",
+        "log_sha256": "a8be019a06b55adb7cf188005d8d459eb17d8d75bcbe3bebb4af670e691a87f4"
+      },
+      "final_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:21:26.924619+00:00",
+        "local_artifact": "artifacts/train_smoke/training/ppyoloe/resume-20260907T012126801931Z",
+        "run_record_sha256": "eec5a5ead1823712aa5a4379c5760cd56d31298a114ef91c46393591e1683a59",
+        "log_sha256": "a8010fc0a8a4ea3fba327f6d7b67cbacc970fe74b88953e3de086c6070ac41f6"
+      },
+      "final_resume_inputs": {
+        "model_final.pdparams": "273842a97f8211a38b6088a6f9ddf5a041720ba9cb37263016e83543e794e95d",
+        "model_final.pdopt": "c5e8a2de77b023d1df56c447ec3526dae46ee9e8cf779051af61bc0661173a95",
+        "model_final.pdema": "0ecc0e9c7df2dfc0449d7ad59024fc336cb976f40fa6ea9693627a4cef908355",
+        "best_model.pdparams": "273842a97f8211a38b6088a6f9ddf5a041720ba9cb37263016e83543e794e95d",
+        "best_model.pdstates": "273d7aa05e7fba5cea448828397979aeeca098ef56716d1f5621bf21a923223f"
+      },
+      "final_checkpoint_hashes": {
+        "best_model.pdparams": "1af5cd764ee3f78fe691888ed1e31cc3008652369c3ce9d20f59b94a28b13265",
+        "best_model.pdstates": "6c5e651135c8f56c1e6764f6fa4ca494f781bc15acc1f4e7b31b736f1f535b0e",
+        "model_final.pdparams": "1af5cd764ee3f78fe691888ed1e31cc3008652369c3ce9d20f59b94a28b13265",
+        "model_final.pdopt": "b2bc4b5f9fda0529c0f8d78c32ef0a2f041f43c76e16f1e3b1bafa8f7b0caf22",
+        "model_final.pdema": "caae2aad9eb5b2fd2570f931a423e244f67fd2d80c5d192019c2134462929b5c"
+      },
+      "reload_best_weights": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-08T10:15:27.815902+00:00",
+        "local_artifact": "artifacts/train_smoke/final_reload/ppyoloe",
+        "run_record_sha256": "85bc55c2846c3ecffe98e11d13e9b270be57deca1ec6fb5baa6f227ed2869a56",
+        "log_sha256": "c8bc6d58d697c23c14a4eb94e424dee81c5c0e8f922c7240567e75176602110b"
+      },
+      "reload_test_images": 2,
+      "scope": "Integration only. Subsample overrides change the training recipe; not paper performance."
+    },
+    "rtdetr": {
+      "training_images": 4,
+      "validation_images": 4,
+      "initial_epochs": 1,
+      "additional_resume_epochs": 2,
+      "total_epochs_executed": 3,
+      "initial": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T00:15:02.141414+00:00",
+        "local_artifact": "artifacts/train_smoke/training/rtdetr",
+        "run_record_sha256": "97f3baf6becc1355daefbdcdf7fa8eeb075582b1fa69f3f3b77c5f83396597c1",
+        "log_sha256": "ddd3a8ba189fe54d54c7d8b3d74da840ce2fd1639e915d93f0125a631a960073"
+      },
+      "first_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:08:31.995974+00:00",
+        "local_artifact": "artifacts/train_smoke/resume_check/rtdetr",
+        "run_record_sha256": "07f9713d7ce84ea8576985a7f8c9aa41c7dcb7441230ed82c65e3797bda43a9d",
+        "log_sha256": "d7afbf53fa19ddc36470f0b3675e18ad62dbd453e18480d391072c5244d0c2bc"
+      },
+      "final_resume": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-07T01:21:48.489206+00:00",
+        "local_artifact": "artifacts/train_smoke/training/rtdetr/resume-20260907T012148372638Z",
+        "run_record_sha256": "1c88b3a5c8e06052a1ac5f87ed1ad658804eda32044586e570ed164cf5073dfb",
+        "log_sha256": "1d449d479b1d59c656b9395751b8972d7825cd48ef1ad66459aad1f65c701393"
+      },
+      "final_resume_inputs": {
+        "model_final.pdparams": "d4d9a064e99bb8373bf95d386a16e47eb34ecad01185a553cab8f12d77079285",
+        "model_final.pdopt": "0a913fbed5d56890a1bcdc32c1f9833d5f9daee4b6d2e40c058c06f3f1dab6b4",
+        "model_final.pdema": "65d20d63b4a39e484ed0f692deb79eef6663b8a9ebf16b5edb6aac4937367e88",
+        "best_model.pdparams": "d4d9a064e99bb8373bf95d386a16e47eb34ecad01185a553cab8f12d77079285",
+        "best_model.pdstates": "8abfa22a752865be5d703470ddeca2d6dbfea734a5e53ff9e0fd88152d9a4939"
+      },
+      "final_checkpoint_hashes": {
+        "best_model.pdparams": "11d4dca7dc88e4318794d55c5cbaeff1546ba2bc08eeff82e8165d6c308e38b7",
+        "best_model.pdstates": "34532074afc7a70c73b73d6997eca930c202acbb820fbde5aee9844d18b75683",
+        "model_final.pdparams": "11d4dca7dc88e4318794d55c5cbaeff1546ba2bc08eeff82e8165d6c308e38b7",
+        "model_final.pdopt": "b881aa311de4733db2178eb007a71b503b169479a7aed7a0719665ac2987e194",
+        "model_final.pdema": "9c95a1184fbe3b06e194d75a1c1e639f2a7c9811da029d2ac8f4b01c229994c9"
+      },
+      "reload_best_weights": {
+        "status": "passed",
+        "returncode": 0,
+        "started_utc": "2026-09-08T10:15:40.868079+00:00",
+        "local_artifact": "artifacts/train_smoke/final_reload/rtdetr",
+        "run_record_sha256": "2dcd4024ef85924d318636f8c77feca52270b787344f6e7638c7ae900e689bd2",
+        "log_sha256": "b00a1cc1d6421b5d5a34e1c1c3fa965b87de06cb659cee69af5c546cc59a68da"
+      },
+      "reload_test_images": 2,
+      "scope": "Integration only. Subsample overrides change the training recipe; not paper performance."
+    }
+  },
+  "clean_cpu": {
+    "frcn": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-07T01:13:07.260326+00:00",
+      "local_artifact": "artifacts/clean_cpu/frcn",
+      "run_record_sha256": "64761204544a43ea6d7be0014f916a8362f4d885867ab8192a4daa084ba0f587",
+      "log_sha256": "e2e05cf701f31d0d8225dfec38a961170e94145ff3485c95a7a73d5a082775c3",
+      "inference_images": 2
+    },
+    "ppyoloe": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-08T10:13:53.661728+00:00",
+      "local_artifact": "artifacts/clean_cpu_retry/ppyoloe",
+      "run_record_sha256": "9af7e856313cacfbab01d9d83f6123a7e0cc16d6652cba29d80ac182cd214f22",
+      "log_sha256": "069abe6938aa88ecf62d0f03f1508a7093dc63b85298baeb40894cd60c49887e",
+      "inference_images": 2
+    },
+    "rtdetr": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-08T10:15:50.104222+00:00",
+      "local_artifact": "artifacts/clean_cpu_retry/rtdetr",
+      "run_record_sha256": "764ade1a621b9844f81ba44e343614f1b81e2cdb5f823eaf3af36f532068a9c8",
+      "log_sha256": "50c176c27eef4ddeaae4716ff526ea44a4adc0eb9a824c80f8481648e6b6a0d8",
+      "inference_images": 2
+    },
+    "short_paddle_install": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-07T01:02:58.439368+00:00",
+      "local_artifact": "artifacts/install_check/short_paddle_install",
+      "run_record_sha256": "5a3dabf8eb498c72e5f799025fbb6cfb2ef1394893368420fdf5861b7a16c3cf",
+      "log_sha256": "7ed96c07d4ba6856cd06d56026d6df63c0d6bf3fc84f5d76d7029f3361096bdc"
+    },
+    "short_project_install": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-07T01:04:06.290466+00:00",
+      "local_artifact": "artifacts/install_check/short_project_install",
+      "run_record_sha256": "01bfa825e14c305f4012d8c3ecea88a13765584fc71e1df7687c3a152e139f24",
+      "log_sha256": "e7468d4214c1bd4657ab89a3dcbc4d80354b4daabe345e397434b7aedd4e9837"
+    },
+    "short_dependency_check": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-07T01:09:31.831718+00:00",
+      "local_artifact": "artifacts/install_check/short_dependency_check",
+      "run_record_sha256": "2d2ab829b9c10a5a132c2ebdfc4dbefc29f33ba3e500621e49a269a3eecc0175",
+      "log_sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    "runtime": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-07T01:12:55.298963+00:00",
+      "local_artifact": "artifacts/clean_cpu/runtime",
+      "run_record_sha256": "b480f6495f9bff555935182e5cf784c7d3e5f5b67a7fe83a0c7343cd93f775bb",
+      "log_sha256": "40d02d21fce3d5ce690047f17723f6031117ee456eadc9d46c05430e61dbf248"
+    },
+    "final_tests": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-08T10:34:34.138984+00:00",
+      "local_artifact": "artifacts/clean_cpu/final_tests",
+      "run_record_sha256": "6961e238ea10723a80ffbc9318e0f224d9c5299a7e6317a6dbea2355eb2a65f3",
+      "log_sha256": "a23cd5449314716ae51636e1ff09e8426548d584646451510b36d171df3b30b1"
+    },
+    "full_verification": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-08T10:34:47.246281+00:00",
+      "local_artifact": "artifacts/clean_cpu/full_verification",
+      "run_record_sha256": "990cbb21bd31acce077a107ec17f52570fb8b25b9df6bf7463fb333d74c71eb5",
+      "log_sha256": "2ad7233bc01bfeef6c8ea71f43a2f08753d295774c86baab97a3fcb186779048"
+    }
+  },
+  "statistical_certification": {
+    "L1": {
+      "threshold": 0.5,
+      "value": 0.5897435897435896,
+      "per_detector": {
+        "frcn": {
+          "minimum_kendall_tau": 0.7435897435897434,
+          "mean_kendall_tau": 0.829059829059829,
+          "maximum_kendall_tau": 0.9999999999999998
+        },
+        "ppyoloe": {
+          "minimum_kendall_tau": 0.8205128205128204,
+          "mean_kendall_tau": 0.8957264957264958,
+          "maximum_kendall_tau": 0.9999999999999998
+        },
+        "rtdetr": {
+          "minimum_kendall_tau": 0.5897435897435896,
+          "mean_kendall_tau": 0.7658119658119656,
+          "maximum_kendall_tau": 0.9743589743589742
+        }
+      },
+      "passed": true
+    },
+    "L2": {
+      "threshold": 0.1,
+      "per_feature_spread": {
+        "Roof": 0.018333764599420987,
+        "Chimney": 0.03630391878676209,
+        "Window": 0.02028808844627422
+      },
+      "max_weight_spread": 0.03630391878676209,
+      "passed": true
+    },
+    "L3": {
+      "threshold": 0.7,
+      "pairwise_s1": [
+        {
+          "detector_a": "frcn",
+          "detector_b": "ppyoloe",
+          "spearman_rho": 0.967032967032967,
+          "spearman_pvalue": 7.064113887175154e-08,
+          "kendall_tau": 0.8717948717948716,
+          "kendall_pvalue": 1.8079271551493775e-06
+        },
+        {
+          "detector_a": "frcn",
+          "detector_b": "rtdetr",
+          "spearman_rho": 0.8296703296703297,
+          "spearman_pvalue": 0.0004502862955462125,
+          "kendall_tau": 0.7435897435897434,
+          "kendall_pvalue": 0.00014526497165386054
+        },
+        {
+          "detector_a": "ppyoloe",
+          "detector_b": "rtdetr",
+          "spearman_rho": 0.7637362637362637,
+          "spearman_pvalue": 0.002376614797908445,
+          "kendall_tau": 0.6153846153846153,
+          "kendall_pvalue": 0.002675523100870323
+        }
+      ],
+      "minimum_spearman_rho": 0.7637362637362637,
+      "passed": true
+    },
+    "all_layers_pass": true
+  },
+  "top_overlap": {
+    "s1": {
+      "top_3": {
+        "top_n": 3,
+        "rankings": {
+          "frcn": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ],
+          "ppyoloe": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "rtdetr": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ]
+        },
+        "intersection": [
+          "Laocheng",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "union": [
+          "Laocheng",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "all_equal": true
+      },
+      "top_5": {
+        "top_n": 5,
+        "rankings": {
+          "frcn": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Shengli",
+            "Wangjia"
+          ],
+          "ppyoloe": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Shengli",
+            "Dingziyu"
+          ],
+          "rtdetr": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Shengli",
+            "Xitai"
+          ]
+        },
+        "intersection": [
+          "Laocheng",
+          "Shengli",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "union": [
+          "Laocheng",
+          "Shengli",
+          "Wangjia",
+          "Dingziyu",
+          "Liujia",
+          "DaqiDongZhangzi",
+          "Xitai"
+        ],
+        "all_equal": false
+      }
+    },
+    "all_18": {
+      "top_3": {
+        "top_n": 3,
+        "rankings": {
+          "frcn/S1_EWM": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ],
+          "frcn/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "frcn/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "frcn/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "frcn/S5_CHIMNEY_DOMINANT": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ],
+          "frcn/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S1_EWM": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S5_CHIMNEY_DOMINANT": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "ppyoloe/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "rtdetr/S1_EWM": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ],
+          "rtdetr/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "rtdetr/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "rtdetr/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ],
+          "rtdetr/S5_CHIMNEY_DOMINANT": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng"
+          ],
+          "rtdetr/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng"
+          ]
+        },
+        "intersection": [
+          "Laocheng",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "union": [
+          "Laocheng",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "all_equal": true
+      },
+      "top_5": {
+        "top_n": 5,
+        "rankings": {
+          "frcn/S1_EWM": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Shengli",
+            "Wangjia"
+          ],
+          "frcn/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Wangjia",
+            "Dingziyu"
+          ],
+          "frcn/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Wangjia",
+            "Dingziyu"
+          ],
+          "frcn/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Wangjia"
+          ],
+          "frcn/S5_CHIMNEY_DOMINANT": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Shengli",
+            "Xitai"
+          ],
+          "frcn/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Xitai"
+          ],
+          "ppyoloe/S1_EWM": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Shengli",
+            "Dingziyu"
+          ],
+          "ppyoloe/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Wangjia"
+          ],
+          "ppyoloe/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Wangjia"
+          ],
+          "ppyoloe/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Wangjia"
+          ],
+          "ppyoloe/S5_CHIMNEY_DOMINANT": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Xitai"
+          ],
+          "ppyoloe/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Dingziyu",
+            "Wangjia"
+          ],
+          "rtdetr/S1_EWM": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Shengli",
+            "Xitai"
+          ],
+          "rtdetr/S2_EQUAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Wangjia",
+            "Dingziyu"
+          ],
+          "rtdetr/S3_F1_PROPORTIONAL": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Wangjia",
+            "Dingziyu"
+          ],
+          "rtdetr/S4_F1_INVERSE": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Wangjia",
+            "Dingziyu"
+          ],
+          "rtdetr/S5_CHIMNEY_DOMINANT": [
+            "Liujia",
+            "DaqiDongZhangzi",
+            "Laocheng",
+            "Xitai",
+            "Shengli"
+          ],
+          "rtdetr/S6_CHIMNEY_REDUCED": [
+            "DaqiDongZhangzi",
+            "Liujia",
+            "Laocheng",
+            "Xitai",
+            "Dingziyu"
+          ]
+        },
+        "intersection": [
+          "Laocheng",
+          "Liujia",
+          "DaqiDongZhangzi"
+        ],
+        "union": [
+          "Laocheng",
+          "Shengli",
+          "Wangjia",
+          "Dingziyu",
+          "Liujia",
+          "DaqiDongZhangzi",
+          "Xitai"
+        ],
+        "all_equal": false
+      }
+    }
+  },
+  "hetu_ala_table14": {
+    "frcn": {
+      "detector": "frcn",
+      "detector_name": "Faster R-CNN",
+      "folder": "hetuala_country",
+      "village": "Hetu Ala",
+      "s1_masi": 14.894224422239215,
+      "s1_rank": 10,
+      "s1_mean_masi": 29.400798581712372,
+      "s1_sample_std": 24.775616500662434,
+      "s1_z_score": -0.5855181912056675
+    },
+    "ppyoloe": {
+      "detector": "ppyoloe",
+      "detector_name": "PP-YOLOE+",
+      "folder": "hetuala_country",
+      "village": "Hetu Ala",
+      "s1_masi": 20.304790908029695,
+      "s1_rank": 9,
+      "s1_mean_masi": 33.93188084690336,
+      "s1_sample_std": 26.342226701817665,
+      "s1_z_score": -0.5173097207432874
+    },
+    "rtdetr": {
+      "detector": "rtdetr",
+      "detector_name": "RT-DETR",
+      "folder": "hetuala_country",
+      "village": "Hetu Ala",
+      "s1_masi": 20.09296088679113,
+      "s1_rank": 11,
+      "s1_mean_masi": 34.76862299063715,
+      "s1_sample_std": 23.131907797342745,
+      "s1_z_score": -0.6344337108905419
+    }
+  },
+  "numeric_checks": 708,
+  "numeric_mismatches": 0,
+  "unit_tests_passed": 49
+}

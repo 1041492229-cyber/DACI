@@ -1,0 +1,38 @@
+==============================================================================
+  Three-detector MASI cross-comparison
+==============================================================================
+
+-- EWM weights --
+Feature          FRCN   PP-YOLOE+    RT-DETR
+Roof           0.1455      0.1638     0.1615
+Chimney        0.7073      0.6767     0.6710
+Window         0.1472      0.1595     0.1675
+
+-- Cross-detector ranking consistency (S1 EWM) --
+Pair                                rho      tau
+  Faster R-CNN  vs PP-YOLOE+        0.967    0.872
+  Faster R-CNN  vs RT-DETR          0.830    0.744
+  PP-YOLOE+     vs RT-DETR          0.764    0.615
+
+-- Per-detector weight robustness (6-scheme Kendall tau min/mean/max) --
+   Faster R-CNN   : min=0.744  mean=0.829  max=1.000
+   PP-YOLOE+      : min=0.821  mean=0.896  max=1.000
+   RT-DETR        : min=0.590  mean=0.766  max=0.974
+
+-- Top villages under S1 (EWM) --
+  Top-3:
+     Faster R-CNN   : Liujia, DaqiDongZhangzi, Laocheng
+     PP-YOLOE+      : DaqiDongZhangzi, Liujia, Laocheng
+     RT-DETR        : Liujia, DaqiDongZhangzi, Laocheng
+     Intersection   : DaqiDongZhangzi, Laocheng, Liujia
+
+  Top-5:
+     Faster R-CNN   : Liujia, DaqiDongZhangzi, Laocheng, Shengli, Wangjia
+     PP-YOLOE+      : DaqiDongZhangzi, Liujia, Laocheng, Shengli, Dingziyu
+     RT-DETR        : Liujia, DaqiDongZhangzi, Laocheng, Shengli, Xitai
+     Intersection   : DaqiDongZhangzi, Laocheng, Liujia, Shengli
+
+-- Hetu Ala Heritage Boundary Spillover (chimney rate) --
+   Faster R-CNN   : Ruins 92.3%  Village 8.9%  -> 10.34x
+   PP-YOLOE+      : Ruins 89.7%  Village 9.8%  -> 9.14x
+   RT-DETR        : Ruins 94.9%  Village 16.1%  -> 5.90x

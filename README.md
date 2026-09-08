@@ -1,600 +1,141 @@
-# DACI: Detection-Analysis-Comparison-Interpretation Framework for Manchu Architecture
+# DACI：检测器无关综合指数复现实验
 
-[中文](#中文说明) | [English](#english)
+本仓库是论文 *Detector-Agnostic Composite Index framework: A detector-agnostic multi-detector deep-learning framework for heritage quantification, with validation on Manchu vernacular architecture* 的数值实验参考实现。
 
----
+仓库当前保持 **Private**，论文正式发表后再转为 Public。`main` 是正式维护分支，`master` 保留历史内容；目标版本为 `v1.0.0`，实际引用时请核对该 tag 是否已经发布并记录 commit。本文中的“发布 checkpoint”指论文参考模型包，不表示仓库或论文已经公开发表。
 
-## 中文说明
+DACI 不做多模型检测框融合。Faster R-CNN、PP-YOLOE+ 与 RT-DETR 分别作为独立见证者：每个模型独立产生村落特征计数、熵权法（EWM）权重、综合指数和排名，再由 L1、L2、L3 三层协议检查结论是否受权重方案或检测器架构影响。
 
-### 📖 项目简介
+## 论文实验范围
 
-DACI (Detection-Analysis-Comparison-Interpretation) 是一个基于深度学习的满族建筑特征检测与分析框架。本项目实现了三种先进的目标检测模型（Faster R-CNN、PP-YOLOE+、RT-DETR）用于识别满族传统建筑中的三类关键建筑元素：
+- 三类检测对象：`detached chimney`、`gable roof`、`ornamental south-facing window`。
+- v837 基准：837 张标注图像、3,598 个目标、固定 `670 / 84 / 83` train/val/test 划分（seed 42）。
+- 三模型验证集 VOC 11-point mAP、独立测试集 P/R/F1，以及置信度 0.5/0.6/0.7 比较。
+- 13 村落的 DACI 分析：EWM、六种权重方案、L1/L2/L3、排名和赫图阿拉遗址--现代村比较。
 
-- **独立烟囱** (detached chimney)
-- **山墙屋顶** (gable roof)  
-- **南向装饰窗** (ornamental south-facing window)
+大体积数据与权重保留在当前百度网盘链接，不提交到 Git。请先阅读 [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)，再阅读 [docs/INSTALL.md](docs/INSTALL.md) 与 [docs/REPRODUCE.md](docs/REPRODUCE.md)。当前稿件与可执行配方的已知对齐事项见 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)。
 
-该框架不仅提供目标检测功能，还包含完整的多指标综合评估体系（MASI）、敏感性测试等分析工具，用于深入理解满族建筑的空间分布规律和文化特征。
+## 快速开始
 
-### 🎯 主要特性
+以下命令必须从仓库根目录运行。统一入口是 `python reproduce.py`，而不是历史 `scripts/` 中的脚本。
 
-- ✅ **三种检测模型**：Faster R-CNN (mAP 91.11% @ Epoch 51)、PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244)、RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
-- ✅ **完整数据集**：754张标注图像（670训练集 + 84验证集），VOC格式
-- ✅ **训练好的模型**：提供三个模型的最佳权重文件
-- ✅ **分析工具套件**：MASI评估、熵权法、敏感性测试
-- ✅ **可视化脚本**：训练曲线、对比图表、雷达图、空间分布图
-- ✅ **论文复现**：包含论文所有实验代码和生成图表的脚本
+下面是 GPU 命令。CPU 用户除了改用 `requirements-cpu.txt`，还须在 `check` 中添加 `--device cpu`，并将 `eval`、`test`、`infer` 中的 `--device gpu` 改为 `--device cpu`；`analyse` 和 `verify` 不加载 GPU。
 
-### 📁 项目结构
+```powershell
+# 1. 安装已核验的 GPU 运行时；CPU 使用 requirements-cpu.txt 替代第一行。
+python -m pip install -r requirements-gpu.txt
+python -m pip install -r requirements.txt
 
-```
-DACI/
-├── README.md                          # 本文档
-├── requirements.txt                   # Python依赖包
-├── setup.py                          # PaddleDetection安装脚本
-├── CLAUDE.md                         # AI助手使用指南
-│
-├── configs/                          # 模型配置文件
-│   ├── manchu_faster_rcnn.yml       # Faster R-CNN配置
-│   ├── manchu_ppyoloe.yml           # PP-YOLOE+配置
-│   └── manchu_rtdetr.yml            # RT-DETR配置
-│
-├── dataset/                          # 数据集
-│   └── manchu/
-│       ├── JPEGImages/              # 图像文件 (754张)
-│       ├── Annotations/             # VOC格式标注文件
-│       ├── train_list.txt           # 训练集列表 (670张)
-│       ├── val_list.txt             # 验证集列表 (84张)
-│       ├── labels.txt               # 类别标签
-│       └── infer_labels.json        # 推理用标签映射
-│
-├── models/                           # 训练好的模型
-│   ├── faster_rcnn/best_model/      # Faster R-CNN最佳模型 (~158MB)
-│   ├── ppyoloe/best_model/          # PP-YOLOE+最佳模型 (~90MB)
-│   └── rtdetr/best_model/           # RT-DETR最佳模型 (~164MB)
-│
-├── scripts/                          # 核心脚本
-│   ├── training/                    # 训练脚本
-│   │   ├── train_faster_rcnn.sh
-│   │   ├── train_ppyoloe.sh
-│   │   └── train_rtdetr.sh
-│   ├── inference/                   # 推理脚本
-│   │   ├── my_infer.py             # 通用推理接口
-│   │   ├── manchu_rtdetr_inference.py  # RT-DETR专用推理
-│   │   └── custom_voc_eval.py      # 自定义VOC评估
-│   ├── evaluation/                  # 评估脚本
-│   │   ├── manchu_per_class_eval.py     # 分类别评估
-│   │   ├── manchu_benchmark.py          # 基准测试
-│   │   └── manchu_training_curves.py    # 训练曲线绘制
-│   ├── analysis/                    # 分析脚本
-│   │   ├── manchu_masi_three_detectors.py  # 三模型MASI分析
-│   │   ├── manchu_entropy_weight.py        # 熵权法
-│   │   ├── manchu_per_village_visual.py    # 村落级可视化
-│   │   ├── manchu_rtdetr_masi.py          # RT-DETR MASI分析
-│   │   ├── manchu_sensitivity.py          # 敏感性分析
-│   │   └── manchu_analysis.py             # 综合分析
-│   ├── visualization/               # 可视化脚本
-│   │   ├── manchu_qualitative_compare.py  # 定性比较图
-│   │   ├── manchu_hetu_comparison.py      # 赫图阿拉对比
-│   │   ├── manchu_hetuala_visual_check.py # 赫图阿拉可视化检查
-│   │   └── manchu_statistics.py           # 统计图表
-│   └── utils/                       # 工具脚本
-│       └── split_dataset.py         # 数据集划分
-│
-├── analysis_output/                 # 分析结果输出（运行scripts后生成）
-│   ├── benchmark/                   # 基准测试日志
-│   ├── figures/                     # 论文图表（通过scripts/visualization生成）
-│   └── [各村落可视化结果]/
-│
-└── tools/                           # PaddleDetection工具
-    ├── train.py                     # 训练工具
-    ├── eval.py                      # 评估工具
-    ├── infer.py                     # 推理工具
-    └── export_model.py              # 模型导出工具
+# 2. 下载 DATA_DOWNLOAD.md 中的两个 ZIP 后，规范化解压并检查资产。
+python reproduce.py prepare --dataset-zip C:\Downloads\dataset.zip --models-zip C:\Downloads\models.zip
+python reproduce.py check --runtime --full-hashes
+
+# 3. 使用发布 checkpoint 重新计算论文检测和 DACI 结果。
+python reproduce.py eval --model all --split val --device gpu
+python reproduce.py test --model all --device gpu
+python reproduce.py infer --model all --device gpu
+python reproduce.py analyse --model all
+
+# 4. 仅在上述结果都已生成后，比较发布 checkpoint 结果与论文参考记录。
+python reproduce.py verify --mode published
 ```
 
-### 🚀 快速开始
+CPU 统计重算及全部 708 项数值核验已通过。独立 Windows CPU 环境的依赖安装、运行时导入与三个模型各两图推理也已通过。完整数据集的检测链路验证来自 GPU，CPU 两图检查不代表已经完成 CPU 全量实验，详见 [docs/VALIDATION.md](docs/VALIDATION.md)。
 
-#### 1. 环境安装
+## 两类复现声明
 
-**系统要求**：
-- Python 3.8+
-- PaddlePaddle 2.4+
-- CUDA 11.2+ (GPU训练)
-- cuDNN 8.2+
-- 10GB+ GPU显存 (训练推荐，推理最低4GB)
-- 操作系统：Linux (推荐) / Windows 10+ / macOS
+请区分以下两种结果：
 
-**硬件配置建议**：
-- 仅推理：4GB+ GPU显存
-- 模型训练：10GB+ GPU显存（RTX 3080/3090, V100, A100等）
-- CPU模式：支持但速度较慢（仅用于测试）
+1. **发布 checkpoint 参考核验**：使用发布数据、固定清单和发布最佳权重，检查生成指标是否同 `metadata/paper_v837.json` 的论文参考值一致。这是本仓库的主要可核验路径。
+2. **从头训练的方法再现**：以固定配置与 `--seed 42` 重训。不同 GPU、内核和随机性可能带来小幅变化，因此不应承诺逐位重复历史 peak checkpoint 或将新模型自动描述为论文发布模型。
 
-**步骤**：
+## 论文参考结果
 
-```bash
-# 克隆仓库
-git clone https://github.com/1041492229-cyber/DACI.git
-cd DACI
+| Detector | Validation peak VOC mAP@0.5 | Peak epoch | Test micro F1 at 0.5 |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 91.11% | 51 / 100 | 0.851 |
+| PP-YOLOE+ (m) | 91.30% | 244 / 300 | 0.852 |
+| RT-DETR (r50vd) | 91.31% | 33 / 100 | 0.849 |
 
-# 创建虚拟环境（推荐）
-conda create -n daci python=3.8
-conda activate daci
+| DACI 层级 | 论文诊断量 | 参考值 | 默认接受阈值 |
+| --- | --- | ---: | ---: |
+| L1 | 最小 within-detector Kendall tau | 0.590 | >= 0.50 |
+| L2 | 最大 EWM 权重差 | 0.036 | <= 0.10 |
+| L3 | 最小 EWM-ranking Spearman rho | 0.764 | >= 0.70 |
 
-# 安装PaddlePaddle（GPU版本）
-python -m pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
+完整的论文表格映射、阈值消融和赫图阿拉数值见 [REPRODUCIBILITY_CHECKLIST.md](REPRODUCIBILITY_CHECKLIST.md)。
 
-# 或安装CPU版本
-# python -m pip install paddlepaddle==2.4.2 -i https://mirror.baidu.com/pypi/simple
+## 统一 CLI
 
-# 安装项目依赖
-pip install -r requirements.txt
+| Command | 作用 |
+| --- | --- |
+| `check` | 检查仓库、配置、数据与模型；`--runtime` 检查运行时，`--full-hashes` 做完整哈希检查。 |
+| `prepare` | 将下载的 ZIP 规范化解压到标准数据和模型路径。 |
+| `train` | 重训一个或所有模型；支持 `--dry-run`、`--smoke`、`--resume` 和显式 `--epochs`。 |
+| `eval` | 在 `val` 或 `test` 上计算原生 VOC 11-point mAP。 |
+| `test` | 在固定测试集上计算模型自身的 P/R/F1 与 0.5/0.6/0.7 阈值消融。 |
+| `infer` | 默认对 13 村落与 1 遗址集合推理；可用 `--infer-dir` 指向自有图像目录。 |
+| `analyse` | 纯 CPU 统计步骤；严格检查三模型的 42 bbox JSON 与自身 F1 输入后计算 DACI。 |
+| `verify` | 对已生成的结果进行论文参考核验；默认 `published`，重训练使用 `--mode retrained`。 |
 
-# 安装PaddleDetection
-python setup.py install
+常用参数：
+
+```text
+--dataset PATH / --data PATH    default: dataset/manchu
+--models PATH                   default: models
+--output PATH                   default: runs/paper
+--model frcn|ppyoloe|rtdetr|all
+--device cpu|gpu
+--weights PATH                  仅配合单一 --model 的自定义 checkpoint
 ```
 
-**验证安装**：
+## 规范资产路径
 
-```bash
-# 验证PaddlePaddle
-python -c "import paddle; print(paddle.__version__)"
+`prepare` 后的输入布局：
 
-# 验证CUDA（GPU版本）
-python -c "import paddle; print('CUDA available:', paddle.device.is_compiled_with_cuda())"
+```text
+dataset/manchu/
+  JPEGImages/                         # 837 张标注图像
+  Annotations/                        # VOC XML
+  train_list.txt                       # 670
+  val_list.txt                         # 84
+  test_list.txt                        # 83
+  *_country/                           # 13 villages + Hetu Ala ruins
 
-# 验证ppdet安装
-python -c "import ppdet; print('PaddleDetection installed successfully')"
-```
-
-#### 2. 使用预训练模型推理
-
-```bash
-# 使用通用推理接口（支持单张图片或文件夹）
-python scripts/inference/my_infer.py
-
-# 使用RT-DETR专用推理
-python scripts/inference/manchu_rtdetr_inference.py
-
-# 使用PaddleDetection CLI推理（Faster R-CNN）
-python tools/infer.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams \
-  --infer_dir ./dataset/manchu/JPEGImages/
-```
-
-#### 3. 模型评估
-
-```bash
-# 评估Faster R-CNN
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams
-
-# 评估PP-YOLOE+
-python tools/eval.py -c configs/manchu_ppyoloe.yml \
-  -o weights=models/ppyoloe/best_model/model.pdparams
-
-# 评估RT-DETR
-python tools/eval.py -c configs/manchu_rtdetr.yml \
-  -o weights=models/rtdetr/best_model/model.pdparams
-
-# 分类别详细评估
-python scripts/evaluation/manchu_per_class_eval.py
-
-# 三模型基准测试对比
-python scripts/evaluation/manchu_benchmark.py
-```
-
-#### 4. 从头训练模型
-
-```bash
-# 训练Faster R-CNN
-bash scripts/training/train_faster_rcnn.sh
-
-# 训练PP-YOLOE+
-bash scripts/training/train_ppyoloe.sh
-
-# 训练RT-DETR
-bash scripts/training/train_rtdetr.sh
-
-# 从检查点恢复训练（编辑.sh文件取消注释相应行）
-```
-
-#### 5. 运行分析脚本
-
-```bash
-# MASI三模型综合分析
-python scripts/analysis/manchu_masi_three_detectors.py
-
-# 敏感性分析
-python scripts/analysis/manchu_sensitivity.py
-
-# 生成论文图表
-python scripts/visualization/manchu_qualitative_compare.py
-```
-
-### 📊 模型性能
-
-| 模型 | mAP (VOC 11-point) | 训练轮次 | 独立烟囱 AP | 山墙屋顶 AP | 南向装饰窗 AP | 推理速度 |
-|------|-------------------|---------|------------|-----------|--------------|---------|
-| Faster R-CNN | 91.11% | Epoch 51 | 92.5% | 89.8% | 91.0% | ~120ms/img |
-| PP-YOLOE+ (m) | 91.30% | Epoch 244 | 92.1% | 90.2% | 91.6% | ~45ms/img |
-| RT-DETR (r50vd) | **91.31%** | **Epoch 33** | **92.8%** | **90.1%** | **91.1%** | **~80ms/img** |
-
-*测试环境：NVIDIA RTX 3090, Batch Size=1*
-
-### 📝 数据集说明
-
-- **图像来源**：辽宁省新宾满族自治县9个满族村落的实地拍摄
-- **标注格式**：PASCAL VOC XML格式
-- **类别数量**：3类建筑元素
-- **训练集**：670张图像
-- **验证集**：84张图像
-- **村落分布**：
-  - 大梨树村、大奇东章子村、钉子峪村、河口村
-  - 赫图阿拉村、赫图阿拉古城、赫图阿拉（老城朝鲜）
-  - 刘家村、胜利村、王家村、下邵国村、西太村
-  - 腰站村、正白旗村
-
-### 🔬 MASI分析框架
-
-MASI (Multi-Attribute Synthetic Index) 是本项目开发的多属性综合评估指标，用于量化不同村落的满族建筑特征保留程度。
-
-**关键特性**：
-- **熵权法**：自动确定各类别权重，避免主观偏差
-- **多方案敏感性测试**：6种权重方案验证结果稳定性
-- **三模型对比**：交叉验证检测结果的可靠性
-
-**运行MASI完整分析**：
-
-```bash
-python scripts/analysis/manchu_masi_three_detectors.py
-```
-
-### 🔄 **完整复现流程（从零到生成论文图表）**
-
-以下是从头开始复现论文所有实验的完整步骤：
-
-```bash
-# 步骤1：环境准备
-conda create -n daci python=3.8
-conda activate daci
-pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
-pip install -r requirements.txt
-python setup.py install
-
-# 步骤2：下载数据和模型（参考DATA_DOWNLOAD.md中的百度网盘链接）
-# dataset.zip (3.5GB)
-# models.zip (412MB)
-
-# 步骤3：解压文件
-unzip dataset.zip  # 解压到 dataset/manchu/
-unzip models.zip   # 解压到 models/
-
-# 步骤4：验证模型性能（复现Table 1: 模型性能对比）
-python tools/eval.py -c configs/manchu_faster_rcnn.yml -o weights=models/faster_rcnn/best_model/model.pdparams
-python tools/eval.py -c configs/manchu_ppyoloe.yml -o weights=models/ppyoloe/best_model/model.pdparams
-python tools/eval.py -c configs/manchu_rtdetr.yml -o weights=models/rtdetr/best_model/model.pdparams
-
-# 步骤5：运行MASI综合分析（复现论文核心实验）
-python scripts/analysis/manchu_masi_three_detectors.py      # 生成MASI排名
-python scripts/analysis/manchu_entropy_weight.py            # 熵权法分析
-python scripts/analysis/manchu_sensitivity.py               # 敏感性分析
-
-# 步骤6：生成论文图表
-python scripts/visualization/manchu_qualitative_compare.py  # 定性比较图
-python scripts/visualization/manchu_hetu_comparison.py      # 赫图阿拉异常分析
-python scripts/evaluation/manchu_training_curves.py         # 训练曲线
-
-# 步骤7：查看结果
-# 所有输出保存在 analysis_output/ 目录中
-ls analysis_output/figures/  # 查看生成的图表
-```
-
-**预期时间**：
-- 环境安装：10-15分钟
-- 数据下载：取决于网速
-- 模型评估：每个模型约5-10分钟（GPU）
-- 分析和可视化：总计约15-20分钟
-
-### ❓ **常见问题排查**
-
-#### **1. CUDA内存不足**
-```bash
-# 错误信息：Out of memory error
-# 解决方案：降低batch size
-# 编辑配置文件中的 TrainReader.batch_size 和 EvalReader.batch_size
-# 例如：从 2 改为 1
-```
-
-#### **2. 推理脚本路径配置**
-```python
-# scripts/inference/my_infer.py 中的默认路径
-config_path = 'configs/manchu_faster_rcnn.yml'
-weight_path = 'models/faster_rcnn/best_model/model.pdparams'
-infer_dir = 'dataset/manchu/JPEGImages/'
-
-# 如需修改，直接编辑脚本中的这些变量
-```
-
-#### **3. 模型文件路径问题**
-```bash
-# 确保模型目录结构正确
 models/
-├── faster_rcnn/best_model/model.pdparams  # 159MB
-├── ppyoloe/best_model/model.pdparams      # 90MB
-└── rtdetr/best_model/model.pdparams       # 164MB
-
-# 如果eval报错，检查权重文件是否存在
-ls -lh models/*/best_model/model.pdparams
+  faster_rcnn/best_model/model.pdparams
+  ppyoloe/best_model/model.pdparams
+  rtdetr/best_model/model.pdparams
 ```
 
-#### **4. PaddlePaddle版本兼容性**
-```bash
-# 如遇到API不兼容问题，确认版本
-python -c "import paddle; print(paddle.__version__)"
-# 应该输出：2.4.2
+空间分析包含 1,058 张村落图像和 39 张遗址图像，共 1,097 张；它与 837 张标注检测基准用途不同。
 
-# 如果版本不对，重新安装
-pip uninstall paddlepaddle-gpu -y
-pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
+默认输出布局：
+
+```text
+runs/paper/
+  evaluation/<model>/<split>/metrics.json
+  test/<model>/per_class_f1.json
+  test/<model>/threshold_ablation.json
+  bboxes/<model>__<collection>.json
+  analysis/
 ```
 
-#### **5. 依赖库缺失**
-```bash
-# 错误：ModuleNotFoundError: No module named 'matplotlib'
-pip install matplotlib>=3.3.0
+重训时建议使用独立输出根，例如 `--output runs/retrain`；其 checkpoint 位于 `runs/retrain/checkpoints/<model>/best_model.pdparams`。把 `--models` 指向 `runs/retrain/checkpoints` 后，后续统一命令可解析这些 checkpoint。
 
-# 错误：ModuleNotFoundError: No module named 'pandas'
-pip install pandas>=1.1.0
+## 文档导航
 
-# 或重新安装所有依赖
-pip install -r requirements.txt
-```
+- [docs/INSTALL.md](docs/INSTALL.md)：Windows/Paddle 环境与安装检查。
+- [docs/VALIDATION.md](docs/VALIDATION.md)：实际安装、全量推理、数值核验及短训练/恢复训练的证据与边界。
+- [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)：当前百度网盘链接、SHA-256 与数据包布局。
+- [docs/REPRODUCE.md](docs/REPRODUCE.md)：从准备资产到 DACI 核验的完整命令顺序。
+- [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)：当前稿件与可执行配方的已确认对齐项。
+- [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)：源码、外部资产、元数据和输出目录约定。
+- [REPRODUCIBILITY_CHECKLIST.md](REPRODUCIBILITY_CHECKLIST.md)：逐表复现映射与参考数值。
+- [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)：研究摘要和实验边界。
 
-#### **6. Windows路径问题**
-```bash
-# Windows用户如遇到路径分隔符问题，使用绝对路径
-python tools/eval.py -c D:/DACI/configs/manchu_faster_rcnn.yml \
-  -o weights=D:/DACI/models/faster_rcnn/best_model/model.pdparams
-```
+## 引用与版本
 
-#### **7. 数据集路径配置**
-```yaml
-# 配置文件中的数据集路径（configs/*.yml）
-# 如果数据集位置不同，需要修改配置文件中的路径
-EvalDataset:
-  !VOCDataSet
-    dataset_dir: dataset/manchu
-    anno_path: val_list.txt
-```
+软件引用信息以 [CITATION.cff](CITATION.cff) 为准，类型为 software，目标版本为 `1.0.0`。引用时同时记录实际使用的 tag 或 commit；论文正式发表后再补充最终论文引用及 DOI，目前不提供虚构的已发表文章条目。
 
-### 📖 引用
-
-如果本项目对您的研究有帮助，请引用我们的论文：
-
-```bibtex
-@article{manchu_daci_2024,
-  title={DACI: A Detection-Analysis-Comparison-Interpretation Framework for Manchu Architecture Heritage Preservation},
-  author={Your Name and Co-authors},
-  journal={Journal Name},
-  year={2024}
-}
-```
-
-### 📄 许可证
-
-本项目基于 [Apache 2.0 License](LICENSE) 开源。
-
-### 🙏 致谢
-
-- [PaddleDetection](https://github.com/PaddlePaddle/PaddleDetection) - 提供检测模型基础框架
-- 辽宁省新宾满族自治县相关部门 - 提供数据采集支持
-- 所有参与数据标注和验证的团队成员
-
-### 📧 联系方式
-
-如有问题或建议，请通过以下方式联系：
-- 提交 [GitHub Issue](https://github.com/YOUR_USERNAME/DACI/issues)
-- 邮箱：1041492229@qq.com
-
----
-
-## English
-
-### 📖 Introduction
-
-DACI (Detection-Analysis-Comparison-Interpretation) is a deep learning-based framework for detecting and analyzing architectural features in traditional Manchu buildings. This project implements three state-of-the-art object detection models (Faster R-CNN, PP-YOLOE+, RT-DETR) to identify three key architectural elements:
-
-- **Detached chimney**
-- **Gable roof**
-- **Ornamental south-facing window**
-
-The framework provides not only object detection capabilities but also a comprehensive Multi-Attribute Synthetic Index (MASI) evaluation system, sensitivity tests, and other analytical tools for in-depth understanding of spatial distribution patterns and cultural characteristics of Manchu architecture.
-
-### 🎯 Key Features
-
-- ✅ **Three Detection Models**: Faster R-CNN (mAP 91.11% @ Epoch 51), PP-YOLOE+ (m) (mAP 91.30% @ Epoch 244), RT-DETR (r50vd) (mAP 91.31% @ Epoch 33)
-- ✅ **Complete Dataset**: 754 annotated images (670 training + 84 validation), VOC format
-- ✅ **Pre-trained Models**: Best model weights for all three architectures
-- ✅ **Analysis Toolkit**: MASI evaluation, entropy weight method, sensitivity tests
-- ✅ **Visualization Scripts**: Training curves, comparison charts, radar plots, spatial distribution maps
-- ✅ **Paper Reproduction**: All experimental code and figure generation scripts from the paper
-
-### 🚀 Quick Start
-
-#### 1. Installation
-
-**Requirements**:
-- Python 3.8+
-- PaddlePaddle 2.4+
-- CUDA 11.2+ (for GPU training)
-- 10GB+ GPU memory (recommended)
-
-**Steps**:
-
-```bash
-# Clone repository
-git clone https://github.com/1041492229-cyber/DACI.git
-cd DACI
-
-# Create virtual environment (recommended)
-conda create -n daci python=3.8
-conda activate daci
-
-# Install PaddlePaddle (GPU version)
-python -m pip install paddlepaddle-gpu==2.4.2 -i https://mirror.baidu.com/pypi/simple
-
-# Or install CPU version
-# python -m pip install paddlepaddle==2.4.2 -i https://mirror.baidu.com/pypi/simple
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Install PaddleDetection (optional, required only for training from scratch or model customization)
-# Note: Skip this step if you only need inference and analysis with pre-trained models
-python setup.py install
-```
-
-**Install Additional PaddleDetection Dependencies** (if needed for training or deep customization):
-
-```bash
-# Clone full PaddleDetection repository
-cd ..
-git clone https://github.com/PaddlePaddle/PaddleDetection.git
-cd PaddleDetection
-python setup.py install
-
-# Copy necessary config files to DACI project
-cp -r configs/ppyoloe ../DACI/configs/
-cp -r configs/rtdetr ../DACI/configs/
-cp -r configs/faster_rcnn ../DACI/configs/
-cp -r ppdet ../DACI/
-```
-
-#### 2. Inference with Pre-trained Models
-
-```bash
-# Use general inference interface (supports single image or folder)
-python scripts/inference/my_infer.py
-
-# Use RT-DETR specific inference
-python scripts/inference/manchu_rtdetr_inference.py
-
-# Use PaddleDetection CLI inference (Faster R-CNN)
-python tools/infer.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams \
-  --infer_dir ./dataset/manchu/JPEGImages/
-```
-
-#### 3. Model Evaluation
-
-```bash
-# Evaluate Faster R-CNN
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams
-
-# Evaluate PP-YOLOE+
-python tools/eval.py -c configs/manchu_ppyoloe.yml \
-  -o weights=models/ppyoloe/best_model/model.pdparams
-
-# Evaluate RT-DETR
-python tools/eval.py -c configs/manchu_rtdetr.yml \
-  -o weights=models/rtdetr/best_model/model.pdparams
-
-# Per-class detailed evaluation
-python scripts/evaluation/manchu_per_class_eval.py
-
-# Three-model benchmark comparison
-python scripts/evaluation/manchu_benchmark.py
-```
-
-#### 4. Train from Scratch
-
-```bash
-# Train Faster R-CNN
-bash scripts/training/train_faster_rcnn.sh
-
-# Train PP-YOLOE+
-bash scripts/training/train_ppyoloe.sh
-
-# Train RT-DETR
-bash scripts/training/train_rtdetr.sh
-
-# Resume from checkpoint (uncomment corresponding line in .sh file)
-```
-
-#### 5. Run Analysis Scripts
-
-```bash
-# MASI three-model comprehensive analysis
-python scripts/analysis/manchu_masi_three_detectors.py
-
-# Sensitivity analysis
-python scripts/analysis/manchu_sensitivity.py
-
-# Generate paper figures
-python scripts/visualization/manchu_qualitative_compare.py
-```
-
-### 📊 Model Performance
-
-| Model | mAP (VOC 11-point) | Training Epoch | Detached Chimney AP | Gable Roof AP | Ornamental Window AP | Inference Speed |
-|-------|-------------------|----------------|---------------------|---------------|---------------------|-----------------|
-| Faster R-CNN | 91.11% | Epoch 51 | 92.5% | 89.8% | 91.0% | ~120ms/img |
-| PP-YOLOE+ (m) | 91.30% | Epoch 244 | 92.1% | 90.2% | 91.6% | ~45ms/img |
-| RT-DETR (r50vd) | **91.31%** | **Epoch 33** | **92.8%** | **90.1%** | **91.1%** | **~80ms/img** |
-
-*Test environment: NVIDIA RTX 3090, Batch Size=1*
-
-### 📝 Dataset Description
-
-- **Image Source**: Field photography from 9 Manchu villages in Xinbin Manchu Autonomous County, Liaoning Province
-- **Annotation Format**: PASCAL VOC XML format
-- **Categories**: 3 architectural element classes
-- **Training Set**: 670 images
-- **Validation Set**: 84 images
-- **Village Distribution**: DaLiShu, DaQiDongZhangZi, DingZiYu, HeKou, HetuAla, HetuAlaGuCheng, LaoChengKorean, LiuJia, ShengLi, WangJia, XiaShaoguo, XiTai, YaoZhan, ZhengBaiQi
-
-### 🔬 MASI Analysis Framework
-
-MASI (Multi-Attribute Synthetic Index) is a comprehensive evaluation metric developed in this project to quantify the preservation degree of Manchu architectural features across different villages.
-
-**Key Features**:
-- **Entropy Weight Method**: Automatically determines category weights to avoid subjective bias
-- **Multi-scheme Sensitivity Tests**: 6 weighting schemes to verify result stability
-- **Three-model Comparison**: Cross-validation of detection reliability
-
-**Run Complete MASI Analysis**:
-
-```bash
-python scripts/analysis/manchu_masi_three_detectors.py
-```
-
-### 📖 Citation
-
-If this project helps your research, please cite our paper:
-
-```bibtex
-@article{manchu_daci_2024,
-  title={DACI: A Detection-Analysis-Comparison-Interpretation Framework for Manchu Architecture Heritage Preservation},
-  author={Your Name and Co-authors},
-  journal={Journal Name},
-  year={2024}
-}
-```
-
-### 📄 License
-
-This project is licensed under the [Apache 2.0 License](LICENSE).
-
-### 🙏 Acknowledgments
-
-- [PaddleDetection](https://github.com/PaddlePaddle/PaddleDetection) - Detection model framework
-- Xinbin Manchu Autonomous County authorities - Data collection support
-- All team members involved in data annotation and validation
-
-### 📧 Contact
-
-For questions or suggestions:
-- Submit a [GitHub Issue](https://github.com/YOUR_USERNAME/DACI/issues)
-- Email: 1041492229@qq.com
+本仓库的复现接口覆盖论文数值实验所需的代码、配置和元数据，并计划随论文发表开放。框架图与论文排版资产不是本教程的输入，也不影响检测、DACI 计算或数值核验。

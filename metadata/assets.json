@@ -1,0 +1,27 @@
+{
+  "version": "paper-v837",
+  "archives": {
+    "dataset.zip": {
+      "bytes": 3714822327,
+      "sha256": "794d8014dc3c5fd21adba3ebb705f3c4e0c1d77a2f77fd6f5e6c628bb75e9414"
+    },
+    "models.zip": {
+      "bytes": 399603629,
+      "sha256": "779a6ff89a49f6a75a109becf02b5001106c616d4adf2f0949760f1b777b9ae3"
+    }
+  },
+  "models": {
+    "frcn": {
+      "bytes": 165755383,
+      "sha256": "7a47123d038f9c4c049d7db9c83a3046bbb75e08d31a0639208eeb9d735f40f3"
+    },
+    "ppyoloe": {
+      "bytes": 93974179,
+      "sha256": "27bf413de058635d856aecdd9b6b6d417bcd3308e1e25b9132c5c31505e7077a"
+    },
+    "rtdetr": {
+      "bytes": 171519455,
+      "sha256": "1d9894b752e3db60300dfcbc2f2d400c0fd4e56cf3234b56021208c1360f16e4"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Tested: Windows x64, Python 3.10.20, Paddle CUDA 12.9 build.
+# Install before requirements.txt; this index is only for Paddle wheels.
+--index-url https://www.paddlepaddle.org.cn/packages/stable/cu129/
+paddlepaddle-gpu==3.3.0

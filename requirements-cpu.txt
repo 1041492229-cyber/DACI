@@ -1,0 +1,4 @@
+# CPU alternative; GPU experiment throughput and exact scores are not promised.
+# Install before requirements.txt.
+--index-url https://www.paddlepaddle.org.cn/packages/stable/cpu/
+paddlepaddle==3.3.0

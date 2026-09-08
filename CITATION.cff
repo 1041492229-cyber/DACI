@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the DACI software version and the associated paper when its final bibliographic information becomes available."
+type: software
+title: "DACI: Detector-Agnostic Composite Index Reproducibility Package"
+authors:
+  - family-names: Zhao
+    given-names: Yifei
+  - family-names: Zhao
+    given-names: Xuefeng
+version: 1.0.0
+repository-code: "https://github.com/1041492229-cyber/DACI"
+license: Apache-2.0
+abstract: "Training, evaluation, inference and L1/L2/L3 verification for the Manchu architecture paper-v837 experiments."

@@ -1,0 +1,14 @@
+﻿Village,Region,n_buildings,Roof_count,Chimney_count,Window_count,S1 EWM (objective) MASI,S1 EWM (objective) Rank,"S2 Equal (1/3,1/3,1/3) MASI","S2 Equal (1/3,1/3,1/3) Rank",S3 F1-Proportional (own) MASI,S3 F1-Proportional (own) Rank,S4 F1-Inverse (own) MASI,S4 F1-Inverse (own) Rank,S5 Chimney-Dominant (0.60) MASI,S5 Chimney-Dominant (0.60) Rank,S6 Chimney-Reduced (0.35) MASI,S6 Chimney-Reduced (0.35) Rank
+Laocheng,NE Liaoning,23,65,15,146,46.34,3,65.94,3,66.39,3,65.55,3,49.17,3,62.74,3
+Hetu Ala,NE Liaoning,53,106,11,160,20.3,9,33.07,10,34.02,10,32.15,10,20.9,9,29.17,10
+Shengli,NE Liaoning,60,123,30,269,32.63,4,44.83,6,45.29,6,44.41,6,34.05,6,42.34,7
+Yaozhan,NE Liaoning,67,107,32,251,27.39,7,35.12,9,35.45,9,34.81,9,28.21,8,33.42,8
+Dalishu,SE Liaoning,18,42,1,59,18.49,10,36.42,8,37.53,7,35.35,8,19.74,10,31.55,9
+Hekou,SE Liaoning,82,115,2,305,12.51,11,25.75,11,25.79,11,25.77,11,14.94,11,24.34,11
+Wangjia,SE Liaoning,16,41,2,93,27.67,6,52.22,5,52.49,5,52.02,5,31.76,7,49.0,5
+Zhengbaiqi,SE Liaoning,16,31,1,21,11.77,12,22.2,12,23.76,12,20.64,12,10.75,13,16.82,13
+Dingziyu,Central Liaoning,36,79,5,258,28.71,5,53.86,4,53.22,4,54.6,4,34.66,4,53.12,4
+Liujia,Central Liaoning,21,44,48,107,87.72,2,74.59,2,75.33,2,73.78,2,83.83,2,73.84,2
+DaqiDongZhangzi,W. Liaoning,24,56,52,174,90.48,1,85.96,1,85.99,1,85.92,1,89.57,1,86.34,1
+Xishaoguo,W. Liaoning,17,5,3,69,10.65,13,14.98,13,13.86,13,16.13,13,13.59,12,17.64,12
+Xitai,W. Liaoning,30,10,11,255,26.45,8,38.89,7,36.0,8,41.9,7,34.31,5,45.68,6

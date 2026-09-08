@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# Preserve byte-level provenance of bundled experimental configurations/splits.
+configs/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+metadata/splits/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+metadata/reference/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

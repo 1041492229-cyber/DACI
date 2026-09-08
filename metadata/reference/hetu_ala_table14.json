@@ -1,0 +1,6 @@
+{
+  "source": "Manuscript Table 14, rounded display values; not execution output",
+  "frcn": {"s1_masi": 14.89, "s1_mean_masi": 29.40, "s1_sample_std": 24.78, "s1_z_score": -0.59, "s1_rank": 10},
+  "ppyoloe": {"s1_masi": 20.30, "s1_mean_masi": 33.93, "s1_sample_std": 26.34, "s1_z_score": -0.52, "s1_rank": 9},
+  "rtdetr": {"s1_masi": 20.09, "s1_mean_masi": 34.77, "s1_sample_std": 23.13, "s1_z_score": -0.63, "s1_rank": 11}
+}

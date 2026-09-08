@@ -1,0 +1,145 @@
+{
+  "detector": "rtdetr",
+  "detector_name": "RT-DETR",
+  "conf_thresh": 0.5,
+  "villages": [
+    {
+      "folder": "hetuala（laochengchaoxian)_country",
+      "village_en": "Laocheng",
+      "region": "NE Liaoning",
+      "n_buildings": 23,
+      "n_images": 65,
+      "Roof": 65,
+      "Chimney": 26,
+      "Window": 162
+    },
+    {
+      "folder": "hetuala_country",
+      "village_en": "Hetu Ala",
+      "region": "NE Liaoning",
+      "n_buildings": 53,
+      "n_images": 112,
+      "Roof": 109,
+      "Chimney": 18,
+      "Window": 237
+    },
+    {
+      "folder": "shengli_country",
+      "village_en": "Shengli",
+      "region": "NE Liaoning",
+      "n_buildings": 60,
+      "n_images": 118,
+      "Roof": 117,
+      "Chimney": 47,
+      "Window": 318
+    },
+    {
+      "folder": "yaozhan_country",
+      "village_en": "Yaozhan",
+      "region": "NE Liaoning",
+      "n_buildings": 67,
+      "n_images": 121,
+      "Roof": 107,
+      "Chimney": 49,
+      "Window": 270
+    },
+    {
+      "folder": "dalishu_country",
+      "village_en": "Dalishu",
+      "region": "SE Liaoning",
+      "n_buildings": 18,
+      "n_images": 51,
+      "Roof": 42,
+      "Chimney": 3,
+      "Window": 109
+    },
+    {
+      "folder": "hekou_country",
+      "village_en": "Hekou",
+      "region": "SE Liaoning",
+      "n_buildings": 82,
+      "n_images": 178,
+      "Roof": 134,
+      "Chimney": 16,
+      "Window": 411
+    },
+    {
+      "folder": "wangjia_country",
+      "village_en": "Wangjia",
+      "region": "SE Liaoning",
+      "n_buildings": 16,
+      "n_images": 43,
+      "Roof": 43,
+      "Chimney": 4,
+      "Window": 92
+    },
+    {
+      "folder": "zhengbaiqi_country",
+      "village_en": "Zhengbaiqi",
+      "region": "SE Liaoning",
+      "n_buildings": 16,
+      "n_images": 31,
+      "Roof": 32,
+      "Chimney": 5,
+      "Window": 39
+    },
+    {
+      "folder": "dingziyu_country",
+      "village_en": "Dingziyu",
+      "region": "Central Liaoning",
+      "n_buildings": 36,
+      "n_images": 75,
+      "Roof": 76,
+      "Chimney": 6,
+      "Window": 257
+    },
+    {
+      "folder": "liujia_country",
+      "village_en": "Liujia",
+      "region": "Central Liaoning",
+      "n_buildings": 21,
+      "n_images": 53,
+      "Roof": 48,
+      "Chimney": 60,
+      "Window": 117
+    },
+    {
+      "folder": "daqidongzhangzi_country",
+      "village_en": "DaqiDongZhangzi",
+      "region": "W. Liaoning",
+      "n_buildings": 24,
+      "n_images": 68,
+      "Roof": 62,
+      "Chimney": 54,
+      "Window": 185
+    },
+    {
+      "folder": "xiashaoguo_country",
+      "village_en": "Xishaoguo",
+      "region": "W. Liaoning",
+      "n_buildings": 17,
+      "n_images": 52,
+      "Roof": 8,
+      "Chimney": 15,
+      "Window": 120
+    },
+    {
+      "folder": "xitai_country",
+      "village_en": "Xitai",
+      "region": "W. Liaoning",
+      "n_buildings": 30,
+      "n_images": 91,
+      "Roof": 8,
+      "Chimney": 23,
+      "Window": 301
+    }
+  ],
+  "ruins": {
+    "folder": "hetualagucheng_country",
+    "name": "Hetu Ala Ruins",
+    "n_images": 39,
+    "Roof": 39,
+    "Chimney": 37,
+    "Window": 143
+  }
+}

@@ -1,344 +1,153 @@
-# DACI项目结构说明 / DACI Project Structure Guide
+# 项目结构与资产约定
 
-[中文](#中文说明) | [English](#english)
+本页定义论文复现所使用的目录契约。请从仓库根目录调用 `python reproduce.py`；不需要把数据、权重或结果复制到 `scripts/` 子目录。
 
----
+## 顶层结构
 
-## 中文说明
+```text
+DACI-repro/
+  reproduce.py                         # 统一论文复现 CLI
+  daci/                                # CLI 使用的检测、评估、分析实现
+  configs/                             # 已固定的 Faster R-CNN、PP-YOLOE+、RT-DETR YAML 及基础配置
+  metadata/                            # 论文参考值、资产清单和数据集清单
+  docs/                                # 安装与端到端教程
+  tests/                               # CLI 和实验逻辑的回归测试
 
-### 目录组织
+  ppdet/                               # 本项目所需的 PaddleDetection 实现
+  tools/                               # PaddleDetection 底层训练/评估入口
+  scripts/                             # 历史脚本；不作为统一复现教程的运行入口
 
-本项目按功能模块组织，便于研究人员快速定位所需代码和数据：
+  dataset/                             # prepare 后生成，未提交大文件
+  models/                              # prepare 后生成，未提交大文件
+  runs/                                # CLI 生成的评估、测试、推理和分析结果
 
-#### 1. `configs/` - 模型配置
-包含三个检测模型的配置文件：
-- `manchu_faster_rcnn.yml` - Faster R-CNN R50-vd FPN配置
-- `manchu_ppyoloe.yml` - PP-YOLOE+ medium配置
-- `manchu_rtdetr.yml` - RT-DETR配置
-
-#### 2. `dataset/manchu/` - 数据集
-- `JPEGImages/` - 754张原始图像
-- `Annotations/` - VOC格式的XML标注文件
-- `train_list.txt` - 训练集图像列表（670张）
-- `val_list.txt` - 验证集图像列表（84张）
-- `labels.txt` - 类别名称（3类）
-- `infer_labels.json` - 推理用类别映射
-
-#### 3. `models/` - 预训练模型
+  README.md
+  DATA_DOWNLOAD.md
+  REPRODUCIBILITY_CHECKLIST.md
+  requirements.txt
 ```
+
+## 代码与配置
+
+### `reproduce.py`
+
+面向论文复现的单一入口，提供：
+
+```text
+check | prepare | train | eval | test | infer | analyse | verify
+```
+
+它负责将数据、权重、输出目录和模型名称转换为统一路径，并避免依赖历史脚本的当前工作目录。`--data` 是 `--dataset` 的别名；`check --runtime` 和 `check --full-hashes` 分别增加运行时与完整哈希检查。
+
+### `daci/`
+
+包含统一 CLI 调用的研究实现。检测工作器会将模型推理的原始预测保存为结构化 JSON，并为测试集输出模型自身的 F1 与阈值消融结果；DACI 分析只使用这些明确的输入，且是 CPU 统计步骤，不重新加载检测模型。
+
+### `configs/`
+
+包含三个论文模型及其递归依赖的 YAML 配置：
+
+| 模型代号 | 主配置 | 论文中的作用 |
+| --- | --- | --- |
+| `frcn` | `configs/manchu_faster_rcnn.yml` | 两阶段 Faster R-CNN 见证者。 |
+| `ppyoloe` | `configs/manchu_ppyoloe.yml` | 单阶段 anchor-free PP-YOLOE+ 见证者。 |
+| `rtdetr` | `configs/manchu_rtdetr.yml` | Transformer RT-DETR 见证者。 |
+
+这些配置使用仓库内已提供的基础配置。不要为论文复现从上游最新版 PaddleDetection 复制配置，因为上游默认值可能已经改变。
+
+### `metadata/`
+
+元数据将实验输入和论文参考数值显式化：
+
+| 文件 | 内容 |
+| --- | --- |
+| `metadata/paper_v837.json` | v837 论文的参考指标、DACI 阈值和结果。 |
+| `metadata/assets.json` | 数据集与模型压缩包、关键模型文件的哈希和布局信息。 |
+| `metadata/dataset_manifest.json` | 固定 split、文件清单和数据集统计。 |
+
+`prepare` 与 `check` 使用这些文件核对实验资产；在评估、测试、推理与分析均完成后，`verify` 使用它们核对生成结果。它们不是训练输入的替代品。
+
+## 外部资产结构
+
+### `dataset/manchu/`
+
+```text
+dataset/manchu/
+  JPEGImages/                          # 837 张标注基准图像
+  Annotations/                         # VOC XML 标注
+  labels.txt
+  infer_labels.json
+  train_list.txt                       # 670
+  val_list.txt                         # 84
+  test_list.txt                        # 83
+  split_report.txt
+  *_country/                           # 13 村落 + 1 遗址空间图像集合
+```
+
+其中，`JPEGImages/` 与 `Annotations/` 是目标检测训练和测试输入；`*_country/` 是 DACI 空间推理输入。空间集合包括 1,058 张村落图像和 39 张遗址图像。
+
+### `models/`
+
+```text
 models/
-├── faster_rcnn/best_model/model.pdparams    (~159MB)
-├── ppyoloe/best_model/model.pdparams        (~90MB)
-└── rtdetr/best_model/model.pdparams         (~164MB)
+  faster_rcnn/best_model/model.pdparams
+  ppyoloe/best_model/model.pdparams
+  rtdetr/best_model/model.pdparams
 ```
 
-#### 4. `scripts/` - 核心脚本（按功能分类）
+这是发布模型包的规范布局。`--models` 也可以指向重新训练后生成的 `<train-output>/checkpoints`，CLI 将按照模型代号解析相应 checkpoint。`runs/retrain/checkpoints` 只是推荐的隔离位置，不是固定要求。
 
-##### 4.1 `scripts/training/` - 训练脚本
-- `train_faster_rcnn.sh` - 训练Faster R-CNN
-- `train_ppyoloe.sh` - 训练PP-YOLOE+
-- `train_rtdetr.sh` - 训练RT-DETR
+下载和规范化方式见 [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)。
 
-##### 4.2 `scripts/inference/` - 推理脚本
-- `my_infer.py` - **通用推理接口**（支持单图/文件夹，推荐使用）
-- `manchu_rtdetr_inference.py` - RT-DETR专用推理
-- `custom_voc_eval.py` - 自定义VOC评估工具
+## 生成结果结构
 
-##### 4.3 `scripts/evaluation/` - 评估脚本
-- `manchu_benchmark.py` - **三模型基准测试对比**
-- `manchu_per_class_eval.py` - 分类别详细评估
-- `manchu_training_curves.py` - 训练曲线可视化
+默认 `--output runs/paper` 时：
 
-##### 4.4 `scripts/analysis/` - MASI分析脚本
-- `manchu_masi_three_detectors.py` - **三模型MASI综合分析（核心）**
-- `manchu_entropy_weight.py` - 熵权法权重计算
-- `manchu_per_village_visual.py` - 村落级检测可视化
-- `manchu_rtdetr_masi.py` - RT-DETR单模型MASI分析
-- `manchu_sensitivity.py` - 敏感性分析（6种权重方案）
-- `manchu_analysis.py` - 综合统计分析
-
-##### 4.5 `scripts/visualization/` - 可视化脚本
-- `manchu_qualitative_compare.py` - **三模型定性对比图**
-- `manchu_hetu_comparison.py` - 赫图阿拉多模型对比
-- `manchu_hetuala_visual_check.py` - 赫图阿拉视觉检查
-- `manchu_statistics.py` - 统计图表生成
-
-##### 4.6 `scripts/utils/` - 工具脚本
-- `split_dataset.py` - 数据集划分工具
-
-#### 5. `analysis_output/` - 分析结果
-包含所有分析脚本的输出结果：
-- `benchmark/` - 基准测试日志
-- `[村落名称]/` - 各村落的检测可视化结果
-- MASI分析表格、雷达图、空间分布图等
-
-#### 6. `paper/` - 论文相关
-- `main.tex` - 论文LaTeX源文件
-- `main.pdf` - 编译后的论文PDF
-- `references.bib` - 参考文献
-- `figures/` - 论文中所有图表（34个）
-
-#### 7. `tools/` - PaddleDetection工具
-- `train.py` - 训练工具
-- `eval.py` - 评估工具
-- `infer.py` - 推理工具
-- `export_model.py` - 模型导出工具
-
----
-
-### 典型工作流程
-
-#### 场景1：使用预训练模型进行推理
-```bash
-# 1. 使用通用推理接口（推荐）
-python scripts/inference/my_infer.py
-
-# 2. 或使用PaddleDetection CLI
-python tools/infer.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams \
-  --infer_dir your_images/
+```text
+runs/paper/
+  evaluation/
+    frcn/<split>/metrics.json
+    ppyoloe/<split>/metrics.json
+    rtdetr/<split>/metrics.json
+  test/
+    frcn/per_class_f1.json
+    frcn/threshold_ablation.json
+    ppyoloe/per_class_f1.json
+    ppyoloe/threshold_ablation.json
+    rtdetr/per_class_f1.json
+    rtdetr/threshold_ablation.json
+  bboxes/
+    frcn__<collection>.json
+    ppyoloe__<collection>.json
+    rtdetr__<collection>.json
+  analysis/
+    ... DACI counts, weights, ranks, correlations, certification, and Hetu Ala reports
 ```
 
-#### 场景2：评估模型性能
-```bash
-# 1. 在验证集上评估
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams
+从头训练时，checkpoint 的通用位置为 `<train-output>/checkpoints/<model>/best_model.pdparams`。推荐使用独立输出根：
 
-# 2. 三模型基准对比
-python scripts/evaluation/manchu_benchmark.py
-
-# 3. 分类别详细评估
-python scripts/evaluation/manchu_per_class_eval.py
+```text
+runs/retrain/
+  training/
+    <model>/run.json                    # 原始训练记录；恢复训练需要
+    <model>/run.log
+    <model>/resume-<timestamp>/         # 后续恢复训练的独立记录
+  checkpoints/
+    frcn/best_model.pdparams
+    ppyoloe/best_model.pdparams
+    rtdetr/best_model.pdparams
+    <model>/best_model.pdstates         # 最佳验证状态
+    <model>/model_final.pdparams
+    <model>/model_final.pdopt
+    <model>/model_final.pdema           # PP-YOLOE+ / RT-DETR 的 EMA 状态
 ```
 
-#### 场景3：复现论文实验
-```bash
-# 1. 运行MASI三模型综合分析
-python scripts/analysis/manchu_masi_three_detectors.py
+这样可避免把新训练的 checkpoint 与论文发布 checkpoint 混在同一目录。
 
-# 2. 空间分析
-python scripts/analysis/manchu_spatial.py
+恢复训练时保留整个 checkpoint 目录及对应 `training/<model>/run.json`，并同时传入相同 `--output` 和该目录内的 `--resume` 前缀。完整命令与总 epoch 数含义见 [docs/REPRODUCE.md](docs/REPRODUCE.md)。
 
-# 3. 敏感性分析
-python scripts/analysis/manchu_sensitivity.py
+## 历史内容的定位
 
-# 4. 生成论文图表
-python scripts/visualization/manchu_qualitative_compare.py
-```
+`scripts/` 保留了早期分析和可视化代码，便于追溯项目演进，但其硬编码路径、数据版本或输出命名不构成本教程的支持接口。论文 v837 实验应始终通过 `reproduce.py`、`metadata/` 与 `runs/` 目录完成。
 
-#### 场景4：从头训练模型
-```bash
-# 训练Faster R-CNN
-bash scripts/training/train_faster_rcnn.sh
-
-# 训练完成后评估
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=output/manchu_faster_rcnn/best_model.pdparams
-```
-
----
-
-### 脚本依赖关系
-
-#### MASI分析流程
-1. `manchu_per_village_visual.py` → 生成每个村落的检测结果JSON
-2. `manchu_entropy_weight.py` → 计算熵权
-3. `manchu_masi_three_detectors.py` → 综合分析，生成MASI排名
-4. `manchu_sensitivity.py` → 敏感性测试
-
-#### 模型对比流程
-1. `manchu_benchmark.py` → 三模型性能对比
-2. `manchu_per_class_eval.py` → 分类别性能
-3. `manchu_qualitative_compare.py` → 视觉对比图
-4. `manchu_training_curves.py` → 训练曲线对比
-
----
-
-### 常见问题
-
-**Q: 如何快速开始推理？**
-A: 直接运行 `python scripts/inference/my_infer.py`，根据提示输入图像路径。
-
-**Q: 如何复现论文中的MASI分析？**
-A: 运行 `python scripts/analysis/manchu_masi_three_detectors.py`，结果会保存在 `analysis_output/` 目录。
-
-**Q: 训练需要多少GPU显存？**
-A: Faster R-CNN和RT-DETR推荐10GB+，PP-YOLOE可用8GB。配置文件中batch_size=2。
-
-**Q: 如何只训练特定模型？**
-A: 编辑对应的 `.sh` 文件，或直接运行：
-```bash
-python tools/train.py -c configs/manchu_[model_name].yml
-```
-
----
-
-## English
-
-### Directory Organization
-
-This project is organized by functional modules for quick access to code and data:
-
-#### 1. `configs/` - Model Configurations
-Contains configuration files for three detection models:
-- `manchu_faster_rcnn.yml` - Faster R-CNN R50-vd FPN config
-- `manchu_ppyoloe.yml` - PP-YOLOE+ medium config
-- `manchu_rtdetr.yml` - RT-DETR config
-
-#### 2. `dataset/manchu/` - Dataset
-- `JPEGImages/` - 754 raw images
-- `Annotations/` - VOC format XML annotation files
-- `train_list.txt` - Training set image list (670 images)
-- `val_list.txt` - Validation set image list (84 images)
-- `labels.txt` - Category names (3 classes)
-- `infer_labels.json` - Category mapping for inference
-
-#### 3. `models/` - Pre-trained Models
-```
-models/
-├── faster_rcnn/best_model/model.pdparams    (~159MB)
-├── ppyoloe/best_model/model.pdparams        (~90MB)
-└── rtdetr/best_model/model.pdparams         (~164MB)
-```
-
-#### 4. `scripts/` - Core Scripts (Organized by Function)
-
-##### 4.1 `scripts/training/` - Training Scripts
-- `train_faster_rcnn.sh` - Train Faster R-CNN
-- `train_ppyoloe.sh` - Train PP-YOLOE+
-- `train_rtdetr.sh` - Train RT-DETR
-
-##### 4.2 `scripts/inference/` - Inference Scripts
-- `my_infer.py` - **Universal inference interface** (supports single image/folder, recommended)
-- `manchu_rtdetr_inference.py` - RT-DETR specific inference
-- `custom_voc_eval.py` - Custom VOC evaluation tool
-
-##### 4.3 `scripts/evaluation/` - Evaluation Scripts
-- `manchu_benchmark.py` - **Three-model benchmark comparison**
-- `manchu_per_class_eval.py` - Per-class detailed evaluation
-- `manchu_training_curves.py` - Training curve visualization
-
-##### 4.4 `scripts/analysis/` - MASI Analysis Scripts
-- `manchu_masi_three_detectors.py` - **Three-model MASI comprehensive analysis (core)**
-- `manchu_entropy_weight.py` - Entropy weight method calculation
-- `manchu_per_village_visual.py` - Village-level detection visualization
-- `manchu_rtdetr_masi.py` - RT-DETR single-model MASI analysis
-- `manchu_sensitivity.py` - Sensitivity analysis (6 weighting schemes)
-
-##### 4.5 `scripts/visualization/` - Visualization Scripts
-- `manchu_qualitative_compare.py` - **Three-model qualitative comparison**
-- `manchu_hetu_comparison.py` - Hetuala multi-model comparison
-- `manchu_hetuala_visual_check.py` - Hetuala visual check
-- `manchu_statistics.py` - Statistical chart generation
-
-##### 4.6 `scripts/utils/` - Utility Scripts
-- `split_dataset.py` - Dataset splitting tool
-
-#### 5. `analysis_output/` - Analysis Results
-Contains outputs from all analysis scripts:
-- `benchmark/` - Benchmark test logs
-- `[village_name]/` - Detection visualization results for each village
-- MASI analysis tables, radar charts, spatial distribution maps, etc.
-
-#### 6. `paper/` - Paper Related
-- `main.tex` - Paper LaTeX source
-- `main.pdf` - Compiled paper PDF
-- `references.bib` - Bibliography
-- `figures/` - All figures in the paper (34 files)
-
-#### 7. `tools/` - PaddleDetection Tools
-- `train.py` - Training tool
-- `eval.py` - Evaluation tool
-- `infer.py` - Inference tool
-- `export_model.py` - Model export tool
-
----
-
-### Typical Workflows
-
-#### Scenario 1: Inference with Pre-trained Models
-```bash
-# 1. Use universal inference interface (recommended)
-python scripts/inference/my_infer.py
-
-# 2. Or use PaddleDetection CLI
-python tools/infer.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams \
-  --infer_dir your_images/
-```
-
-#### Scenario 2: Evaluate Model Performance
-```bash
-# 1. Evaluate on validation set
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=models/faster_rcnn/best_model/model.pdparams
-
-# 2. Three-model benchmark comparison
-python scripts/evaluation/manchu_benchmark.py
-
-# 3. Per-class detailed evaluation
-python scripts/evaluation/manchu_per_class_eval.py
-```
-
-#### Scenario 3: Reproduce Paper Experiments
-```bash
-# 1. Run MASI three-model comprehensive analysis
-python scripts/analysis/manchu_masi_three_detectors.py
-
-# 2. Spatial analysis
-python scripts/analysis/manchu_spatial.py
-
-# 3. Sensitivity analysis
-python scripts/analysis/manchu_sensitivity.py
-
-# 4. Generate paper figures
-python scripts/visualization/manchu_daci_framework.py
-python scripts/visualization/manchu_qualitative_compare.py
-```
-
-#### Scenario 4: Train from Scratch
-```bash
-# Train Faster R-CNN
-bash scripts/training/train_faster_rcnn.sh
-
-# Evaluate after training
-python tools/eval.py -c configs/manchu_faster_rcnn.yml \
-  -o weights=output/manchu_faster_rcnn/best_model.pdparams
-```
-
----
-
-### Script Dependencies
-
-#### MASI Analysis Pipeline
-1. `manchu_per_village_visual.py` → Generate detection JSON for each village
-2. `manchu_entropy_weight.py` → Calculate entropy weights
-3. `manchu_masi_three_detectors.py` → Comprehensive analysis, generate MASI ranking
-4. `manchu_sensitivity.py` → Sensitivity testing
-5. `manchu_spatial.py` → Spatial correlation analysis
-
-#### Model Comparison Pipeline
-1. `manchu_benchmark.py` → Three-model performance comparison
-2. `manchu_per_class_eval.py` → Per-class performance
-3. `manchu_qualitative_compare.py` → Visual comparison charts
-4. `manchu_training_curves.py` → Training curve comparison
-
----
-
-### FAQ
-
-**Q: How to quickly start inference?**
-A: Run `python scripts/inference/my_infer.py` directly and follow prompts to input image path.
-
-**Q: How to reproduce MASI analysis from the paper?**
-A: Run `python scripts/analysis/manchu_masi_three_detectors.py`. Results will be saved in `analysis_output/`.
-
-**Q: How much GPU memory is needed for training?**
-A: Faster R-CNN and RT-DETR recommend 10GB+. PP-YOLOE can work with 8GB. Config files use batch_size=2.
-
-**Q: How to train only a specific model?**
-A: Edit the corresponding `.sh` file, or run directly:
-```bash
-python tools/train.py -c configs/manchu_[model_name].yml
-```
+项目没有把论文排版源文件或框架图资产作为统一复现输入上传。数值实验的输入、输出和核验边界请以 [REPRODUCIBILITY_CHECKLIST.md](REPRODUCIBILITY_CHECKLIST.md) 为准；当前稿件与可执行配方的已确认差异见 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)。

@@ -1,0 +1,170 @@
+{
+  "version": "paper-v837",
+  "models": {
+    "frcn": {
+      "name": "Faster R-CNN",
+      "epochs": 100,
+      "val_map": 91.11,
+      "peak_epoch": 51
+    },
+    "ppyoloe": {
+      "name": "PP-YOLOE+",
+      "epochs": 300,
+      "val_map": 91.3,
+      "peak_epoch": 244
+    },
+    "rtdetr": {
+      "name": "RT-DETR",
+      "epochs": 100,
+      "val_map": 91.31,
+      "peak_epoch": 33
+    }
+  },
+  "splits": {
+    "train": 670,
+    "val": 84,
+    "test": 83
+  },
+  "labels": [
+    "detached chimney",
+    "gable roof",
+    "ornamental south-facing window"
+  ],
+  "feature_order": [
+    "Roof",
+    "Chimney",
+    "Window"
+  ],
+  "villages": [
+    {
+      "folder": "hetuala（laochengchaoxian)_country",
+      "name": "Laocheng",
+      "region": "NE Liaoning",
+      "n_buildings": 23,
+      "n_images": 65
+    },
+    {
+      "folder": "hetuala_country",
+      "name": "Hetu Ala",
+      "region": "NE Liaoning",
+      "n_buildings": 53,
+      "n_images": 112
+    },
+    {
+      "folder": "shengli_country",
+      "name": "Shengli",
+      "region": "NE Liaoning",
+      "n_buildings": 60,
+      "n_images": 118
+    },
+    {
+      "folder": "yaozhan_country",
+      "name": "Yaozhan",
+      "region": "NE Liaoning",
+      "n_buildings": 67,
+      "n_images": 121
+    },
+    {
+      "folder": "dalishu_country",
+      "name": "Dalishu",
+      "region": "SE Liaoning",
+      "n_buildings": 18,
+      "n_images": 51
+    },
+    {
+      "folder": "hekou_country",
+      "name": "Hekou",
+      "region": "SE Liaoning",
+      "n_buildings": 82,
+      "n_images": 178
+    },
+    {
+      "folder": "wangjia_country",
+      "name": "Wangjia",
+      "region": "SE Liaoning",
+      "n_buildings": 16,
+      "n_images": 43
+    },
+    {
+      "folder": "zhengbaiqi_country",
+      "name": "Zhengbaiqi",
+      "region": "SE Liaoning",
+      "n_buildings": 16,
+      "n_images": 31
+    },
+    {
+      "folder": "dingziyu_country",
+      "name": "Dingziyu",
+      "region": "Central Liaoning",
+      "n_buildings": 36,
+      "n_images": 75
+    },
+    {
+      "folder": "liujia_country",
+      "name": "Liujia",
+      "region": "Central Liaoning",
+      "n_buildings": 21,
+      "n_images": 53
+    },
+    {
+      "folder": "daqidongzhangzi_country",
+      "name": "DaqiDongZhangzi",
+      "region": "W. Liaoning",
+      "n_buildings": 24,
+      "n_images": 68
+    },
+    {
+      "folder": "xiashaoguo_country",
+      "name": "Xishaoguo",
+      "region": "W. Liaoning",
+      "n_buildings": 17,
+      "n_images": 52
+    },
+    {
+      "folder": "xitai_country",
+      "name": "Xitai",
+      "region": "W. Liaoning",
+      "n_buildings": 30,
+      "n_images": 91
+    }
+  ],
+  "ruins": {
+    "folder": "hetualagucheng_country",
+    "name": "Hetu Ala Ruins",
+    "n_images": 39
+  },
+  "thresholds": {
+    "confidence": 0.5,
+    "iou": 0.5,
+    "L1": 0.5,
+    "L2": 0.1,
+    "L3": 0.7
+  },
+  "reference": {
+    "L1_min": 0.5897435897435898,
+    "L2_max": 0.0363,
+    "L3_min": 0.7637362637362638
+  },
+  "expected_micro_f1": {
+    "frcn": 0.8514588859416446,
+    "ppyoloe": 0.8524590163934426,
+    "rtdetr": 0.8492063492063492
+  },
+  "expected_ablation": {
+    "frcn": [
+      0.851,
+      0.853,
+      0.852
+    ],
+    "ppyoloe": [
+      0.852,
+      0.825,
+      0.752
+    ],
+    "rtdetr": [
+      0.849,
+      0.838,
+      0.814
+    ]
+  }
+}

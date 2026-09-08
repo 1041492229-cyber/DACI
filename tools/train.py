@@ -47,6 +47,8 @@ logger = setup_logger('train')
 
 def parse_args():
     parser = ArgsParser()
+    parser.add_argument('--seed', type=int, default=None,
+                        help='Seed Python, NumPy and Paddle before constructing the data loader and model.')
     parser.add_argument(
         "--eval",
         action='store_true',
@@ -129,6 +131,8 @@ def run(FLAGS, cfg):
 
     if FLAGS.enable_ce:
         set_random_seed(0)
+    elif FLAGS.seed is not None:
+        set_random_seed(FLAGS.seed)
 
     # build trainer
     ssod_method = cfg.get('ssod_method', None)
@@ -150,6 +154,15 @@ def run(FLAGS, cfg):
     # load weights
     if FLAGS.resume is not None:
         trainer.resume_weights(FLAGS.resume)
+        if trainer.start_epoch >= cfg.epoch:
+            raise ValueError(f'Resume checkpoint already completed {trainer.start_epoch} epochs; requested total is {cfg.epoch}.')
+        # Keep the best validation score when continuing the same output run.
+        best_state = os.path.join(cfg.save_dir, 'best_model.pdstates')
+        if os.path.isfile(best_state):
+            from ppdet.engine.callbacks import Checkpointer
+            for callback in trainer._callbacks:
+                if isinstance(callback, Checkpointer):
+                    callback.best_ap = float(paddle.load(best_state)['metric'])
     elif 'pretrain_student_weights' in cfg and 'pretrain_teacher_weights' in cfg \
             and cfg.pretrain_teacher_weights and cfg.pretrain_student_weights:
         trainer.load_semi_weights(cfg.pretrain_teacher_weights,
