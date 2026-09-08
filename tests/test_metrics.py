@@ -64,7 +64,7 @@ class MetricsTests(unittest.TestCase):
             (root / "a.xml").write_text("<annotation><object><name>gable roof</name><difficult>1</difficult><bndbox><xmin>1</xmin><ymin>2</ymin><xmax>5</xmax><ymax>8</ymax></bndbox></object></annotation>")
             (root / "b.xml").write_text("<annotation/>")
             images, ground_truth = metrics.read_voc_split(root, "test")
-            self.assertEqual(images, [root / "a.jpg", root / "b.jpg"])
+            self.assertEqual(images, [(root / "a.jpg").resolve(), (root / "b.jpg").resolve()])
             self.assertEqual(ground_truth, {"a.jpg": [[1, 1., 2., 5., 8.]], "b.jpg": []})
             (root / "b.xml").unlink()
             with self.assertRaises(FileNotFoundError):
@@ -118,7 +118,7 @@ class DetectionBatchTests(unittest.TestCase):
             path = root / "manifest.json"
             path.write_text(json.dumps(manifest))
             images = detection.collection_images(root, path)
-            self.assertEqual(images, [root / "village" / "a.jpg", root / "ruins" / "a.jpg"])
+            self.assertEqual(images, [(root / "village/a.jpg").resolve(), (root / "ruins/a.jpg").resolve()])
             (root / "ruins" / "a.jpg").unlink()
             with self.assertRaisesRegex(ValueError, "count"):
                 detection.collection_images(root, path)

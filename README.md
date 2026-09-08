@@ -2,7 +2,7 @@
 
 本仓库是论文 *Detector-Agnostic Composite Index framework: A detector-agnostic multi-detector deep-learning framework for heritage quantification, with validation on Manchu vernacular architecture* 的数值实验参考实现。
 
-仓库当前保持 **Private**，论文正式发表后再转为 Public。`main` 是正式维护分支，`master` 保留历史内容；目标版本为 `v1.0.0`，实际引用时请核对该 tag 是否已经发布并记录 commit。本文中的“发布 checkpoint”指论文参考模型包，不表示仓库或论文已经公开发表。
+仓库当前保持 **Private**，论文正式发表后再转为 Public。`main` 是正式维护分支，承载最新补丁；`master` 与已发布的 `v1.0.0` tag 保留历史内容，不重写历史版本。当前补丁目标版本为 `v1.0.1`，该 tag 可用后请按 `v1.0.1` 引用并记录实际 commit。本文中的“发布 checkpoint”指论文参考模型包，不表示仓库或论文已经公开发表。
 
 DACI 不做多模型检测框融合。Faster R-CNN、PP-YOLOE+ 与 RT-DETR 分别作为独立见证者：每个模型独立产生村落特征计数、熵权法（EWM）权重、综合指数和排名，再由 L1、L2、L3 三层协议检查结论是否受权重方案或检测器架构影响。
 
@@ -136,6 +136,6 @@ runs/paper/
 
 ## 引用与版本
 
-软件引用信息以 [CITATION.cff](CITATION.cff) 为准，类型为 software，目标版本为 `1.0.0`。引用时同时记录实际使用的 tag 或 commit；论文正式发表后再补充最终论文引用及 DOI，目前不提供虚构的已发表文章条目。
+软件引用信息以 [CITATION.cff](CITATION.cff) 为准，类型为 software，当前补丁目标版本为 `1.0.1`。`v1.0.1` tag 可用后使用该版本引用，并同时记录实际使用的 commit；论文正式发表后再补充最终论文引用及 DOI，目前不提供虚构的已发表文章条目。
 
 本仓库的复现接口覆盖论文数值实验所需的代码、配置和元数据，并计划随论文发表开放。框架图与论文排版资产不是本教程的输入，也不影响检测、DACI 计算或数值核验。

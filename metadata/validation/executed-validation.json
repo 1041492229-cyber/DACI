@@ -1,5 +1,6 @@
 {
   "version": "paper-v837",
+  "software_version": "1.0.1",
   "validation_dates": [
     "2026-09-06",
     "2026-09-07",
@@ -23,7 +24,7 @@
   "source_fingerprints": {
     "policy": "SHA-256 of UTF-8 source with CRLF normalized to LF",
     "files": {
-      "daci/__init__.py": "4ce9a502d0393cfc76b8f78279132c48fc23f868f688923fef737a1cfc2d646c",
+      "daci/__init__.py": "33de9337f5c6ef408b76477b0f1078ca59909f20764248705fb0c3d17b4e17e9",
       "daci/assets.py": "f3f23f20ea98b073dfd6f7ca9d54c3226d4dcbec357b7f096af96a274d0c8bfc",
       "daci/common.py": "d83cbf7376b26eae74669549a9b5e12f64c615261325fb4f6e4c4a4d3db4a391",
       "daci/detection.py": "037cdc4a816f0c06b6e0312f2af42ae37cc71aeb0ce77513d815ed1d13d4da5a",
@@ -33,9 +34,9 @@
       "daci/verify.py": "9d285fdde688a6d18d55a438c74053ed19349e81ada2a440e663bc25eae2d981",
       "tests/test_config_merge.py": "2d1caaaa86aaab165f5c1ec536712a1efeab582fffeaca8f5a598f4e7d02d3bf",
       "tests/test_execution.py": "c191da6ee7854b8542488ae7d8de80de0a2728818c4279261c57eef6b6745dc6",
-      "tests/test_metrics.py": "deb30f2aa12b0e08f005cc0bbe98730b8540e9b0862618d5822f6653116b0e4e",
-      "tests/test_pipeline.py": "cb42760a1358c365c04d3c242cb7b86c688bf8873b3f3dc8e98cf6da1b220eef",
-      "tests/test_resume.py": "1e7bbb5d7f6142cc0033fa77d486406dc17c9d5968ea7f20455d0f5a683ef99a",
+      "tests/test_metrics.py": "746d0f2a0cde6c94b5dd3ba43988d2184a730f0a6096aede4139cfa583249bc1",
+      "tests/test_pipeline.py": "26209d48617b39d6b11babb2339126d0f803cacb2ac17e2aa238c25f83b69bc8",
+      "tests/test_resume.py": "76bddbcd1e32f4dbfa499137274736be7f3ddabf1b38a1585d4ec71d97f531a7",
       "tests/test_statistics.py": "a3284cdea33d276b9318f2c05962ec418f42eb34146eeea5df655b44966639a0",
       "tests/test_verification.py": "06174da4fd72ba7c9e6cd3a7d1850efc0eab78dd9a5726fd52cf46282fdfd501",
       "reproduce.py": "a044159ab3a4c447b380c01bc28580fe43c34c559eba7de66da7b6d24b625ade",
@@ -547,18 +548,26 @@
     "final_tests": {
       "status": "passed",
       "returncode": 0,
-      "started_utc": "2026-09-08T10:34:34.138984+00:00",
+      "started_utc": "2026-09-08T11:02:14.545390+00:00",
       "local_artifact": "artifacts/clean_cpu/final_tests",
-      "run_record_sha256": "6961e238ea10723a80ffbc9318e0f224d9c5299a7e6317a6dbea2355eb2a65f3",
-      "log_sha256": "a23cd5449314716ae51636e1ff09e8426548d584646451510b36d171df3b30b1"
+      "run_record_sha256": "217b0981a6db1d71072a31a13522336977f72e4e403714c70c5b5f1da6f549d0",
+      "log_sha256": "126484a757197fdd305e0d69a2d864b76214e9e886a3894e441134b993c32441"
     },
     "full_verification": {
       "status": "passed",
       "returncode": 0,
-      "started_utc": "2026-09-08T10:34:47.246281+00:00",
+      "started_utc": "2026-09-08T10:58:08.111135+00:00",
       "local_artifact": "artifacts/clean_cpu/full_verification",
-      "run_record_sha256": "990cbb21bd31acce077a107ec17f52570fb8b25b9df6bf7463fb333d74c71eb5",
+      "run_record_sha256": "46f487b6d6e231264fd3efbc5af9c6230547c62df627a48601ad990d0d1b69ed",
       "log_sha256": "2ad7233bc01bfeef6c8ea71f43a2f08753d295774c86baab97a3fcb186779048"
+    },
+    "windows_short_paths": {
+      "status": "passed",
+      "returncode": 0,
+      "started_utc": "2026-09-08T10:59:08.475154+00:00",
+      "local_artifact": "artifacts/clean_cpu/windows_short_paths",
+      "run_record_sha256": "98307b5dcc3128afbae455c6d2bb9d7f17e58dda94145b3b1b98800c420a47e5",
+      "log_sha256": "18403f349485c0b9bb90a7a55b3b86739f57afd879c83dc6eb4559b2a9c0a711"
     }
   },
   "statistical_certification": {

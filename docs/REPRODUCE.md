@@ -11,7 +11,7 @@
         -> 14 个空间集合推理 -> DACI L1/L2/L3 分析 -> 论文数值核验
 ```
 
-首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；正式分支为 `main`，历史 `master` 保留，目标 tag 为 `v1.0.0`。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
+首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 保留，当前目标 tag 为 `v1.0.1`，可用后按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
 
 ## 统一路径与公共选项
 

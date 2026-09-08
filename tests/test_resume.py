@@ -11,6 +11,8 @@ from daci.common import read_json, sha256, write_json
 
 
 def resume_fixture(root, model):
+    # The CLI canonicalizes paths, including Windows 8.3 aliases, before dispatch.
+    root = root.resolve()
     checkpoint = root / 'checkpoints' / model / 'model_final'
     checkpoint.parent.mkdir(parents=True)
     for name in ('model_final.pdparams', 'model_final.pdopt', 'model_final.pdema',

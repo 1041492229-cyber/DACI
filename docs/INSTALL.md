@@ -2,7 +2,7 @@
 
 本页从一台尚未配置项目环境的 Windows 电脑开始说明。仓库已经包含本研究需要的 PaddleDetection 实现和固定配置；**不要**再克隆最新版 PaddleDetection，也不需要执行 `python setup.py install` 才能使用统一复现 CLI。
 
-本文档的统一复现入口始终是 `python reproduce.py`。旧 `scripts/` 目录仅保留历史辅助代码，不是教程入口。仓库在论文正式发表前保持 Private；`main` 为正式分支，`master` 保留历史内容，目标 tag 为 `v1.0.0`。
+本文档的统一复现入口始终是 `python reproduce.py`。旧 `scripts/` 目录仅保留历史辅助代码，不是教程入口。仓库在论文正式发表前保持 Private；`main` 为维护最新补丁的正式分支，`master` 保留历史内容，当前目标 tag 为 `v1.0.1`，可用后按该版本引用并记录实际 commit。
 
 ## 证据范围与平台
 

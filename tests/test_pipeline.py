@@ -98,11 +98,11 @@ class ExperimentPlanTests(unittest.TestCase):
             published = root / 'faster_rcnn/best_model/model.pdparams'
             published.parent.mkdir(parents=True)
             published.write_bytes(b'published')
-            self.assertEqual(resolve_weights('frcn', root), published)
+            self.assertEqual(resolve_weights('frcn', root), published.resolve())
             trained = root / 'rtdetr/best_model.pdparams'
             trained.parent.mkdir(parents=True)
             trained.write_bytes(b'trained')
-            self.assertEqual(resolve_weights('rtdetr', root), trained)
+            self.assertEqual(resolve_weights('rtdetr', root), trained.resolve())
 
     def test_verification_does_not_accept_missing_results(self):
         from daci.verify import verify_results
