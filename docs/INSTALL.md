@@ -2,11 +2,11 @@
 
 本页从一台尚未配置项目环境的 Windows 电脑开始说明。仓库已经包含本研究需要的 PaddleDetection 实现和固定配置；**不要**再克隆最新版 PaddleDetection，也不需要执行 `python setup.py install` 才能使用统一复现 CLI。
 
-本文档的统一复现入口始终是 `python reproduce.py`。`scripts/` 目录仅保留三个兼容训练包装器，不是独立实验实现。仓库在论文正式发表前保持 Private；`main` 为维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.1`。
+本文档的统一复现入口始终是 `python reproduce.py`。`scripts/` 目录仅保留三个兼容训练包装器，不是独立实验实现。仓库在论文正式发表前保持 Private；`main` 为维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.2`。
 
 ## 证据范围与平台
 
-已在独立的 Windows CPU venv 中先安装 `requirements-cpu.txt`，再单独安装 `requirements.txt`，`pip check` 无依赖错误，49 项 unittest 全部通过。该环境已通过 Paddle/项目导入、运行时检查，以及 Faster R-CNN、PP-YOLOE+、RT-DETR 各两图 CPU 推理。这里只验证了 CPU 少量图像推理，没有将 CPU 全量检测或 CPU 训练列为已执行实验。
+已在独立的 Windows CPU venv 中先安装 `requirements-cpu.txt`，再单独安装 `requirements.txt`，`pip check` 无依赖错误，52 项 unittest 全部通过。该环境已通过 Paddle/项目导入、运行时检查，以及 Faster R-CNN、PP-YOLOE+、RT-DETR 各两图 CPU 推理。这里只验证了 CPU 少量图像推理，没有将 CPU 全量检测或 CPU 训练列为已执行实验。
 
 既有 Windows GPU 环境已完成三模型各 84 张验证图像、83 张测试图像和 1,097 张空间图像的完整检测。保存的预测在 CPU 上重新计算统计量并通过全部 708 项数值比较。三模型分别完成了 1 epoch 的 4 张训练/4 张验证短训练、再恢复增加 2 epochs，以及最佳权重重载后的两图推理；本轮没有重新执行 100/300/100 epochs 的完整训练。详细证据见 [VALIDATION.md](VALIDATION.md)。以下是 GPU 参考运行时：
 

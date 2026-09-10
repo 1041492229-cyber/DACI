@@ -2,7 +2,7 @@
 
 ## 研究目标
 
-本项目实现并复现 DACI（Detector-Agnostic Composite Index）论文的核心实验。论文发表前仓库保持 Private，发表后再开放；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.1`，请按该版本引用并记录实际 commit。DACI 将三种架构不同的检测器作为独立见证者，而不是将检测框做融合：
+本项目实现并复现 DACI（Detector-Agnostic Composite Index）论文的核心实验。论文发表前仓库保持 Private，发表后再开放；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.2`，请按该版本引用并记录实际 commit。DACI 将三种架构不同的检测器作为独立见证者，而不是将检测框做融合：
 
 1. Faster R-CNN、PP-YOLOE+ 和 RT-DETR 分别检测三类满族建筑特征；
 2. 对 13 个村落的检测计数进行 Min-Max 归一化与熵权法（EWM）加权；

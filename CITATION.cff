@@ -7,7 +7,7 @@ authors:
     given-names: Yifei
   - family-names: Zhao
     given-names: Xuefeng
-version: 1.0.1
+version: 1.0.2
 repository-code: "https://github.com/1041492229-cyber/DACI"
 license: Apache-2.0
 abstract: "Training, evaluation, inference and L1/L2/L3 verification for the Manchu architecture paper-v837 experiments."

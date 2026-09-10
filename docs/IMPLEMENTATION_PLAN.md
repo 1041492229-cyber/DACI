@@ -37,7 +37,7 @@ can change the exact scores and the best epoch.
 
 Checkpoint 2026-09-08: all three published checkpoints reproduce validation mAP
 91.11/91.30/91.31, all test class P/R/F1, threshold ablation and all 1,097 spatial
-images per model. All 708 numeric comparisons and 49 unit tests pass. Each model
+images per model. All 708 numeric comparisons and 52 unit tests pass. Each model
 completed an initial one-epoch/four-image smoke run, two more resumed epochs and
 best-weight reload inference. Clean CPU installation, dependency checks, three
 two-image detector runs and full statistical re-verification pass. Archive GBK

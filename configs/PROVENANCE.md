@@ -6,13 +6,15 @@ recovered from the working PaddleDetection experiment directory on 2026-09-06.
 The inherited upstream files retain their original PaddleDetection content.
 No unrelated model configurations are included.
 
-The sole recipe correction is `manchu_ppyoloe.yml: snapshot_epoch: 5 -> 1`.
+The recipe correction is `manchu_ppyoloe.yml: snapshot_epoch: 5 -> 1`; its
+header comments were subsequently aligned with the v837 dataset split and
+300-epoch protocol. The comment-only change does not alter parsed parameters.
 The reported best checkpoint is epoch 244; evaluating once per five epochs
 cannot select that epoch. Per-epoch validation and saving makes this selection
 possible. This corrects the released training recipe; it does not claim that a
 fresh stochastic run will select the same epoch or produce identical weights.
 
-Source-file SHA-256 hashes before that correction:
+Source-file SHA-256 hashes for the current checked-in files:
 
 | File | SHA-256 |
 | --- | --- |
@@ -23,7 +25,7 @@ Source-file SHA-256 hashes before that correction:
 | faster_rcnn/faster_rcnn_r50_fpn_1x_coco.yml | e1f5e2fa810f7285b47e440215eb6833655b8db16a8c66b492fa416de45539da |
 | faster_rcnn/faster_rcnn_r50_vd_fpn_1x_coco.yml | 56539c136047e5860c842275406f2f35b7731c9ce2cb6b6c0ff1dc4f9d567804 |
 | manchu_faster_rcnn.yml | 82db4662285f093f1f5296c785dc0417f04224316cdc09daf32156f1ef6484d7 |
-| manchu_ppyoloe.yml | 10e57192c1045fc8f4dcbad12a7440ab5909a211424e7867385fbfbe43bc726a |
+| manchu_ppyoloe.yml | eb25f1b4b29a5142a715bde82c0a973cb944142d1320dc01c47124e21ba9afbf |
 | manchu_rtdetr.yml | 97b9c49d3d9da5603be7eb6c9b43b90c88ae9595a82b5c791278d7ad8072b4b6 |
 | ppyoloe/_base_/optimizer_80e.yml | 01b3ad614b074bd149ff4a4f93ebe54880978166eeba8121286eaa73bc8cbf42 |
 | ppyoloe/_base_/ppyoloe_plus_crn.yml | 058a8f334d9528d4722f2e4c20bce3d047d4c1b264f9dec32e8eb7916b5a5838 |

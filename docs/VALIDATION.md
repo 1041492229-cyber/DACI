@@ -16,7 +16,7 @@
 | 新训练权重重载 | 每模型读取短训练生成的 best checkpoint，GPU 推理 2 张 | 三模型通过 |
 | 独立 CPU 环境 | 新建 Windows Python 3.10 venv，分步安装两个 requirements 文件 | 安装、Paddle 自检、`pip check` 通过 |
 | 独立 CPU 推理 | 发布 checkpoint，每模型 2 张 | 三模型通过 |
-| 软件回归测试 | `python -m unittest discover -s tests -v` | 49 项通过 |
+| 软件回归测试 | `python -m unittest discover -s tests -v` | 52 项通过 |
 
 完整 GPU 实验采用固定发布权重，而不是短训练生成的低性能权重。短训练中的低 mAP 不参与论文结果或 DACI 计算。CPU 两图推理用于检验独立环境加载与执行能力，不等于完成了 CPU 全量检测。
 
