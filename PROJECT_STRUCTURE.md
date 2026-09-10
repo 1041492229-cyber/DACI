@@ -15,7 +15,7 @@ DACI-repro/
 
   ppdet/                               # 本项目所需的 PaddleDetection 实现
   tools/                               # PaddleDetection 底层训练/评估入口
-  scripts/                             # 历史脚本；不作为统一复现教程的运行入口
+  scripts/                             # 三个兼容训练包装器；不作为统一复现教程的运行入口
 
   dataset/                             # prepare 后生成，未提交大文件
   models/                              # prepare 后生成，未提交大文件
@@ -148,6 +148,6 @@ runs/retrain/
 
 ## 历史内容的定位
 
-`scripts/` 保留了早期分析和可视化代码，便于追溯项目演进，但其硬编码路径、数据版本或输出命名不构成本教程的支持接口。论文 v837 实验应始终通过 `reproduce.py`、`metadata/` 与 `runs/` 目录完成。
+`scripts/` 仅保留三个兼容训练包装器；早期分析和可视化脚本已从正式发布分支移除。论文 v837 实验应始终通过 `reproduce.py`、`metadata/` 与 `runs/` 目录完成。
 
 项目没有把论文排版源文件或框架图资产作为统一复现输入上传。数值实验的输入、输出和核验边界请以 [REPRODUCIBILITY_CHECKLIST.md](REPRODUCIBILITY_CHECKLIST.md) 为准；当前稿件与可执行配方的已确认差异见 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)。

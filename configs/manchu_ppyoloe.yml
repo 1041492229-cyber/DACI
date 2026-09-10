@@ -1,6 +1,6 @@
 # Manchu Architecture Detection -- PP-YOLOE+ medium, Plan B (300 epochs + Mosaic)
-# Goal: close the mAP gap with FRCN (83.6%) and RT-DETR (87.1%) on a 371-image
-# training set by extending the schedule and enabling strong data augmentation.
+# Paper-v837 recipe: 670 training images, 84 validation images, 83 test images.
+# The 300-epoch schedule and strong augmentation reproduce the released PP-YOLOE+ run.
 
 _BASE_: [
   'ppyoloe/_base_/ppyoloe_plus_crn.yml',

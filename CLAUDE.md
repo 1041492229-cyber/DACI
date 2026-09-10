@@ -33,7 +33,7 @@ runs/paper                  # 默认发布 checkpoint 评估输出根
 runs/retrain/checkpoints    # 推荐的重新训练 checkpoint 根
 ```
 
-不要在新的文档或代码路径中依赖 `scripts/*/analysis_output`、`output/` 或临时工作目录。`scripts/` 是历史保留内容，而非论文 v837 的公共 API。
+不要在新的文档或代码路径中依赖 `scripts/*/analysis_output`、`output/` 或临时工作目录。`scripts/` 仅保留兼容训练包装器，而非论文 v837 的公共 API。
 
 ## 运行时
 

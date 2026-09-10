@@ -2,7 +2,7 @@
 
 本页从一台尚未配置项目环境的 Windows 电脑开始说明。仓库已经包含本研究需要的 PaddleDetection 实现和固定配置；**不要**再克隆最新版 PaddleDetection，也不需要执行 `python setup.py install` 才能使用统一复现 CLI。
 
-本文档的统一复现入口始终是 `python reproduce.py`。旧 `scripts/` 目录仅保留历史辅助代码，不是教程入口。仓库在论文正式发表前保持 Private；`main` 为维护最新补丁的正式分支，`master` 保留历史内容，当前目标 tag 为 `v1.0.1`，可用后按该版本引用并记录实际 commit。
+本文档的统一复现入口始终是 `python reproduce.py`。`scripts/` 目录仅保留三个兼容训练包装器，不是独立实验实现。仓库在论文正式发表前保持 Private；`main` 为维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.1`。
 
 ## 证据范围与平台
 
@@ -180,7 +180,7 @@ python reproduce.py prepare `
 
 ### 首次训练下载预训练权重
 
-三个 YAML 各自指定预训练 URL。首次训练需要联网，已下载的权重通常缓存在 `~/.cache/paddle/weights`（Windows 对应用户目录下的 `.cache\paddle\weights`）。这些预训练权重与百度网盘提供的论文最佳模型用途不同；断网训练前请先按 [REPRODUCE.md](REPRODUCE.md) 的 URL 准备缓存。
+三个 YAML 各自指定预训练 URL。首次训练需要联网；这些预训练权重与百度网盘提供的论文最佳模型用途不同。若需要断网训练，请将对应 `.pdparams` 文件保存到本地，并在训练命令中使用 `--pretrain-weights <本地文件>` 覆盖 URL（见 [REPRODUCE.md](REPRODUCE.md)）；仅把文件放入缓存目录不能保证 PaddleDetection 跳过 URL 元数据校验。
 
 ### `numba` / PPTracking 警告
 

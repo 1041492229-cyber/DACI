@@ -1,3 +1,6 @@
+import json
+import contextlib
+import io
 import tempfile
 import unittest
 import zipfile
@@ -90,6 +93,23 @@ class ExperimentPlanTests(unittest.TestCase):
         self.assertIn('snapshot_epoch=1', cmd)
         self.assertIn('EvalDataset.anno_path=val_list.txt', cmd)
         self.assertFalse(any('test_list' in x for x in cmd))
+
+    def test_training_accepts_local_initializer_override(self):
+        from daci.pipeline import native_command
+        initializer = Path('local cache') / 'ResNet50_vd_pretrained.pdparams'
+        cmd = native_command('train', 'frcn', Path('data').resolve(), Path('run').resolve(), 'cpu',
+                             pretrain_weights=initializer)
+        self.assertIn('pretrain_weights=' + json.dumps(initializer.resolve().as_posix()), cmd)
+
+    def test_local_initializer_requires_single_model(self):
+        from daci.pipeline import main
+        with tempfile.TemporaryDirectory() as tmp:
+            initializer = Path(tmp) / 'init.pdparams'
+            initializer.write_bytes(b'fixture')
+            output = io.StringIO()
+            with contextlib.redirect_stderr(output), self.assertRaises(SystemExit):
+                main(['train', '--model', 'all', '--pretrain-weights', str(initializer)])
+            self.assertIn('--pretrain-weights requires a single --model', output.getvalue())
 
     def test_model_resolver_uses_downloaded_or_retrained_layout(self):
         from daci.common import resolve_weights

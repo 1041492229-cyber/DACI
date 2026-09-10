@@ -225,6 +225,15 @@ class RunAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(InputValidationError, "unexpected image key"):
             self._run()
 
+    def test_rejects_missing_expected_bbox_image_key(self) -> None:
+        path = self.fixture.bbox_dir / "frcn__village_00.json"
+        value = json.loads(path.read_text(encoding="utf-8"))
+        value.pop("image_00.jpg")
+        _write_json(path, value)
+
+        with self.assertRaisesRegex(InputValidationError, "missing image key"):
+            self._run()
+
     def test_rejects_an_all_constant_feature_matrix(self) -> None:
         manifest = json.loads(self.fixture.manifest.read_text(encoding="utf-8"))
         for village in manifest["villages"]:

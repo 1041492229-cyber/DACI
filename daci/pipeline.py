@@ -14,7 +14,7 @@ from .common import ROOT, CONFIGS, MODEL_NAMES, manifest, provenance, read_json,
 
 
 def native_command(action, model, dataset, run_dir, device, seed=42, weights=None,
-                   split='val', smoke=False, epochs=None, resume=None):
+                   split='val', smoke=False, epochs=None, resume=None, pretrain_weights=None):
     dataset, run_dir = Path(dataset).resolve(), Path(run_dir).resolve()
     config = ROOT / 'configs' / CONFIGS[model]
     command = [sys.executable, str(ROOT / 'tools' / (action + '.py')), '-c', str(config)]
@@ -35,6 +35,8 @@ def native_command(action, model, dataset, run_dir, device, seed=42, weights=Non
     if action == 'train':
         overrides += ['snapshot_epoch=1', 'uniform_output_enabled=False',
                       'save_dir=' + quote(run_dir / 'checkpoints' / model)]
+        if pretrain_weights is not None:
+            overrides += ['pretrain_weights=' + quote(Path(pretrain_weights).resolve())]
         if epochs is not None:
             overrides += [f'epoch={epochs}']
         if smoke:
@@ -107,6 +109,8 @@ def run_models(args):
     models = list(MODEL_NAMES) if args.model == 'all' else [args.model]
     if args.weights and len(models) != 1:
         raise ValueError('--weights requires a single --model')
+    if getattr(args, 'pretrain_weights', None) and len(models) != 1:
+        raise ValueError('--pretrain-weights requires a single --model')
     if getattr(args, 'resume', None) and len(models) != 1:
         raise ValueError('--resume requires a single --model')
     if not args.dry_run:
@@ -118,8 +122,16 @@ def run_models(args):
         record = {'model': model, 'action': args.command, 'dataset': str(args.dataset),
                   'config_files': {str(p.relative_to(ROOT)): h for p, h in config_files(config).items()}}
         if args.command == 'train':
+            pretrain_weights = getattr(args, 'pretrain_weights', None)
+            if pretrain_weights:
+                pretrain_weights = Path(pretrain_weights).resolve()
+                if not pretrain_weights.is_file():
+                    raise FileNotFoundError('Pretraining checkpoint not found: ' + str(pretrain_weights))
+                record.update(pretrain_weights=str(pretrain_weights), pretrain_weights_sha256=sha256(pretrain_weights))
             checkpoint_dir = args.output / 'checkpoints' / model
             resume = getattr(args, 'resume', None)
+            if resume and pretrain_weights:
+                raise ValueError('--pretrain-weights cannot be combined with --resume')
             if resume:
                 resume = Path(resume).resolve()
                 if resume.suffix in ('.pdparams', '.pdopt'):
@@ -147,7 +159,8 @@ def run_models(args):
                 raise ValueError('--smoke cannot combine with --epochs or --resume')
             record.update(seed=args.seed, smoke=args.smoke, epochs=args.epochs or (1 if args.smoke else manifest()['models'][model]['epochs']))
             command = native_command('train', model, args.dataset, args.output, args.device,
-                                     seed=args.seed, smoke=args.smoke, epochs=args.epochs, resume=resume)
+                                     seed=args.seed, smoke=args.smoke, epochs=args.epochs, resume=resume,
+                                     pretrain_weights=pretrain_weights)
             stage = args.output / 'training' / model
             if resume:
                 from datetime import datetime, timezone
@@ -253,6 +266,8 @@ def main(argv=None):
             p.add_argument('--smoke', action='store_true')
             p.add_argument('--epochs', type=int)
             p.add_argument('--resume', type=Path)
+            p.add_argument('--pretrain-weights', type=Path,
+                           help='local pretraining checkpoint; avoids downloading the configured URL')
         if action == 'eval':
             p.add_argument('--split', choices=['val', 'test'], default='val')
         if action == 'infer':

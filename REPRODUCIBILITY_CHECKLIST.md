@@ -167,7 +167,7 @@ python reproduce.py train --model frcn --output runs\retrain --resume runs\retra
 - 三模型 GPU 全量验证分别覆盖 84 张验证图像、83 张测试图像、1,097 张空间图像；保存的预测经 CPU 重算后，全部 708 项数值比较通过。
 - 三模型分别通过 1 epoch、4 张训练/4 张验证的短训练，再恢复增加 2 epochs，并通过最佳权重重载后的两图推理；没有完成本轮 100/300/100 epochs 全量重训。
 - CPU 已通过运行时/导入检查与三个模型各两图推理；CPU 全量检测和 CPU 训练未列为已执行实验。
-- 论文正式发表前仓库保持 Private；`main` 为维护最新补丁的正式分支，保留历史 `master`，当前目标 tag 为 `v1.0.1`。该 tag 可用后按此版本引用，软件信息使用 [CITATION.cff](CITATION.cff)，并记录实际 commit。
+- 论文正式发表前仓库保持 Private；`main` 为维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.1`。请按此版本引用，软件信息使用 [CITATION.cff](CITATION.cff)，并记录实际 commit。
 
 详细运行记录和局限见 [docs/VALIDATION.md](docs/VALIDATION.md)。
 

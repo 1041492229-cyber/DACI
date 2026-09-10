@@ -380,6 +380,12 @@ def _load_bbox_counts(
             f"bbox artifact has unexpected image key(s) for {detector}/{location['folder']}: "
             + ", ".join(unexpected_image_keys)
         )
+    missing_image_keys = sorted(expected_image_keys - set(raw))
+    if missing_image_keys:
+        raise InputValidationError(
+            f"bbox artifact has missing image key(s) for {detector}/{location['folder']}: "
+            + ", ".join(missing_image_keys)
+        )
 
     counts = {feature: 0 for feature in FEATURES}
     presence = {feature: 0 for feature in FEATURES}

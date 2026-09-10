@@ -1,6 +1,6 @@
 # 论文实验复现教程
 
-本教程只覆盖 `main.pdf` 中的检测、测试、DACI 分析和数值核验实验。所有命令从仓库根目录运行，并通过 `python reproduce.py` 调用；旧版 `scripts/` 目录用于保留历史实现，不是本教程的运行入口。
+本教程只覆盖 `main.pdf` 中的检测、测试、DACI 分析和数值核验实验。所有命令从仓库根目录运行，并通过 `python reproduce.py` 调用；`scripts/` 仅保留兼容训练包装器，不是本教程的运行入口。
 
 > 可执行配置、统计实现和元数据是本教程的运行事实来源。已确认保留原始 S5/S6 权重及其结果，并据此更正稿件 Table 4 的误写文字；重新计算已验证与历史结果一致。其他待对齐项目见 [MANUSCRIPT_ALIGNMENT.md](MANUSCRIPT_ALIGNMENT.md)。本次只维护复现仓库，没有编辑论文源文件。
 
@@ -11,7 +11,7 @@
         -> 14 个空间集合推理 -> DACI L1/L2/L3 分析 -> 论文数值核验
 ```
 
-首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 保留，当前目标 tag 为 `v1.0.1`，可用后按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
+首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.1`，请按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
 
 ## 统一路径与公共选项
 
@@ -252,7 +252,7 @@ python reproduce.py train --model all --device gpu --seed 42 --output runs\retra
 
 上述是仓库的可执行配置摘要；当前稿件训练表的调度和 RT-DETR 预训练描述存在登记的文字对齐项，详见 [MANUSCRIPT_ALIGNMENT.md](MANUSCRIPT_ALIGNMENT.md)。
 
-首次训练会按 YAML 下载下列预训练文件，需要联网；通常缓存到 `~/.cache/paddle/weights`。RT-DETR 使用 ResNet-50-vd 的 SSLD v2 预训练，PP-YOLOE+ 使用 Objects365 预训练：
+首次训练会按 YAML 下载下列预训练文件，需要联网；通常缓存到 `~/.cache/paddle/weights`。RT-DETR 使用 ResNet-50-vd 的 SSLD v2 预训练，PP-YOLOE+ 使用 Objects365 预训练。若缓存目录不可用，可用 `--pretrain-weights PATH` 显式指定本地初始化文件；该路径会写入训练 `run.json` 并记录 SHA-256：
 
 | 模型 | YAML 指定的预训练文件 |
 | --- | --- |
@@ -261,6 +261,15 @@ python reproduce.py train --model all --device gpu --seed 42 --output runs\retra
 | RT-DETR | [ResNet50_vd_ssld_v2_pretrained.pdparams](https://paddledet.bj.bcebos.com/models/pretrained/ResNet50_vd_ssld_v2_pretrained.pdparams) |
 
 离线训练前，应在同一用户环境中提前下载并验证缓存。此次实际使用的初始化文件 SHA-256 见 [training-initialization-hashes.json](../metadata/validation/training-initialization-hashes.json)；可用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath <文件路径>` 对照检查。论文模型包是最终推理权重，不能代替恢复训练所需的优化器和 EMA 状态。RT-DETR 已使用便携算子回退实现，无需另行编译 C++/CUDA 扩展。
+
+例如，缓存文件已放在 `D:\paddle-cache` 时：
+
+```powershell
+python reproduce.py train --model frcn --device gpu --output runs\offline `
+  --pretrain-weights "D:\paddle-cache\ResNet50_vd_pretrained.pdparams"
+```
+
+`--pretrain-weights` 只接受已有的 `.pdparams` 文件，不能与 `--resume` 同时使用；恢复训练必须提供带 `.pdparams`、`.pdopt`（以及适用模型的 `.pdema`）的数值 checkpoint prefix。
 
 训练完成后，统一的 checkpoint 路径为 `<train-output>/checkpoints/<model>/best_model.pdparams`。若使用建议的 `--output runs/retrain`，路径为：
 
@@ -281,10 +290,10 @@ python reproduce.py train --model all --smoke --device gpu --output runs\smoke
 恢复训练只能指定一个模型。`--resume` 必须是当前 `--output` 对应的 `<train-output>/checkpoints/<model>/` 下的真实 checkpoint prefix，因此恢复 `runs/retrain` 内的模型时必须同时指定 `--output runs/retrain`：
 
 ```powershell
-python reproduce.py train --model frcn --output runs\retrain --resume runs\retrain\checkpoints\frcn\model_final --device gpu
+python reproduce.py train --model frcn --output runs\retrain --resume runs\retrain\checkpoints\frcn\19 --device gpu
 ```
 
-该示例适用于尚未完成默认 100 epochs 的 Faster R-CNN checkpoint。如果 `model_final` 已完成全部 100 epochs，需要明确指定大于 100 的新总数才会继续训练；这是额外训练实验。
+该示例使用数值 checkpoint prefix（PaddleDetection 保存的第 20 个 epoch 通常是 `19`，文件名不带 `epoch_` 前缀），适用于尚未完成默认 100 epochs 的 Faster R-CNN checkpoint。`model_final` 仅适用于已完成配置总 epoch 的运行；若要继续，需明确指定大于已完成 epoch 的新总数，这是额外训练实验。
 
 恢复前请保留整个 checkpoint 目录及原训练记录，不能只复制一个 `.pdparams` 文件：
 
