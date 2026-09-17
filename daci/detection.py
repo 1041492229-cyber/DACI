@@ -224,7 +224,11 @@ def run(args):
     _write_json(output / "predictions.meta.json", metadata)
     if ground_truth is not None:
         reports = threshold_ablation(predictions, ground_truth, args.model)
-        _write_json(output / "per_class_f1.json", reports["0.5"])
+        f1_report = {**reports["0.5"],
+                     "source_predictions_sha256": metadata["predictions_sha256"],
+                     "source_weights_sha256": metadata["weights_sha256"],
+                     "source_split_sha256": metadata.get("split_sha256")}
+        _write_json(output / "per_class_f1.json", f1_report)
         _write_json(output / "threshold_ablation.json", reports)
     print(f"Saved {len(images)} images to {output}")
     return output

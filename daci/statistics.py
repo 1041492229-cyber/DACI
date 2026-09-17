@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import sys
@@ -20,6 +21,8 @@ from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 from scipy.stats import kendalltau, rankdata, spearmanr
+
+from .common import ROOT
 
 
 FEATURES = ("Roof", "Chimney", "Window")
@@ -52,6 +55,19 @@ IMAGE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".bmp"})
 
 class InputValidationError(ValueError):
     """Raised when saved artifacts cannot support a reproducible analysis."""
+
+
+def _archive_relative(path: Path, fallback_dir: str) -> str:
+    """Return a stable archive label instead of a host-specific absolute path."""
+    try:
+        relative = path.resolve().relative_to(ROOT.resolve())
+        # Temporary test/work directories are inside the repository but are
+        # not stable archive locations; retain only canonical metadata paths.
+        if relative.parts and relative.parts[0] in {"metadata", "reference"}:
+            return relative.as_posix()
+    except ValueError:
+        pass
+    return f"{fallback_dir}/{path.name}"
 
 
 def _json_safe(value: Any) -> Any:
@@ -363,9 +379,19 @@ def _load_bbox_counts(
     detector: str,
     location: Mapping[str, Any],
     confidence_threshold: float,
+    *, require_provenance: bool = False,
 ) -> dict[str, Any]:
     path = bbox_dir / f"{detector}__{location['folder']}.json"
     raw = _read_json(path, f"bbox artifact for {detector}/{location['folder']}")
+    provenance_weights = None
+    if require_provenance:
+        sidecar = path.with_suffix('.meta.json')
+        meta = _read_json(sidecar, f"bbox provenance for {detector}/{location['folder']}")
+        if meta.get('model') != detector or meta.get('predictions_sha256') != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise InputValidationError(f"bbox prediction provenance failed for {detector}/{location['folder']}")
+        if not isinstance(meta.get('weights_sha256'), str) or len(meta['weights_sha256']) != 64:
+            raise InputValidationError(f"bbox checkpoint provenance missing for {detector}/{location['folder']}")
+        provenance_weights = meta['weights_sha256']
     if not isinstance(raw, Mapping):
         raise InputValidationError(f"bbox artifact must be an image-to-detections object: {path}")
     expected_image_keys = set(location["expected_image_keys"])
@@ -421,7 +447,8 @@ def _load_bbox_counts(
         "presence_rate_pct": {
             feature: 100.0 * presence[feature] / n_images for feature in FEATURES
         },
-        "source_path": str(path),
+        "source_path": f"bbox/{path.name}",
+        "source_weights_sha256": provenance_weights,
     }
 
 
@@ -462,7 +489,8 @@ def _find_f1_path(f1_dir: Path, detector: str) -> Path:
 
 
 def _load_own_f1(
-    f1_dir: Path, detector: str, model_name: str, thresholds: Mapping[str, float]
+    f1_dir: Path, detector: str, model_name: str, thresholds: Mapping[str, float],
+    *, require_provenance: bool = False
 ) -> tuple[dict[str, float], Path]:
     path = _find_f1_path(f1_dir, detector)
     raw = _read_json(path, f"own F1 artifact for {detector}")
@@ -493,6 +521,20 @@ def _load_own_f1(
                 f"own F1 must be a positive finite F1 in (0, 1] for {detector}/{feature}"
             )
         f1[feature] = value
+    if require_provenance:
+        meta_path = path.parent / "predictions.meta.json"
+        if not meta_path.is_file():
+            raise InputValidationError(f"missing predictions metadata for {detector}: {meta_path}")
+        meta = _read_json(meta_path, f"prediction metadata for {detector}")
+        predictions_path = path.parent / "predictions.json"
+        if not predictions_path.is_file() or meta.get("predictions_sha256") != hashlib.sha256(predictions_path.read_bytes()).hexdigest():
+            raise InputValidationError(f"prediction metadata hash failed for {detector}: {predictions_path}")
+        if raw.get("source_predictions_sha256") != meta.get("predictions_sha256"):
+            raise InputValidationError(f"F1 predictions provenance failed for {detector}: {path}")
+        if raw.get("source_weights_sha256") != meta.get("weights_sha256"):
+            raise InputValidationError(f"F1 checkpoint provenance failed for {detector}: {path}")
+        if raw.get("source_split_sha256") != meta.get("split_sha256"):
+            raise InputValidationError(f"F1 split provenance failed for {detector}: {path}")
     return f1, path
 
 
@@ -676,18 +718,26 @@ def _write_detector_outputs(output_dir: Path, analysis: Mapping[str, Any]) -> No
 
 
 def _analyse_detector(
-    bbox_dir: Path, f1_dir: Path, manifest: Mapping[str, Any], detector: str
+    bbox_dir: Path, f1_dir: Path, manifest: Mapping[str, Any], detector: str,
+    *, require_provenance: bool = False
 ) -> dict[str, Any]:
     thresholds = manifest["thresholds"]
     village_records: list[dict[str, Any]] = []
     for village in manifest["villages"]:
-        counts = _load_bbox_counts(bbox_dir, detector, village, thresholds["confidence"])
+        counts = _load_bbox_counts(bbox_dir, detector, village, thresholds["confidence"], require_provenance=require_provenance)
         record = {**village, **counts}
         village_records.append(record)
-    ruins = _load_bbox_counts(bbox_dir, detector, manifest["ruins"], thresholds["confidence"])
+    ruins = _load_bbox_counts(bbox_dir, detector, manifest["ruins"], thresholds["confidence"], require_provenance=require_provenance)
     f1, f1_path = _load_own_f1(
-        f1_dir, detector, manifest["models"][detector]["name"], thresholds
+        f1_dir, detector, manifest["models"][detector]["name"], thresholds,
+        require_provenance=require_provenance
     )
+    if require_provenance:
+        expected_weights = f1_path.parent.joinpath("predictions.meta.json")
+        f1_meta = _read_json(expected_weights, f"prediction metadata for {detector}")
+        weights = {record.get("source_weights_sha256") for record in [*village_records, ruins]}
+        if weights != {f1_meta.get("weights_sha256")}:
+            raise InputValidationError(f"bbox/F1 checkpoint provenance mismatch for {detector}")
     rates = {
         feature: np.asarray(
             [record["detections"][feature] / record["n_buildings"] for record in village_records],
@@ -703,7 +753,7 @@ def _analyse_detector(
         "detector": detector,
         "detector_name": manifest["models"][detector]["name"],
         "confidence_threshold": thresholds["confidence"],
-        "source_f1_path": str(f1_path),
+        "source_f1_path": f"f1/{detector}/per_class_f1.json",
         "villages": village_records,
         "ruins": ruins,
     }
@@ -1016,7 +1066,7 @@ def _compare_reference(reference_path: Path, result: Mapping[str, Any]) -> dict[
                 }
             )
     return {
-        "reference_path": str(reference_path),
+        "reference_path": _archive_relative(reference_path, "reference"),
         "default_tolerance": tolerance,
         "checked_numeric_values": checked,
         "passed": not mismatches,
@@ -1078,6 +1128,7 @@ def run_analysis(
     manifest_path: str | Path,
     output_dir: str | Path,
     reference_path: str | Path | None = None,
+    require_provenance: bool = False,
 ) -> dict[str, Any]:
     """Run the deterministic statistics stage and write auditable artifacts.
 
@@ -1095,7 +1146,8 @@ def run_analysis(
     manifest = _validate_manifest(manifest_file)
     _validate_bbox_directory(bbox_path, manifest)
     analyses = {
-        detector: _analyse_detector(bbox_path, f1_path, manifest, detector)
+        detector: _analyse_detector(bbox_path, f1_path, manifest, detector,
+                                    require_provenance=require_provenance)
         for detector in DETECTORS
     }
     comparison = _build_comparison(analyses, manifest)
@@ -1124,7 +1176,7 @@ def run_analysis(
         },
     }
     result: dict[str, Any] = {
-        "manifest_path": str(manifest_file),
+        "manifest_path": "metadata/paper_v837.json",
         "detectors": analyses,
         "comparison": comparison,
         "certification": certification,
@@ -1154,6 +1206,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--manifest", required=True, type=Path, help="Paper metadata manifest JSON")
     parser.add_argument("--output", required=True, type=Path, help="Directory for auditable CPU-analysis outputs")
     parser.add_argument("--reference", type=Path, help="Optional expected numeric-output JSON for tolerance comparison")
+    parser.add_argument("--require-provenance", action="store_true",
+                        help="Require F1 and bbox artifacts to be bound to predictions and checkpoint hashes")
     return parser
 
 
@@ -1166,6 +1220,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             manifest_path=args.manifest,
             output_dir=args.output,
             reference_path=args.reference,
+            require_provenance=args.require_provenance,
         )
     except InputValidationError as exc:
         print(f"statistics input error: {exc}", file=sys.stderr)

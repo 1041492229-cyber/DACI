@@ -17,6 +17,16 @@ class VerificationTests(unittest.TestCase):
             self.assertTrue(check_run_status(stage, 'a' * 64))
             self.assertFalse(check_run_status(stage, 'b' * 64))
 
+    def test_stage_identity_is_required_when_supplied(self):
+        from daci.verify import check_run_status
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            write_json(stage / 'run.json', {'status': 'passed', 'returncode': 0,
+                                            'weights_sha256': 'a' * 64,
+                                            'model': 'frcn', 'action': 'test', 'split': 'test'})
+            self.assertFalse(check_run_status(stage, 'a' * 64, model='frcn', action='test', split='test'))
+            self.assertTrue(check_run_status(stage, 'a' * 64, model='frcn', action='eval', split='val'))
+
     def test_native_log_must_agree_with_summary_metric(self):
         from daci.verify import native_log_matches
         log = 'mAP(0.50, 11point) = 30.00%\nTotal sample number: 84, average FPS: 3.2\n'

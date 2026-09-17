@@ -244,7 +244,7 @@ def partition_villages(stage, output, model):
 def main(argv=None):
     parser = argparse.ArgumentParser(description='DACI paper-v837: prepare, train, evaluate and certify reproducible experiments.')
     sub = parser.add_subparsers(dest='command', required=True)
-    for action in ('prepare', 'check', 'train', 'eval', 'test', 'ablation', 'infer', 'analyse', 'verify'):
+    for action in ('prepare', 'split', 'check', 'train', 'eval', 'test', 'ablation', 'infer', 'analyse', 'verify'):
         p = sub.add_parser(action)
         p.add_argument('--dataset', '--data', dest='dataset', type=Path, default=ROOT / 'dataset/manchu')
         p.add_argument('--models', type=Path, default=ROOT / 'models')
@@ -257,6 +257,8 @@ def main(argv=None):
         if action == 'prepare':
             p.add_argument('--dataset-zip', type=Path)
             p.add_argument('--models-zip', type=Path)
+        if action == 'split':
+            p.add_argument('--seed', type=int, default=42)
         if action == 'check':
             p.add_argument('--full-hashes', action='store_true')
             p.add_argument('--runtime', action='store_true')
@@ -293,6 +295,10 @@ def main(argv=None):
                 raise ValueError('prepare needs --dataset-zip and/or --models-zip')
             result = prepare(args.dataset_zip, args.models_zip, args.dataset, args.models)
             result['passed'] = all(value['passed'] for value in result.values() if value is not None)
+        elif args.command == 'split':
+            from .splits import generate_split
+            result = generate_split(args.dataset, args.output, seed=args.seed)
+            result['passed'] = True
         elif args.command == 'check':
             from .assets import check_dataset, check_models
             from .detection import config_files
@@ -316,7 +322,13 @@ def main(argv=None):
                     raise ValueError('\n'.join(errors))
                 reports = threshold_ablation(read_json(stage / 'predictions.json'), ground_truth, model)
                 write_json(stage / 'threshold_ablation.json', reports)
-                write_json(stage / 'per_class_f1.json', reports['0.5'])
+                metadata = read_json(stage / 'predictions.meta.json')
+                write_json(stage / 'per_class_f1.json', {
+                    **reports['0.5'],
+                    'source_predictions_sha256': metadata['predictions_sha256'],
+                    'source_weights_sha256': metadata['weights_sha256'],
+                    'source_split_sha256': metadata.get('split_sha256'),
+                })
             result = {'passed': True, 'action': 'ablation', 'source': 'saved test predictions'}
         elif args.command == 'analyse':
             if args.model != 'all':
@@ -325,7 +337,7 @@ def main(argv=None):
             result = run_analysis(bbox_dir=args.bbox_dir or args.output / 'bboxes',
                                   f1_dir=args.f1_dir or args.output / 'test',
                                   manifest_path=ROOT / 'metadata/paper_v837.json', output_dir=args.output / 'analysis',
-                                  reference_path=args.reference)
+                                  reference_path=args.reference, require_provenance=True)
             write_json(args.output / 'analysis/results.json', result)
             reference = result.get('reference_comparison', {'passed': True})
             result = {'passed': result['certification']['statistical_certification']['all_layers_pass'] and reference['passed'],

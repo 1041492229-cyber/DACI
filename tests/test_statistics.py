@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 from daci.statistics import InputValidationError, main, run_analysis
+from daci.common import sha256
 
 
 FEATURES = ("Roof", "Chimney", "Window")
@@ -111,6 +112,37 @@ class StatisticsFixture:
 
 
 class RunAnalysisTests(unittest.TestCase):
+    def _add_provenance(self) -> None:
+        """Attach a coherent lightweight provenance chain to the fixture."""
+        weights = "a" * 64
+        split = "b" * 64
+        for path in self.fixture.bbox_dir.glob("*.json"):
+            if path.name.endswith(".meta.json"):
+                continue
+            _write_json(path.with_suffix(".meta.json"), {
+                "model": path.name.split("__", 1)[0],
+                "predictions_sha256": sha256(path),
+                "weights_sha256": weights,
+            })
+        for detector in DETECTORS:
+            f1_path = self.fixture.f1_dir / detector / "per_class_f1.json"
+            predictions = self.fixture.f1_dir / detector / "predictions.json"
+            _write_json(predictions, {"images": _image_keys(4)})
+            _write_json(predictions.with_name("predictions.meta.json"), {
+                "model": detector, "mode": "test", "split": "test",
+                "n_images": 4, "limit": None,
+                "predictions_sha256": sha256(predictions),
+                "weights_sha256": weights,
+                "split_sha256": split,
+            })
+            value = json.loads(f1_path.read_text(encoding="utf-8"))
+            value.update({
+                "source_predictions_sha256": sha256(predictions),
+                "source_weights_sha256": weights,
+                "source_split_sha256": split,
+            })
+            _write_json(f1_path, value)
+
     def test_known_provenance_sidecars_are_not_extra_bbox_inputs(self):
         _write_json(self.fixture.bbox_dir / 'frcn__village_00.meta.json', {'model': 'frcn'})
         self.assertIn('comparison', self._run())
@@ -187,6 +219,47 @@ class RunAnalysisTests(unittest.TestCase):
 
         with self.assertRaisesRegex(InputValidationError, "missing bbox"):
             self._run()
+
+    def test_strict_provenance_rejects_missing_bbox_sidecar(self) -> None:
+        self._add_provenance()
+        (self.fixture.bbox_dir / "frcn__village_00.meta.json").unlink()
+        with self.assertRaisesRegex(InputValidationError, "bbox provenance"):
+            self._run(require_provenance=True)
+
+    def test_strict_provenance_rejects_modified_bbox(self) -> None:
+        self._add_provenance()
+        path = self.fixture.bbox_dir / "frcn__village_00.json"
+        value = json.loads(path.read_text(encoding="utf-8"))
+        value["image_00.jpg"].append([0, 0.8, 1, 2, 3, 4])
+        _write_json(path, value)
+        with self.assertRaisesRegex(InputValidationError, "bbox prediction provenance"):
+            self._run(require_provenance=True)
+
+    def test_strict_provenance_rejects_f1_checkpoint_mismatch(self) -> None:
+        self._add_provenance()
+        path = self.fixture.f1_dir / "frcn" / "per_class_f1.json"
+        value = json.loads(path.read_text(encoding="utf-8"))
+        value["source_weights_sha256"] = "c" * 64
+        _write_json(path, value)
+        with self.assertRaisesRegex(InputValidationError, "F1 checkpoint provenance"):
+            self._run(require_provenance=True)
+
+    def test_strict_provenance_rejects_prediction_metadata_hash_mismatch(self) -> None:
+        self._add_provenance()
+        path = self.fixture.f1_dir / "frcn" / "predictions.meta.json"
+        value = json.loads(path.read_text(encoding="utf-8"))
+        value["predictions_sha256"] = "c" * 64
+        _write_json(path, value)
+        with self.assertRaisesRegex(InputValidationError, "prediction metadata hash"):
+            self._run(require_provenance=True)
+
+    def test_strict_provenance_accepts_coherent_fixture_and_uses_relative_sources(self) -> None:
+        self._add_provenance()
+        result = self._run(require_provenance=True)
+        self.assertIn("statistical_certification", result["certification"])
+        encoded = json.dumps(result)
+        self.assertNotIn(str(self.fixture.root), encoded)
+        self.assertIn("bbox/frcn__village_00.json", encoded)
 
     def test_rejects_zero_own_f1(self) -> None:
         path = self.fixture.f1_dir / "frcn" / "per_class_f1.json"
@@ -271,6 +344,7 @@ class RunAnalysisTests(unittest.TestCase):
 
         self.assertTrue(result["reference_comparison"]["passed"])
         self.assertEqual(result["reference_comparison"]["mismatches"], [])
+        self.assertEqual(result["reference_comparison"]["reference_path"], "reference/reference.json")
         self.assertTrue((self.fixture.output / "reference_comparison.json").is_file())
 
     def test_main_returns_nonzero_for_failed_certification_or_reference(self) -> None:

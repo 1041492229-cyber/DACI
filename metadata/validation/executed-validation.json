@@ -1,6 +1,6 @@
 {
   "version": "paper-v837",
-  "software_version": "1.0.2",
+  "software_version": "1.0.3",
   "validation_dates": [
     "2026-09-06",
     "2026-09-07",
@@ -27,22 +27,24 @@
       "daci/__init__.py": "33de9337f5c6ef408b76477b0f1078ca59909f20764248705fb0c3d17b4e17e9",
       "daci/assets.py": "f3f23f20ea98b073dfd6f7ca9d54c3226d4dcbec357b7f096af96a274d0c8bfc",
       "daci/common.py": "d83cbf7376b26eae74669549a9b5e12f64c615261325fb4f6e4c4a4d3db4a391",
-      "daci/detection.py": "037cdc4a816f0c06b6e0312f2af42ae37cc71aeb0ce77513d815ed1d13d4da5a",
+      "daci/detection.py": "bf4df3796bdc1ff7f30358a07e21ddbf7fbd2e3e0182f58e0e8ad25c677fb338",
       "daci/metrics.py": "43713be47d141a3f3d407601cdf91d98c0b0c400330f4b38990fee6a9f6f0871",
-      "daci/pipeline.py": "e74d96186ef3df031b0ce76e5dad44947fd0bf10d58d51c2cdb1c39663eab77c",
-      "daci/statistics.py": "e3c1d07a79ff1d1f421b49ff79dc7f43d54bff953dc86b6b15bd24e0cc94af3d",
-      "daci/verify.py": "9d285fdde688a6d18d55a438c74053ed19349e81ada2a440e663bc25eae2d981",
+      "daci/pipeline.py": "a26d1da84ea22560c05d52f10644e6d51e017521280b8b26bc3c08e087fe2466",
+      "daci/splits.py": "97ee899754894370c32d6549f56ac6fc4d90e26970ac363276675bf1377c81df",
+      "daci/statistics.py": "2a6250a34d13e0c8d8e3286b25844278c484141dd9366be2be1ca893c9553db1",
+      "daci/verify.py": "684aa18cfa78e838d655a3270f8d8e8ade820bac39ae9a8b18fc7084fb79e94f",
+      "ppdet/core/workspace.py": "59ea478ce5167c45e9bbc6b600592ed5da25ab4597c262f089f91bbdb2403ee2",
+      "ppdet/modeling/transformers/deformable_transformer.py": "dcee7a2839e496a88045eb59616eb430fb29ce7e8d9a413fee7daa17bf96b180",
+      "reproduce.py": "a044159ab3a4c447b380c01bc28580fe43c34c559eba7de66da7b6d24b625ade",
       "tests/test_config_merge.py": "2d1caaaa86aaab165f5c1ec536712a1efeab582fffeaca8f5a598f4e7d02d3bf",
       "tests/test_execution.py": "c191da6ee7854b8542488ae7d8de80de0a2728818c4279261c57eef6b6745dc6",
       "tests/test_metrics.py": "746d0f2a0cde6c94b5dd3ba43988d2184a730f0a6096aede4139cfa583249bc1",
-      "tests/test_pipeline.py": "26209d48617b39d6b11babb2339126d0f803cacb2ac17e2aa238c25f83b69bc8",
+      "tests/test_pipeline.py": "8a89fc00b460ae522690e7e0e7ef0e65c7b27763565dcca9540b7c2434a66160",
       "tests/test_resume.py": "76bddbcd1e32f4dbfa499137274736be7f3ddabf1b38a1585d4ec71d97f531a7",
-      "tests/test_statistics.py": "a3284cdea33d276b9318f2c05962ec418f42eb34146eeea5df655b44966639a0",
-      "tests/test_verification.py": "06174da4fd72ba7c9e6cd3a7d1850efc0eab78dd9a5726fd52cf46282fdfd501",
-      "reproduce.py": "a044159ab3a4c447b380c01bc28580fe43c34c559eba7de66da7b6d24b625ade",
-      "tools/train.py": "b454d82da13e39b98aa74cdddb85a567e562101fe78ccb5fbe66cb072c2f4f65",
-      "ppdet/core/workspace.py": "59ea478ce5167c45e9bbc6b600592ed5da25ab4597c262f089f91bbdb2403ee2",
-      "ppdet/modeling/transformers/deformable_transformer.py": "dcee7a2839e496a88045eb59616eb430fb29ce7e8d9a413fee7daa17bf96b180"
+      "tests/test_splits.py": "fa1a16d5868f3659cccf68d00c95c2f738f70f25540ffa8ed1ba0cd6e1c2a7df",
+      "tests/test_statistics.py": "fdd5a001f12117be433ad753953417181d1cbf275cfefc3bc44643d722e2902e",
+      "tests/test_verification.py": "88eb194a7cc3ee0084d33947ae635db340a1e111c592476b5fa2b2243dd96ee4",
+      "tools/train.py": "b454d82da13e39b98aa74cdddb85a567e562101fe78ccb5fbe66cb072c2f4f65"
     }
   },
   "asset_checks": {
@@ -1004,5 +1006,4 @@
   },
   "numeric_checks": 708,
   "numeric_mismatches": 0,
-  "unit_tests_passed": 49
-}
+  "unit_tests_passed": 59}

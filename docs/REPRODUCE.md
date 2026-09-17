@@ -11,7 +11,7 @@
         -> 14 个空间集合推理 -> DACI L1/L2/L3 分析 -> 论文数值核验
 ```
 
-首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.2`，请按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
+首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.3`，请按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
 
 ## 统一路径与公共选项
 
@@ -74,6 +74,16 @@ python reproduce.py check --full-hashes --runtime --device cpu
 ```
 
 `check` 只核验数据、模型、配置和运行时；它不会替代最终的结果核验。`verify` 只能在第 3--5 节的评估、测试、推理和分析产物全部生成后运行。
+
+### 固定划分的重新生成
+
+如需从完整 Pascal-VOC 数据包重新生成分层划分，可执行：
+
+```powershell
+python reproduce.py split --dataset dataset\manchu --output runs\generated_split --seed 42
+```
+
+该命令按每张图像 XML 中的主导类别进行固定 seed=42 的 8:1:1 分层划分，生成三个 `*_list.txt` 和 `split_report.json`。对完整的 837 张图像/标注包，它与 `metadata/splits/` 中的论文固定名单逐条一致；脚本不会覆盖发布名单。报告还会列出未配对的图像或 XML（这些文件不会进入划分）。
 
 空间分析还需要数据包中的 13 个村落目录和 1 个遗址目录。详见 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md)。
 
@@ -203,7 +213,9 @@ python reproduce.py infer `
 python reproduce.py analyse --model all
 ```
 
-`analyse` 是 CPU 统计步骤，不加载 Paddle 模型，也不需要 GPU。它不使用跨模型替代值：它要求每个检测器都有完整的 14 个 bbox JSON，以及该检测器自身的测试集 F1 结果。若默认位置外已有归档输入，可明确传入：
+`analyse` 是 CPU 统计步骤，不加载 Paddle 模型，也不需要 GPU。它不使用跨模型替代值：它要求每个检测器都有完整的 14 个 bbox JSON，以及该检测器自身的测试集 F1 结果。默认 CLI 会要求 F1、bbox JSON 与预测元数据中的预测哈希、checkpoint 哈希和 split 哈希一致。若默认位置外已有归档输入，可明确传入：
+
+严格模式的含义是：每个 bbox JSON 必须伴随同名 `.meta.json`，其中记录生成模型、预测文件哈希和 checkpoint 哈希；每个 `per_class_f1.json` 必须绑定 `predictions.meta.json` 中的预测、权重和 split 哈希。缺少或不一致时分析会立即失败。旧的、没有这些元数据的归档不能直接宣称可审计复现，建议重新执行 `test` 和 `infer`；不得凭空补写哈希。
 
 ```powershell
 python reproduce.py analyse `

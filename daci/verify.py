@@ -36,11 +36,14 @@ def check_prediction_integrity(path, meta_path, model, n_images):
     return errors
 
 
-def check_run_status(stage, weight_hash):
+def check_run_status(stage, weight_hash, *, model=None, action=None, split=None):
     try:
         run = read_json(Path(stage) / 'run.json')
         if run.get('status') != 'passed' or run.get('returncode') != 0 or run.get('weights_sha256') != weight_hash:
             return [f'{stage}: run failed/incomplete or used a different checkpoint']
+        for key, value in {'model': model, 'action': action, 'split': split}.items():
+            if value is not None and run.get(key) != value:
+                return [f'{stage}: run provenance mismatch for {key}']
     except (OSError, ValueError) as error:
         return [f'{stage}: missing/invalid run record: {error}']
     return []
@@ -125,7 +128,7 @@ def verify_results(output, mode='published', dataset=None):
             if required(stage / 'metrics.json'):
                 evaluation = read_json(stage / 'metrics.json')
                 identity(evaluation, model)
-                errors.extend(check_run_status(stage, evaluation.get('weights_sha256')))
+                errors.extend(check_run_status(stage, evaluation.get('weights_sha256'), model=model, action='eval', split='val'))
                 compare(model + '/val/n_images', evaluation.get('n_images'), 84, 0, reference=False)
                 compare(model + '/val/mAP_percent', evaluation.get('map_percent'), paper['models'][model]['val_map'], .0051)
                 if evaluation.get('split') != 'val' or evaluation.get('split_sha256') != dataset_files['val_list.txt']['sha256']:
@@ -141,7 +144,7 @@ def verify_results(output, mode='published', dataset=None):
                 errors += check_prediction_integrity(paths[0], paths[1], model, 83)
                 meta = read_json(paths[1])
                 identity(meta, model)
-                errors.extend(check_run_status(stage, meta.get('weights_sha256')))
+                errors.extend(check_run_status(stage, meta.get('weights_sha256'), model=model, action='test', split='test'))
                 expected_annotations = {line.split()[1] for line in (ROOT / 'metadata/splits/test_list.txt').read_text(encoding='utf-8-sig').splitlines() if line.strip()}
                 if len(meta.get('annotations', [])) != 83 or {item['path'] for item in meta.get('annotations', [])} != expected_annotations:
                     errors.append(model + ': incomplete test annotation provenance')
@@ -166,7 +169,7 @@ def verify_results(output, mode='published', dataset=None):
                     errors += check_prediction_integrity(path, meta_path, model, village['n_images'])
                     meta = read_json(meta_path)
                     identity(meta, model, village['folder'] + '/')
-                    errors.extend(check_run_status(output / 'inference' / model, meta.get('weights_sha256')))
+                    errors.extend(check_run_status(output / 'inference' / model, meta.get('weights_sha256'), model=model, action='infer'))
                     expected_keys = {key.split('/', 1)[1] for key in dataset_files if key.startswith(village['folder'] + '/') and Path(key).suffix.lower() in ('.jpg', '.jpeg', '.png', '.bmp')}
                     if set(read_json(path)) != expected_keys:
                         errors.append(f'{model}/{village["folder"]}: wrong image identities')
@@ -192,7 +195,8 @@ def verify_results(output, mode='published', dataset=None):
                 # Recompute from this run, never fill absent measurements from references.
                 with tempfile.TemporaryDirectory(prefix='verify-', dir=output) as tmp:
                     recomputed = run_analysis(bbox_dir=output / 'bboxes', f1_dir=output / 'test',
-                                              manifest_path=ROOT / 'metadata/paper_v837.json', output_dir=tmp)
+                                              manifest_path=ROOT / 'metadata/paper_v837.json', output_dir=tmp,
+                                              require_provenance=True)
                 for key in ('detectors', 'comparison', 'certification'):
                     if recomputed[key] != result[key]:
                         errors.append('Stored analysis differs from current inputs: ' + key)
