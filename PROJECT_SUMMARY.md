@@ -2,7 +2,7 @@
 
 ## 研究目标
 
-本项目实现并复现 DACI（Detector-Agnostic Composite Index）论文的核心实验。论文发表前仓库保持 Private，发表后再开放；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.2`，请按该版本引用并记录实际 commit。DACI 将三种架构不同的检测器作为独立见证者，而不是将检测框做融合：
+本项目实现并复现 DACI（Detector-Agnostic Composite Index）论文的核心实验。论文发表前仓库保持 Private，发表后再开放；`main` 是维护最新补丁的正式分支，历史 `master` 分支已删除，当前修订 tag 为 `v1.0.4`，请按该版本引用并记录实际 commit。DACI 将三种架构不同的检测器作为独立见证者，而不是将检测框做融合：
 
 1. Faster R-CNN、PP-YOLOE+ 和 RT-DETR 分别检测三类满族建筑特征；
 2. 对 13 个村落的检测计数进行 Min-Max 归一化与熵权法（EWM）加权；
@@ -64,5 +64,5 @@ python reproduce.py verify --mode published
 - 使用仓库中已固定的 PaddleDetection 配置，不依赖上游最新克隆。
 - 新训练运行应记录环境、随机种子、配置和输出目录；它用于方法再现，不应被描述为对已发布结果的逐位复制。
 - 论文框架图和排版源不属于本仓库的数值复现输入；教程不会把它们列为已上传资产。
-- 已确认保留原始 L1 S5/S6 计算并据此更正稿件 Table 4 误写；其他文字对齐项记录在 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)，本次未编辑稿件。
+- 已确认保留原始 L1 S5/S6 计算并据此更正稿件 Table 4 误写；论文源文件已同步修订，其他文字对齐项记录在 [docs/MANUSCRIPT_ALIGNMENT.md](docs/MANUSCRIPT_ALIGNMENT.md)。
 - 完整 GPU 检测与 CPU 统计重算已通过 708 项数值核验，三模型短训练及恢复检查通过；完整 100/300/100 epochs 重训未在本轮执行，详见 [docs/VALIDATION.md](docs/VALIDATION.md)。

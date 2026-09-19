@@ -4,6 +4,8 @@ import io
 import tempfile
 import unittest
 import zipfile
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -84,6 +86,27 @@ class AssetPreparationTests(unittest.TestCase):
 
 
 class ExperimentPlanTests(unittest.TestCase):
+    def test_test_run_record_binds_fixed_test_split(self):
+        import daci.pipeline as pipeline
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset = root / 'dataset'
+            dataset.mkdir()
+            (dataset / 'test_list.txt').write_text('test.jpg test.xml\n', encoding='utf-8')
+            weights = root / 'weights.pdparams'
+            weights.write_bytes(b'weights')
+            captured = []
+            args = SimpleNamespace(command='test', model='frcn', weights=None,
+                                   models=root, pretrain_weights=None, resume=None,
+                                   dry_run=True, dataset=dataset, output=root / 'run',
+                                   device='cpu', split='val', infer_dir=None,
+                                   seed=42, smoke=False, epochs=None)
+            with patch.object(pipeline, 'resolve_weights', return_value=weights), \
+                 patch.object(pipeline, 'run_logged', side_effect=lambda command, stage, record, dry_run, validate=None: captured.append(record)):
+                pipeline.run_models(args)
+            self.assertEqual(captured[0]['split'], 'test')
+            self.assertEqual(captured[0]['split_sha256'], pipeline.sha256(dataset / 'test_list.txt'))
+
     def test_training_always_evaluates_and_keeps_split_fixed(self):
         from daci.pipeline import native_command
         cmd = native_command('train', 'ppyoloe', Path('data').resolve(), Path('run').resolve(), 'gpu', seed=42)

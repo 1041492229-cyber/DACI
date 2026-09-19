@@ -2,7 +2,7 @@
 
 本教程只覆盖 `main.pdf` 中的检测、测试、DACI 分析和数值核验实验。所有命令从仓库根目录运行，并通过 `python reproduce.py` 调用；`scripts/` 仅保留兼容训练包装器，不是本教程的运行入口。
 
-> 可执行配置、统计实现和元数据是本教程的运行事实来源。已确认保留原始 S5/S6 权重及其结果，并据此更正稿件 Table 4 的误写文字；重新计算已验证与历史结果一致。其他待对齐项目见 [MANUSCRIPT_ALIGNMENT.md](MANUSCRIPT_ALIGNMENT.md)。本次只维护复现仓库，没有编辑论文源文件。
+> 可执行配置、统计实现和元数据是本教程的运行事实来源。已确认保留原始 S5/S6 权重及其结果，并据此更正稿件 Table 4 的误写文字；论文源文件已同步修订并重新编译，PDF 不上传仓库。其他对齐记录见 [MANUSCRIPT_ALIGNMENT.md](MANUSCRIPT_ALIGNMENT.md)。
 
 ## 复现目标与顺序
 
@@ -11,7 +11,7 @@
         -> 14 个空间集合推理 -> DACI L1/L2/L3 分析 -> 论文数值核验
 ```
 
-首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.3`，请按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
+首次运行前请完成 [INSTALL.md](INSTALL.md) 和 [DATA_DOWNLOAD.md](../DATA_DOWNLOAD.md) 的步骤。仓库在论文发表前保持 Private；`main` 是维护最新补丁的正式分支，历史 `master` 分支已删除，当前修订 tag 为 `v1.0.4`，请按该版本引用并记录实际 commit。已完成的运行范围与证据见 [VALIDATION.md](VALIDATION.md)。
 
 ## 统一路径与公共选项
 
@@ -259,7 +259,7 @@ python reproduce.py train --model all --device gpu --seed 42 --output runs\retra
 | Detector | Backbone / recipe | Epochs | Batch size | Learning-rate schedule |
 | --- | --- | ---: | ---: | --- |
 | Faster R-CNN | ResNet-50-vd + FPN | 100 | 2 | Piecewise, base LR 0.005, milestones 30/40, gamma 0.1, warmup 50 steps |
-| PP-YOLOE+ (m) | CSPRepResNet, Mosaic before final fine-tuning | 300 | 2 | Cosine, base LR 0.001 |
+| PP-YOLOE+ (m) | CSPResNet, Mosaic before final fine-tuning | 300 | 2 | Cosine, base LR 0.001 |
 | RT-DETR | ResNet-50-vd | 100 | 2 | Piecewise, base LR 0.0001, milestone 100, gamma 1.0, warmup 2000 steps |
 
 上述是仓库的可执行配置摘要；当前稿件训练表的调度和 RT-DETR 预训练描述存在登记的文字对齐项，详见 [MANUSCRIPT_ALIGNMENT.md](MANUSCRIPT_ALIGNMENT.md)。

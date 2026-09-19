@@ -49,6 +49,23 @@ def check_run_status(stage, weight_hash, *, model=None, action=None, split=None)
     return []
 
 
+def check_test_metric_provenance(actual, recomputed, metadata):
+    """Separate metric equality from the hashes that bind a metric report."""
+    errors = []
+    metric_keys = ('detector', 'conf_thresh', 'iou_thresh', 'per_class')
+    if {key: actual.get(key) for key in metric_keys} != {key: recomputed.get(key) for key in metric_keys}:
+        errors.append('stored test metric values differ from recomputed predictions')
+    expected_sources = {
+        'source_predictions_sha256': metadata.get('predictions_sha256'),
+        'source_weights_sha256': metadata.get('weights_sha256'),
+        'source_split_sha256': metadata.get('split_sha256'),
+    }
+    for key, expected in expected_sources.items():
+        if not isinstance(expected, str) or len(expected) != 64 or actual.get(key) != expected:
+            errors.append(f'{key} does not match predictions metadata')
+    return errors
+
+
 def native_log_matches(log, map_percent, n_images):
     maps = re.findall(r'mAP\(0\.50, 11point\) = ([\d.]+)%', log)
     counts = re.findall(r'Total sample number: (\d+)', log)
@@ -155,8 +172,9 @@ def verify_results(output, mode='published', dataset=None):
                 if ground_truth is not None:
                     from .metrics import threshold_ablation
                     recomputed = threshold_ablation(read_json(paths[0]), ground_truth, model)
-                    if actual != recomputed['0.5'] or ablation != recomputed:
-                        errors.append(model + ': stored test metrics differ from recomputed predictions')
+                    errors.extend(model + ': ' + error for error in check_test_metric_provenance(actual, recomputed['0.5'], meta))
+                    if ablation != recomputed:
+                        errors.append(model + ': stored threshold ablation differs from recomputed predictions')
                 for feature, values in reference['per_class'].items():
                     for key, value in values.items():
                         compare(f'{model}/test/{feature}/{key}', actual['per_class'][feature][key], value)

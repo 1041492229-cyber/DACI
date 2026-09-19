@@ -2,7 +2,7 @@
 
 本页记录当前 `main.pdf`/`main.tex` 与仓库可执行配方之间已确认的对齐事项，并作为后续稿件修订清单。论文源文件在本地同步维护，论文 PDF 不上传仓库。
 
-本说明适用于当前仓库源码状态：论文正式发表前仓库保持 Private，发表后再转为 Public；`main` 是维护最新补丁的正式分支，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.3`。数值复现实验以 `configs/`、`daci/` 和 `metadata/` 为可执行事实来源，实际运行证据见 [VALIDATION.md](VALIDATION.md)。
+本说明适用于当前仓库源码状态：论文正式发表前仓库保持 Private，发表后再转为 Public；`main` 是维护最新补丁的正式分支，历史 `master` 分支已删除，当前修订 tag 为 `v1.0.4`。数值复现实验以 `configs/`、`daci/` 和 `metadata/` 为可执行事实来源，实际运行证据见 [VALIDATION.md](VALIDATION.md)。
 
 ## 处理原则
 
@@ -14,9 +14,9 @@
 
 ### 1. L1 的 S5/S6 权重
 
-特征顺序为 Roof / Chimney / Window。当前稿件的 Table 4 写为：
+特征顺序为 Roof / Chimney / Window。此前稿件误写的 Table 4 参数与当前已修订稿件、仓库实现对比如下：
 
-| 方案 | 当前稿件 | 仓库实际计算 |
+| 方案 | 历史误写 | 当前稿件与仓库实际计算 |
 | --- | --- | --- |
 | S5 Chimney-boosted / dominant | 0.20 / 0.60 / 0.20 | 0.15 / 0.60 / 0.25 |
 | S6 Chimney-reduced | 0.325 / 0.35 / 0.325 | 0.25 / 0.35 / 0.40 |
@@ -35,7 +35,7 @@ Table 9 已按 `metadata/reference/*/ewm_weights.csv` 的原始值重新取三�
 
 ### 4. 训练表与 YAML 的学习率/预训练描述
 
-当前稿件的训练表将 Faster R-CNN 和 RT-DETR 描述为 Cosine 学习率，并将 RT-DETR 预训练写为 Objects365。提交的 YAML 则是：
+此前稿件的训练表曾将 Faster R-CNN 和 RT-DETR 描述为 Cosine 学习率，并将 RT-DETR 预训练写为 Objects365；该文字已按提交的 YAML 修订。当前可执行配置为：
 
 | 模型 | 仓库实际学习率配置 | 仓库实际预训练配置 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Table 9 已按 `metadata/reference/*/ewm_weights.csv` 的原始值重新取三�
 
 对应文件分别是 `configs/manchu_faster_rcnn.yml`、`configs/manchu_ppyoloe.yml`、`configs/manchu_rtdetr.yml` 及其 `_BASE_` 依赖。重训练教程以 YAML 为准；它不会把当前稿件中的不同文字写成已由 CLI 执行的配置。
 
-PP-YOLOE+ 的实际骨干网络为 **CSPResNet**，应据此核对稿件中 CSPDarknet53 的表述。RT-DETR 的 gamma 为 1.0，应如实描述其配置，不能仅依据 `PiecewiseDecay` 名称推断该节点会降低学习率；其预训练也不能写为 Objects365。
+PP-YOLOE+ 的实际骨干网络和当前 Table 5 均为 **CSPResNet**。RT-DETR 的 gamma 为 1.0，当前稿件已如实描述其配置，不能仅依据 `PiecewiseDecay` 名称推断该节点会降低学习率；其预训练也已统一为 `ResNet50_vd_ssld_v2_pretrained`。
 
 ### 5. PaddlePaddle 与 PaddleDetection 的版本表述
 
@@ -61,7 +61,7 @@ PP-YOLOE+ 的实际骨干网络为 **CSPResNet**，应据此核对稿件中 CSPD
 
 ### 7. Table 13 的烟囱“密度”定义
 
-当前稿件将 Table 13 标为“至少出现一个烟囱的图像比例”。仓库历史计算用于 `10.34x`、`9.14x`、`5.90x` 的是：
+此前稿件曾将 Table 13 标为“至少出现一个烟囱的图像比例”；当前稿件已修订为每张图像的烟囱检测数。仓库历史计算用于 `10.34x`、`9.14x`、`5.90x` 的是：
 
 ```text
 detected chimney boxes / number of images
@@ -69,7 +69,7 @@ detected chimney boxes / number of images
 
 即 `detections_per_image` 的比值。`daci/statistics.py` 同时单独输出 `presence_rate_pct`（含至少一个烟囱的图像比例），但不会用它替换历史比值。因此两种度量不能互换，且当前教程将上述三个数值明确称为“历史检测数/图像比值”。
 
-重新生成的统计已确认保留当前数值时，Table 13 表头、定义和正文应写为“每张图像的烟囱检测数”，以及该量的遗址/相邻现代村比值。“至少出现一个烟囱的图像比例”对应另一个输出，不能作为这些现有数值的定义。
+重新生成的统计已确认当前 Table 13 的表头、定义和正文均使用“每张图像的烟囱检测数”，以及该量的遗址/相邻现代村比值。“至少出现一个烟囱的图像比例”仍作为另一个输出单独保存，不能作为这些现有数值的定义。
 
 ### 8. 全部 18 组 Top-3 集合一致性
 
@@ -81,12 +81,12 @@ Table 5 的 `91.11% / 91.30% / 91.31%` 是 84 张**验证集**图像上的 peak 
 
 ### 10. 数据可用性、代码可见性与引用
 
-论文发表前代码仓库保持 Private；稿件若写成代码“已公开”，应改为“将在论文正式发表后开放”。维护最新补丁的正式分支为 `main`，历史 `master` 将在发布前删除，当前修订 tag 为 `v1.0.3`，请按此版本引用。最终可用性声明应与实际发布状态一致。当前软件引用来源是 [CITATION.cff](../CITATION.cff)，论文最终 DOI 和正式引文需待发表信息确定后补充。
+论文发表前代码仓库保持 Private；稿件若写成代码“已公开”，应改为“将在论文正式发表后开放”。维护最新补丁的正式分支为 `main`，历史 `master` 分支已删除，当前修订 tag 为 `v1.0.4`，请按此版本引用。最终可用性声明应与实际发布状态一致。当前软件引用来源是 [CITATION.cff](../CITATION.cff)，论文最终 DOI 和正式引文需待发表信息确定后补充。
 
-## 建议的稿件修订核对顺序
+## 当前状态与发布前核对
 
-1. 按已确认的原始 S5/S6 权重修订 Table 4，并保留已经重新核验的数值结果。
-2. 把 Table 13 及正文的定义统一为烟囱检测数/图像；保留已确认正确的全部 18 组 Top-3 集合一致性结论。
+1. Table 4、公式（2）、Table 9、Table 13 和 Table 5 已按可执行配置修订，并保留已核验的数值结果。
+2. 发布前重新运行 `python reproduce.py test`、`infer`、`analyse` 和 `verify`，确保新产物包含完整来源哈希。
 3. 核对学习率、预训练、PP-YOLOE+ 骨干网络、Table 5/结论数据划分，以及 PaddlePaddle/PaddleDetection 和 CUDA/驱动字段。
 4. 在修订稿、仓库 README 和最终 release 说明中使用一致的可见性声明及实际 commit/版本标识。
 

@@ -190,6 +190,8 @@ def run_models(args):
         else:
             mode = 'test' if args.command == 'test' else 'infer'
             stage = args.output / ('test' if mode == 'test' else 'inference') / model
+            if mode == 'test':
+                record.update(split='test', split_sha256=sha256(args.dataset / 'test_list.txt'))
             command = [sys.executable, '-m', 'daci.detection', '--model', model, '--config', str(config),
                        '--weights', str(weights), '--dataset', str(args.dataset), '--mode', mode,
                        '--output', str(stage), '--device', args.device]

@@ -7,6 +7,43 @@ from daci.common import write_json, sha256
 
 
 class VerificationTests(unittest.TestCase):
+    def test_f1_source_fields_are_compared_separately_from_metrics(self):
+        from daci.verify import check_test_metric_provenance
+        metrics = {'detector': 'frcn', 'conf_thresh': 0.5, 'iou_thresh': 0.5,
+                   'per_class': {'Overall (micro)': {'F1': 0.851}}}
+        actual = {**metrics, 'source_predictions_sha256': 'p' * 64,
+                  'source_weights_sha256': 'w' * 64, 'source_split_sha256': 's' * 64}
+        metadata = {'predictions_sha256': 'p' * 64, 'weights_sha256': 'w' * 64,
+                    'split_sha256': 's' * 64}
+        self.assertEqual(check_test_metric_provenance(actual, metrics, metadata), [])
+        actual['source_weights_sha256'] = 'x' * 64
+        self.assertTrue(check_test_metric_provenance(actual, metrics, metadata))
+
+    def test_f1_rejects_absent_source_hashes_even_when_metadata_is_absent(self):
+        from daci.verify import check_test_metric_provenance
+        metrics = {'detector': 'frcn', 'conf_thresh': 0.5, 'iou_thresh': 0.5,
+                   'per_class': {}}
+        self.assertTrue(check_test_metric_provenance(metrics, metrics, {}))
+
+    def test_f1_rejects_changed_metrics_and_each_source_hash(self):
+        from copy import deepcopy
+        from daci.verify import check_test_metric_provenance
+        from daci.metrics import evaluate_predictions
+        metrics = evaluate_predictions({'image.jpg': []}, {'image.jpg': []}, 'frcn')
+        metadata = {'predictions_sha256': 'a' * 64, 'weights_sha256': 'b' * 64,
+                    'split_sha256': 'c' * 64}
+        actual = {**metrics, **{'source_' + key: value for key, value in metadata.items()}}
+        for key in metadata:
+            for value in (None, 'd' * 64):
+                changed = {**actual, 'source_' + key: value}
+                with self.subTest(key=key, value=value):
+                    self.assertTrue(check_test_metric_provenance(changed, metrics, metadata))
+        for key in metrics:
+            changed = deepcopy(actual)
+            changed[key] = None
+            with self.subTest(metric=key):
+                self.assertTrue(check_test_metric_provenance(changed, metrics, metadata))
+
     def test_failed_run_is_rejected_even_with_valid_old_artifacts(self):
         from daci.verify import check_run_status
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,6 +1,6 @@
 # 实际验证记录与复现边界
 
-本页记录 2026-09-06 至 2026-09-08 实际执行的验证，而不是运行计划。完整发布权重数值实验已经重跑，训练管线通过短训练和续训检查；**本次没有重新完成三模型 100/300/100 epochs 的完整训练**。仓库继续保持 Private，论文发表后再由作者决定公开。
+本页记录 2026-09-06 至 2026-09-08 的 GPU/数值实验，以及 2026-09-19 的软件回归复核，而不是运行计划。完整发布权重数值实验已经重跑，训练管线通过短训练和续训检查；**本次没有重新完成三模型 100/300/100 epochs 的完整训练**。仓库继续保持 Private，论文发表后再由作者决定公开。
 
 ## 1. 已执行的检查
 
@@ -16,7 +16,8 @@
 | 新训练权重重载 | 每模型读取短训练生成的 best checkpoint，GPU 推理 2 张 | 三模型通过 |
 | 独立 CPU 环境 | 新建 Windows Python 3.10 venv，分步安装两个 requirements 文件 | 安装、Paddle 自检、`pip check` 通过 |
 | 独立 CPU 推理 | 发布 checkpoint，每模型 2 张 | 三模型通过 |
-| 软件回归测试 | `python -m unittest discover -s tests -v` | 59 项通过（与 `metadata/validation/executed-validation.json` 一致） |
+| 软件回归测试 | `python -m unittest discover -s tests -v` | 63 项通过（与 `metadata/validation/executed-validation.json` 一致） |
+| 2026-09-19 发布回归 | 新增 test split 来源记录、F1 指标/来源哈希分离比较、论文 Table 5 和版本文档核对 | 代码与文档修订完成；需在读者机器上重新生成完整 test/infer 产物后执行最终 `verify` |
 
 完整 GPU 实验采用固定发布权重，而不是短训练生成的低性能权重。短训练中的低 mAP 不参与论文结果或 DACI 计算。CPU 两图推理用于检验独立环境加载与执行能力，不等于完成了 CPU 全量检测。
 
